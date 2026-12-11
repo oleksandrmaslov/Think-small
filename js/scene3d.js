@@ -69,7 +69,7 @@ try {
   const target = new THREE.WebGLRenderTarget(2, 2, { depthBuffer: true });
   const post = new THREE.Scene();
   const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  const U = { t: { value: target.texture }, res: { value: new THREE.Vector2() }, m: { value: new THREE.Vector2(-999, -999) }, cell: { value: 6 }, reveal: { value: 0 }, bleed: { value: 0 }, ink: { value: new THREE.Vector3(.086, .086, .086) } };
+  const U = { t: { value: target.texture }, res: { value: new THREE.Vector2() }, m: { value: new THREE.Vector2(-999, -999) }, cell: { value: 6 }, reveal: { value: 0 }, bleed: { value: 0 }, ink: { value: new THREE.Vector3(.176, .176, .176) } };
   post.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
     uniforms: U, depthTest: false, depthWrite: false, blending: THREE.NoBlending,
     vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
@@ -196,7 +196,7 @@ try {
     U.cell.value = Math.min(6.2, Math.max(2.3, p.w / (vw / 1440) / 150)) * dpr * (vw / 1440);
     U.reveal.value = p.reveal;
     const light = p.ink > 0.5; // light ink on dark sections
-    if (light !== lightInk) { lightInk = light; canvas.style.mixBlendMode = light ? 'screen' : 'multiply'; U.ink.value.setScalar(light ? .86 : .086); }
+    if (light !== lightInk) { lightInk = light; canvas.style.mixBlendMode = light ? 'screen' : 'multiply'; U.ink.value.setScalar(light ? .86 : .176); }
     renderer.setRenderTarget(target); renderer.render(scene, camera);
     renderer.setRenderTarget(null); renderer.render(post, postCam);
   };
