@@ -1,0 +1,9 @@
+/* 11 Эпилог: printed sheets drifting over big statements */
+.epi{background:var(--paper)}
+.epi__big{line-height:1.05;z-index:3}
+.epi__big .w{opacity:.12}
+.epi .stair,.epi p.t20,.epi p.t32{z-index:3}
+.epi__sheet{z-index:2;background:#fff;border-radius:calc(6*var(--u));box-shadow:0 calc(18*var(--u)) calc(50*var(--u)) rgba(45,45,45,.16)}
+.epi__sheet img{filter:grayscale(1) contrast(1.08)}
+.epi__sheet--cut{background:var(--blue)}
+.epi__sheet--cut img{object-fit:cover;object-position:50% 20%}

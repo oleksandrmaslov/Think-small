@@ -1,0 +1,30 @@
+/* Editorial system layer (loaded last): one micro size for all metadata, chapter rows, captions, measure control. */
+:root{--micro:calc(13*var(--u))}
+p{text-wrap:pretty;hanging-punctuation:first}
+.t20{line-height:1.28}
+.t32{line-height:1.18}
+
+/* micro type: labels, captions, counters */
+.label,.cap,.chap,.chrome__chap{font-size:var(--micro);line-height:1.25;letter-spacing:.03em;text-transform:uppercase;font-weight:400;-webkit-text-stroke:0}
+.label{opacity:.75}
+
+/* chapter row: hairline + index, title, years, counter on the 8 columns */
+.chap{position:relative;display:grid;grid-template-columns:repeat(8,1fr);padding:calc(14*var(--u)) calc(20*var(--u)) calc(34*var(--u))}
+.chap::before{content:"";position:absolute;left:calc(20*var(--u));right:calc(20*var(--u));top:0;height:1px;background:currentColor;opacity:.4}
+.chap span:nth-child(1){grid-column:1}
+.chap span:nth-child(2){grid-column:2/5}
+.chap span:nth-child(3){grid-column:7}
+.chap span:nth-child(4){grid-column:8;text-align:right}
+.chap span:nth-child(1),.chap span:nth-child(4){opacity:.6}
+
+/* figure captions */
+.cap{opacity:.7;white-space:nowrap}
+.cap b{font-weight:400;opacity:.6;margin-right:.6em}
+
+/* long 20px paragraphs are set in two columns to keep the measure near 60 characters */
+.cols2{column-count:2;column-gap:calc(25*var(--u))}
+
+/* running chapter indicator in the fixed header */
+.chrome__chap{position:absolute;left:calc(20*var(--u) + var(--col)*4);top:calc(33*var(--u));white-space:nowrap;display:flex;gap:1.2em;transition:opacity .4s}
+.chrome__chap i{font-style:normal;opacity:.6}
+.chrome__chap.off{opacity:0}

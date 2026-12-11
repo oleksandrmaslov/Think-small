@@ -1,0 +1,22 @@
+/* 10 Символ поколения: dark sheet, light ink */
+.gen,.shapes{background:var(--ink);color:var(--paper)}
+.gen--intro{margin-top:-1px}
+.gen .label{opacity:.7}
+.giant--shapes{color:#5c5c5c}
+.giant--shapes .giant__in{transform:perspective(calc(1600*var(--u))) rotateY(-14deg) rotate(-4deg) scale(var(--sx,1),var(--sy,1));transform-origin:0 70%}
+.shapes__title{z-index:3;line-height:1.12}
+.shapes__title .line{position:relative}
+.shapes__bottle{z-index:3;filter:contrast(1.15) brightness(1.1);transform-origin:50% 100%}
+.shapes__ring{width:calc(480*var(--u));height:calc(480*var(--u));border:1px solid rgba(219,222,224,.55);border-radius:50%;z-index:2;pointer-events:none}
+.shapes__ring--b{width:calc(640*var(--u));height:calc(640*var(--u))}
+.shapes .poster-thumb{color:var(--paper)}
+.gen--people .ph{background:#3a3a3a}
+.gen--people .ph img{filter:contrast(1.15)}
+.gen--people{border-radius:0 0 calc(40*var(--u)) calc(40*var(--u))}
+
+.herbie{background:var(--paper)}
+.giant--53{color:var(--pale)}
+.herbie__helmets{z-index:1;mix-blend-mode:multiply;filter:contrast(1.1)}
+.herbie .stair,.herbie p{z-index:2}
+.herbie__wide{border-radius:calc(8*var(--u))}
+.herbie__wide img{height:118%;filter:contrast(1.12)}

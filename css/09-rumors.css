@@ -1,0 +1,9 @@
+/* 09 Слухи: dark section, the car is printed in light ink */
+.rumors,.rumors-out{background:var(--ink);color:#fff}
+.rumors-out{margin-top:-1px}
+.giant--rumors{color:#6c6c6c}
+.rumors__title .line{white-space:nowrap;padding-bottom:.16em}
+.rumors__no{padding-right:.18em}
+.rumors__aside{white-space:nowrap}
+.rumors__thumb .poster-thumb__img{background:#fff}
+.rumors-out p{opacity:.85}

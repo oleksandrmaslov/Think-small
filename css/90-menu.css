@@ -1,0 +1,18 @@
+/* chapter menu: a dark sheet that drops over the page; the burger stays on top (difference blend) */
+.menu{position:fixed;inset:0;z-index:65;visibility:hidden;color:var(--paper);overflow:hidden}
+.menu.open{visibility:visible}
+.menu__bg{position:absolute;inset:0;background:var(--ink);transform-origin:50% 0}
+.menu__word{position:absolute;left:calc(-10*var(--u));bottom:calc(-150*var(--u));font-family:"Giant",Impact,sans-serif;font-size:calc(760*var(--u));line-height:.8;letter-spacing:-.03em;color:#383838;white-space:nowrap;pointer-events:none}
+.menu__list{position:absolute;left:calc(20*var(--u) + var(--col)*2);top:calc(50vh - 290*var(--u));list-style:none}
+.menu__list li{overflow:hidden;padding-bottom:.08em}
+.menu__list a{display:inline-flex;align-items:flex-start;gap:calc(10*var(--u));font-size:calc(72*var(--u));line-height:1.12;letter-spacing:-.03em;-webkit-text-stroke:.02em currentColor;transition:opacity .4s}
+.menu__list i{display:inline-block;font-style:normal}
+.menu__list b{display:inline-block;font-weight:400;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.menu__list a:hover b{transform:translateX(calc(40*var(--u))) skewX(-12deg)}
+.menu__list:hover a:not(:hover){opacity:.35}
+.menu__list sup{font-size:calc(20*var(--u));line-height:1;margin-top:calc(12*var(--u));-webkit-text-stroke:0;opacity:.7}
+.menu__title{position:absolute;left:calc(20*var(--u));top:calc(50vh - 280*var(--u));display:flex;flex-direction:column}
+.menu__title .t20{margin-left:calc(150*var(--u));margin-top:calc(-32*var(--u))}
+.menu__lang{position:absolute;left:calc(20*var(--u));bottom:calc(40*var(--u));display:flex;gap:calc(26*var(--u))}
+.menu__lang span{opacity:.4}
+.menu__lang span.on{opacity:1;text-decoration:underline;text-underline-offset:.2em}

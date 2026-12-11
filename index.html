@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Think Small — прототип лонгрида</title>
+<meta name="claude:search" content="Prototype of an interactive Russian-language longread about the Volkswagen Beetle and the Think Small advertising campaign. The reader scrolls through pinned scenes with giant condensed words, staircase headlines, halftone printed images and a poster viewer. Monochrome blue-grey editorial look, scroll-driven typography, desktop first.">
+<link rel="stylesheet" href="css/00-base.css">
+<link rel="stylesheet" href="css/02-horizon.css">
+<link rel="stylesheet" href="css/03-war.css">
+<link rel="stylesheet" href="css/06-boom.css">
+<link rel="stylesheet" href="css/08-lemon.css">
+<link rel="stylesheet" href="css/09-rumors.css">
+<link rel="stylesheet" href="css/10-generation.css">
+<link rel="stylesheet" href="css/11-epilogue.css">
+<link rel="stylesheet" href="css/12-finale.css">
+<link rel="stylesheet" href="css/13-footer.css">
+<link rel="stylesheet" href="css/90-menu.css">
+<link rel="stylesheet" href="css/95-system.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="gridlines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="chrome">
+  <a class="brand" href="#top"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9.3"/><path d="M7 5.2l5 9.3 5-9.3M4.2 9.5L9 18.6l3-5.6 3 5.6 4.8-9.1"/></svg><span>Volkswagen</span></a>
+  <button class="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i><i></i></button>
+</header>
+
+<div class="runner" aria-hidden="true"><img src="img/beetle-side.png" alt=""></div>
+<canvas class="car-canvas" aria-hidden="true"></canvas>
+<div class="cursor" aria-hidden="true"><span>Смотреть</span></div>
+
+<main id="top">
+
+<!-- 00-hero.html -->
+<!-- 01 HERO -->
+<section class="scene hero" data-section="hero">
+  <div class="stage">
+    <div class="giant giant--kafer" data-fit="1461,745" style="--x:-10;--y:22" aria-hidden="true"><span class="giant__in">KAFER</span></div>
+    <div class="hero__car" style="--x:0;--y:7">
+      <img src="img/hero-car.png" alt="Volkswagen Beetle, вид сбоку">
+    </div>
+    <div class="loader__count t295" style="--x:370;--y:40" aria-hidden="true"><span>1938</span></div>
+    <p class="loader__quote t32 abs" style="--x:370;--y:372;--w:560">В рекламе самый мощный инструмент — это правда<small class="t20">Билл Бернбах</small></p>
+    <h1 class="hero__title">
+      <span class="hero__think t295" style="--x:370;--y:40">Think</span>
+      <span class="hero__small t80 med" style="--x:1070;--y:191">Small</span>
+    </h1>
+    <div class="hero__meta t20">
+      <span style="--x:20">MO</span>
+      <span style="--x:370">Как Volkswagen Жук перевернул<br>мир рекламы и стал легендой</span>
+      <span style="--x:899">Longread</span>
+      <span style="--x:1376">2025</span>
+    </div>
+    <div class="hero__hint t20">Листайте</div>
+  </div>
+</section>
+
+<!-- 01-preface.html -->
+<!-- 02 ПРЕДИСЛОВИЕ -->
+<section id="ch-preface" class="flow preface" data-section="preface" style="--h:700">
+  <p class="label t20 abs" style="--x:20;--y:34">Предисловие</p>
+  <figure class="ph abs reveal-img" style="--x:895;--y:60;--w:525;--h:360" data-speed="-0.12"><img src="img/cadillac.png" alt="Хвостовые плавники американского автомобиля 1950-х"></figure>
+  <figure class="ph abs reveal-img" style="--x:22;--y:220;--w:503;--h:320" data-speed="0.1"><img src="img/beetle-front.png" alt="Volkswagen Beetle, вид спереди"></figure>
+  <h2 class="stair t59 med">
+    <span class="line abs" style="--x:20;--y:76"><i>На фоне</i></span>
+    <span class="line abs" style="--x:64;--y:140"><i>гигантских американских</i></span>
+    <span class="line abs" style="--x:370;--y:204"><i>автомобилей</i></span>
+    <span class="line abs" style="--x:370;--y:268"><i>он выглядел</i></span>
+    <span class="line abs punch" style="--x:729;--y:268"><i><em>нелепо</em></i></span>
+    <span class="line abs" style="--x:895;--y:330"><i>Но именно это</i></span>
+    <span class="line abs" style="--x:1070;--y:394"><i>сделало</i></span>
+    <span class="line abs" style="--x:1070;--y:458"><i>его</i></span>
+    <span class="line abs punch" style="--x:1173;--y:458"><i><em>звездой</em></i></span>
+  </h2>
+  <p class="t20 abs fade" style="--x:545;--y:479;--w:351">«Think Small» — кампания 1959 года. Одна журнальная полоса, много пустоты и маленькая машина в углу. После неё реклама уже не могла говорить по-старому.</p>
+</section>
+
+<!-- 02-horizon.html -->
+<!-- 02 НОВЫЙ ГОРИЗОНТ -->
+<section id="ch-horizon" class="flow horizon" data-section="horizon" style="--h:2580">
+  <p class="label t20 abs" style="--x:20;--y:52">Новый горизонт</p>
+  <h2 class="stair t80 med">
+    <span class="line abs" style="--x:370;--y:36"><i>Легенда, рождённая</i></span>
+    <span class="line abs" style="--x:545;--y:120"><i>для народа</i></span>
+    <span class="line abs punch" style="--x:195;--y:204"><i><em>и возродившаяся</em></i></span>
+    <span class="line abs" style="--x:720;--y:288"><i>после разрухи</i></span>
+  </h2>
+
+  <div class="giant giant--narod" data-fit="1400,560" style="--x:20;--y:470" aria-hidden="true"><span class="giant__in">НАРОД</span></div>
+  <i class="abs horizon__blueprint" style="--x:20;--y:560" aria-hidden="true"></i>
+  <p class="words t47 abs horizon__lead" style="--x:370;--y:540;--w:1050">В 1934 году Фердинанду Порше заказали машину, которую смог бы купить обычный рабочий: четыре места, 100 км/ч и цена не выше тысячи рейхсмарок. В стране, где автомобиль был у одного из пятидесяти, это звучало как фантастика.</p>
+
+  <figure class="ph abs reveal-img ht" style="--x:20;--y:1200;--w:350;--h:420" data-speed="-0.14"><img src="img/02-factory.png" alt="Завод Volkswagen в Вольфсбурге"></figure>
+  <p class="t20 abs label horizon__cap" style="--x:20;--y:1636">Вольфсбург</p>
+  <p class="t20 abs fade" style="--x:545;--y:1110;--w:875">Идею «народного автомобиля» одним из первых продвигал инженер и журналист Йозеф Ганс: ещё в 1931 году он построил маленький прототип с мотором позади сидений и назвал его Maikäfer — «майский жук». Порше к тому времени был известен гоночными машинами. Он взял ту же схему и довёл её до серии: двигатель воздушного охлаждения сзади, минимум деталей, ничего лишнего.</p>
+  <p class="t20 abs fade" style="--x:895;--y:1290;--w:525">Под новую машину построили не просто завод, а целый город. В 1938 году у деревни Фаллерслебен заложили цеха и кварталы для рабочих. Своё нынешнее имя — Вольфсбург — город получил только в 1945-м.</p>
+  <p class="t20 abs fade" style="--x:895;--y:1510;--w:525">Конвейер по меркам тридцатых был образцовым: его проектировали с оглядкой на заводы Форда в Детройте. Но до войны с него успели сойти считаные машины — почти сразу завод перевели на военные заказы.</p>
+  <p class="words t32 abs" style="--x:370;--y:1770;--w:1050">Главное придумали уже тогда: машина должна быть простой. Простой в сборке, в ремонте и в цене. Всё, что позже сделало «жука» знаменитым, выросло из этого решения.</p>
+
+  <div class="abs horizon__people" style="--x:0;--y:2080">
+    <figure class="ph abs reveal-img ht" style="--x:370;--y:0;--w:350;--h:229" data-speed="-0.06"><img src="img/02-porsche.png" alt="Фердинанд Порше"></figure>
+    <figure class="ph abs reveal-img ht" style="--x:895;--y:0;--w:350;--h:229" data-speed="-0.06"><img src="img/02-ganz.png" alt="Йозеф Ганс"></figure>
+    <i class="abs" data-car="engineers" style="--x:807;--y:115" aria-hidden="true"></i>
+    <h3 class="stair t59 med">
+      <span class="line abs" style="--x:370;--y:250"><i>Фердинанд Порше</i></span>
+      <span class="line abs" style="--x:895;--y:250"><i>Йозеф Ганс</i></span>
+    </h3>
+    <p class="t20 abs fade horizon__role" style="--x:370;--y:326">Автоинженер<br>Создатель конструкции Käfer</p>
+    <p class="t20 abs fade horizon__role" style="--x:895;--y:326">Автоинженер<br>Идеолог народного автомобиля</p>
+  </div>
+</section>
+<section class="scene horizon-line" data-section="horizon-line">
+  <figure class="horizon-line__img ht"><img src="img/02-line.jpg" alt="Сборочный конвейер Volkswagen в Вольфсбурге"></figure>
+  <div class="stage">
+    <button class="abs poster-thumb horizon-line__thumb" data-title="Вольфсбург" data-year="Конвейер Volkswagen" data-full="img/02-line.jpg" style="--x:1245;--y:560;--w:155">
+      <span class="poster-thumb__img"><img src="img/02-factory.png" alt="Фотография завода в Вольфсбурге"></span>
+      <span class="t20 poster-thumb__cap">Смотреть фото</span>
+    </button>
+  </div>
+</section>
+
+<!-- 03-war.html -->
+<!-- 03 ИСПЫТАНИЕ ВОЙНОЙ -->
+<section id="ch-war" class="flow war" data-section="war" style="--h:2420">
+  <p class="label t20 abs" style="--x:20;--y:72">Испытание войной</p>
+  <h2 class="stair t80 med">
+    <span class="line abs" style="--x:370;--y:56"><i>Вторая мировая,</i></span>
+    <span class="line abs" style="--x:195;--y:140"><i>которая разрушила</i></span>
+    <span class="line abs punch" style="--x:370;--y:224"><i><em>надежду</em></i></span>
+    <span class="line abs" style="--x:720;--y:224"><i>и дала новую</i></span>
+  </h2>
+  <div class="giant giant--1945" data-fit="560,470" style="--x:880;--y:470" aria-hidden="true"><span class="giant__in">1945</span></div>
+  <figure class="ph abs reveal-img ht war__ruins" style="--x:20;--y:440;--w:836;--h:960" data-speed="-0.1"><img src="img/03-ruins.png" alt="Разрушенные цеха завода Volkswagen, 1945"></figure>
+  <i class="abs" data-car="ghost" style="--x:1160;--y:760" aria-hidden="true"></i>
+  <p class="t32 abs fade war__end" style="--x:895;--y:1080;--w:526">К 1945 году от завода осталось немного: бомбардировки разрушили около двух третей цехов. Страна лежала в руинах, и «народный автомобиль» казался идеей из другой жизни.</p>
+  <p class="words t32 abs war__british" style="--x:370;--y:1520;--w:1050">Завод спас британский офицер. Майор Айвен Хёрст приехал в Вольфсбург в августе 1945-го, нашёл под завалами уцелевшие станки и убедил командование заказать 20 000 машин для оккупационной администрации. К концу года с конвейера снова сходили «жуки».</p>
+  <p class="t20 abs fade" style="--x:20;--y:1830;--w:875">В 1948 году управление заводом принял Генрих Нордхофф, и Volkswagen начал смотреть за пределы Германии: Нидерланды, Бельгия, Швеция, затем Бразилия и Австралия. Там «жука» ценили за то же, что и дома: он был дешёвым и не ломался. Оставался самый трудный рынок — США.</p>
+  <p class="words t32 abs" style="--x:370;--y:2010;--w:1050">Первая попытка провалилась. В январе 1949-го голландец Бен Пон привёз в Нью-Йорк два «жука» — и с трудом продал оба. К середине пятидесятых счёт шёл уже на десятки тысяч, но для страны «кадиллаков» Beetle оставался чудаковатой иномаркой. Нужен был другой разговор с покупателем.</p>
+</section>
+<section class="scene war-next" data-section="war-next">
+  <div class="war-next__sky" aria-hidden="true"></div>
+  <div class="stage">
+    <h2 class="war-next__title t101 med">
+      <span class="wl abs" style="--x:195;--y:120"><i>А дальше —</i></span>
+      <span class="wl abs" style="--x:370;--y:226"><i>начинается самая</i></span>
+      <span class="wl abs" style="--x:20;--y:332"><i><em>интересная часть истории…</em></i></span>
+    </h2>
+    <i class="abs war-next__road" style="--x:0;--y:668" aria-hidden="true"></i>
+  </div>
+</section>
+
+<!-- 04-alien.html -->
+<!-- 04 ЧУЖАК В АМЕРИКЕ -->
+<section id="ch-alien" class="flow alien" data-section="alien" style="--h:2560">
+  <p class="label t20 abs" style="--x:20;--y:47">Чужак в Америке</p>
+  <p class="words t47 med abs" style="--x:20;--y:91;--w:1400">В конце 1940-х – начале 1950-х <img class="ico" src="img/ic-side.png" alt=""> <img class="ico" src="img/ic-side.png" alt=""> <img class="ico" src="img/ic-side.png" alt=""> первые партии «жуков» прибыли в США, <img class="ico round" src="img/ic-liberty.png" alt=""> и встретили их скорее с любопытством, чем восторгом: они были слишком маленькими, аскетичными, со скромными <img class="ico round" src="img/ic-man.png" alt=""> «лошадиными силами». Но у Beetle появилась группа поклонников, <img class="ico round" src="img/ic-hippie.png" alt=""> ценивших идею меньших затрат и проблем. Массовая любовь ждала — нужно было завоевать сердца американцев, влюблённых в мощь и роскошь. <img class="ico round" src="img/ic-five.png" alt=""></p>
+
+  <img class="abs drive" src="img/beetle-side.png" alt="" style="--x:673;--y:810;--w:221">
+  <h2 class="stair t59 med">
+    <span class="line abs" style="--x:20;--y:809"><i>В 50-х</i></span>
+    <span class="line abs" style="--x:37;--y:866"><i>Volkswagen Beetle</i></span>
+    <span class="line abs" style="--x:371;--y:923"><i>уже <em class="late">уверенно</em> катился</i></span>
+    <span class="line abs" style="--x:895;--y:980"><i>по европейским</i></span>
+    <span class="line abs" style="--x:1172;--y:1037"><i>дорогам.</i></span>
+  </h2>
+  <h2 class="stair t59 med">
+    <span class="line abs" style="--x:370;--y:1283"><i>Но в США</i></span>
+    <span class="line abs" style="--x:556;--y:1340"><i>он выглядел</i></span>
+    <span class="line abs punch" data-car="alien" style="--x:655;--y:1397"><i><em>чужаком.</em></i></span>
+  </h2>
+  <h2 class="stair t59 med">
+    <span class="line abs" style="--x:73;--y:1641"><i>Гигантские</i></span>
+    <span class="line abs" style="--x:196;--y:1698"><i>плавники, хром, <em class="late">роскошь</em></i></span>
+    <span class="line abs" style="--x:895;--y:1755"><i>— и тут</i></span>
+    <span class="line abs punch" data-car="he" style="--x:1109;--y:1755"><i><em>он.</em></i></span>
+  </h2>
+  <p class="t32 abs whisper" style="--x:195;--y:1922;--w:175">Маленький, круглый.</p>
+  <p class="t32 abs whisper" style="--x:589;--y:1998">Почти карикатурный.</p>
+  <p class="t32 abs whisper" style="--x:895;--y:2036">Кто купит это?</p>
+  <img class="abs tiny-beetle" src="img/beetle-34.png" alt="Volkswagen Beetle" style="--x:217;--y:2350;--w:156">
+  <i class="abs" data-car="spin" style="--x:760;--y:2290"></i>
+</section>
+
+<!-- 05-bold.html -->
+<!-- 05 СМЕЛО / ДУМАЙ СКРОМНЕЕ -->
+<section class="scene bold" data-section="bold">
+  <div class="bold__disc" aria-hidden="true"></div>
+  <div class="stage">
+    <div class="giant giant--smelo" data-fit="1445,630" style="--x:0;--y:110" aria-hidden="true"><span class="giant__in">СМЕЛО</span></div>
+    <img class="abs bold__beetle" src="img/beetle-34.png" alt="" style="--x:198;--y:182;--w:156">
+    <h2 class="bold__title">
+      <span class="abs bold__think t160 med" style="--x:371;--y:355">Думай</span>
+      <span class="abs bold__modest t101 med" style="--x:898;--y:402"><em>скромнее.</em></span>
+    </h2>
+    <p class="abs bold__sub t32" style="--x:373;--y:624;--w:904">В 1959 году около 120 000 американцев думали скромнее и купили VW. Подумайте об этом.</p>
+    <button class="abs poster-thumb" data-title="Think small." data-year="1959" data-copy="#copy-think" style="--x:23;--y:429;--w:175">
+      <span class="poster-thumb__img"><img src="img/poster-think-small.png" alt="Постер Think small, 1959"></span>
+      <span class="t20 poster-thumb__cap">Смотреть постер</span>
+    </button>
+  </div>
+</section>
+<template id="copy-think">
+      <p>18 New York University students have gotten into a sunroof VW; a tight fit. The Volkswagen is sensibly sized for a family. Mother, father, and three growing kids suit it nicely.<br><br>In economy runs, the VW averages close to 50 miles per gallon. You won't do near that; after all, professional drivers have canny trade secrets. (Want to know some? Write VW, Box #65, Englewood, N. J.) Use regular gas and forget about oil between changes. The VW is 4 feet shorter than a conventional car (yet has as much leg room up front).</p>
+      <p>While other cars are doomed to roam the crowded streets, you park in tiny places. VW spare parts are inexpensive. A new front fender (at an authorized VW dealer) is $21.75. A cylinder head, $19.95.* The nice thing is, they're seldom needed. A new Volkswagen sedan is $1,565.* Other than a radio and side view mirror, that includes everything you'll really need.<br><br>In 1959 about 120,000 Americans thought small and bought VWs. Think about it.</p>
+    </template>
+
+<!-- 06-boom.html -->
+<!-- 06 МАРКЕТИНГОВЫЙ БУМ -->
+<section id="ch-boom" class="flow boom" data-section="boom" style="--h:1800">
+  <p class="abs label t20" style="--x:20;--y:196">Маркетинговый бум</p>
+  <h2 class="abs stair boom__head med" style="--x:0;--y:54;--w:1440">
+    <span class="line t101" style="--in:195"><i>Рекламная провокация:</i></span>
+    <span class="line t59" style="--in:370"><i>как продать «жука» тем,</i></span>
+    <span class="line t59" style="--in:545"><i>кто любит</i></span>
+    <span class="line t59 punch" style="--in:720"><i><em>гигантские автомобили</em></i></span>
+  </h2>
+  <div class="abs boom__sheet" style="--x:895;--y:480;--w:525;--h:700" aria-hidden="true">
+    <b></b><u></u><u></u><u></u>
+  </div>
+  <p class="abs fade t20" style="--x:195;--y:978;--w:540">В 1959 году Volkswagen отдал рекламный бюджет нью-йоркскому агентству Doyle Dane Bernbach. Его сооснователь Билл Бернбах считал, что читателя нельзя держать за дурака: с ним надо говорить коротко, честно и с иронией. Над «жуком» работали арт-директор Хельмут Кроне и копирайтер Джулиан Кёниг.</p>
+  <p class="abs words t47" style="--x:20;--y:1310;--w:1400">Бернбах предложил не прятать недостатки, а начать с них. Машина маленькая? Так и напишем. Некрасивая? Тоже напишем. «Да, автомобиль маленький, но… разве это не гениально?» Из этого парадокса выросла кампания, которую сегодня знают под именем Think Small.</p>
+</section>
+
+<section class="scene success" data-section="success">
+  <div class="stage">
+    <div class="giant giant--uspeh" data-fit="1403,640" style="--x:17;--y:118" aria-hidden="true"><span class="giant__in">УСПЕХ</span></div>
+    <h2 class="abs success__title t101 med" style="--x:369;--y:87">
+      <span class="line"><i>Ваш дом будет</i></span>
+      <span class="line"><i>выглядеть больше</i></span>
+      <span class="line"><i>на его фоне</i></span>
+    </h2>
+    <i class="abs" data-car="success" style="--x:1066;--y:345"></i>
+    <div class="abs success__card" style="--x:1245;--y:470;--w:175" aria-hidden="true">
+      <span class="success__card-car"></span>
+      <span class="success__card-h">It makes your house look bigger.</span>
+      <u></u><u></u><u></u>
+    </div>
+  </div>
+</section>
+
+<section class="flow boom boom--after" data-section="boom-after" style="--h:720">
+  <p class="abs fade t32" style="--x:370;--y:100;--w:1050">Всё строилось на контрасте. Вместо лозунгов — спокойный разговор. Вместо цветных картинок — чёрно-белое фото. Вместо обещаний — список причин, по которым маленькая машина удобнее большой: меньше бензина, дешевле ремонт, проще парковаться.</p>
+  <p class="abs fade t20" style="--x:370;--y:400;--w:478">Первая полоса вышла почти пустой: белое поле, крохотный «жук» в верхнем углу и два слова внизу — Think small. На фоне журнальной пестроты 1959 года это работало как пауза в разговоре. Читатель останавливался и дочитывал до конца.</p>
+</section>
+
+<!-- transition scene: the paradox, acted out by the car -->
+<section class="scene small" data-section="small" aria-label="«Да, автомобиль маленький, но… разве это не гениально?»">
+  <div class="stage" aria-hidden="true">
+    <div class="giant giant--ddb" data-fit="1400,640" style="--x:20;--y:118"><span class="giant__in">DDB</span></div>
+    <p class="abs small__a t160 med" style="--x:20;--y:40"><span class="line"><i>«Да, автомобиль</i></span></p>
+    <p class="abs small__b t160 med" style="--x:195;--y:215"><span class="small__word">маленький,</span><span class="small__no">но…</span></p>
+    <p class="abs small__c t101 med" style="--x:195;--y:560"><span class="line"><i><em>разве это не гениально?»</em></i></span></p>
+  </div>
+</section>
+
+<!-- 07-nobody.html -->
+<!-- НИКТО НЕ ИДЕАЛЕН -->
+<section class="flow nobody" data-section="nobody" style="--h:860">
+  <div class="abs nobody__bg" style="--x:20;--y:20;--w:1400;--h:733"><img src="img/nikto-bg.png" alt=""></div>
+  <div class="abs poster-thumb poster-thumb--static" style="--x:1245;--y:60;--w:175">
+    <span class="poster-thumb__img"><img src="img/poster-nobody-thumb.png" alt="Постер Niemand ist vollkommen"></span>
+    <span class="t20 poster-thumb__cap">Смотреть постер</span>
+  </div>
+  <h2>
+    <span class="abs nobody__word t295 med" style="--x:19;--y:526">Никто</span>
+    <img class="abs nobody__cut" src="img/nobody-cut.png" alt="" style="--x:885;--y:546;--w:278">
+    <span class="abs nobody__rest t101 med line" style="--x:895;--y:654"><i>не идеален</i></span>
+  </h2>
+</section>
+
+<!-- 08-lemon.html -->
+<!-- 08 LEMON -->
+<section class="flow lemon" data-section="lemon" style="--h:1290">
+  <p class="abs words lemon__quote t47 med" style="--x:20;--y:70;--w:1050">«У нас 3389 человек в Вольфсбурге, задача которых — находить мельчайшие дефекты»,</p>
+  <p class="abs fade t32" style="--x:370;--y:222;--w:1050">— сообщала реклама 1960 года. Одна фраза объясняла, почему «жуку» можно доверять: машины здесь проверяют придирчивее, чем это сделает любой покупатель.</p>
+  <div class="abs poster-thumb poster-thumb--static fade" style="--x:21;--y:222;--w:175">
+    <span class="poster-thumb__img"><img src="img/08-poster-lemon.png" alt="Постер Lemon"></span>
+  </div>
+  <p class="abs fade t20" style="--x:896;--y:416;--w:525">Под фотографией новенького Beetle стояло одно слово: Lemon. Так американцы называют бракованную машину. Из текста читатель узнавал, что контролёр Курт Кронер заметил изъян на хромированной детали — такой мелкий, что вы бы его не нашли, — и автомобиль не выпустили с завода. «Мы отбираем лимоны, вам достаются сливы», — заканчивалось объявление.</p>
+  <i class="abs" data-car="lemon" style="--x:360;--y:800"></i>
+  <span class="abs lemon__ring" style="--x:622;--y:866" aria-hidden="true"></span>
+  <p class="abs lemon__label t32" style="--x:800;--y:736">Вот тут царапина</p>
+  <svg class="abs lemon__arrow" style="--x:662;--y:786;--w:190" viewBox="0 0 190 110" fill="none" aria-hidden="true"><path d="M182 4C176 62 110 96 8 92M8 92l20-14M8 92l22 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>
+  <div class="lemon__wedge" aria-hidden="true"></div>
+</section>
+
+<!-- 09-rumors.html -->
+<!-- 09 СЛУХИ / ОНИ ГОВОРИЛИ ЧТО ОН НЕ ВЛЕЗЕТ -->
+<section class="scene rumors" data-section="rumors">
+  <div class="stage">
+    <div class="giant giant--rumors" data-fit="1456,620" style="--x:-8;--y:128" aria-hidden="true"><span class="giant__in">СЛУХИ</span></div>
+    <h2 class="rumors__title t101 med">
+      <span class="abs line" style="--x:21;--y:112"><i>Они говорили,</i></span>
+      <span class="abs line" style="--x:27;--y:213"><i>что он</i></span>
+      <span class="abs line rumors__no" style="--x:370;--y:400"><i>не <em>влезет</em></i></span>
+    </h2>
+    <p class="abs rumors__aside t47" style="--x:370;--y:540">(Он правда не влез)</p>
+    <div class="abs poster-thumb poster-thumb--static rumors__thumb" style="--x:21;--y:452;--w:175">
+      <span class="poster-thumb__img"><img src="img/09-poster-couldnt.png" alt="Постер They said it couldn't be done. It couldn't."></span>
+    </div>
+  </div>
+</section>
+<section class="flow rumors-out" data-section="rumors-out" style="--h:400">
+  <p class="abs fade t20" style="--x:370;--y:60;--w:875">Юмор стал фирменным тоном Volkswagen. В 1966 году в рекламе снялся баскетболист Уилт Чемберлен ростом 216 сантиметров: он честно попытался сесть за руль и не поместился. Марка, которая смеётся над собой, выглядела честнее тех, кто обещал всё и сразу, — и ей верили.</p>
+</section>
+
+<!-- 10-generation.html -->
+<!-- 10 СИМВОЛ ПОКОЛЕНИЯ -->
+<section class="flow gen gen--intro" id="ch-generation" data-section="generation" style="--h:660">
+  <p class="label t20 abs" style="--x:20;--y:70">Символ поколения</p>
+  <h2 class="stair t59 med">
+    <span class="line abs" style="--x:20;--y:112"><i>В каждом рекламном слогане</i></span>
+    <span class="line abs punch" style="--x:294;--y:176"><i>— это <em>революция</em> мышления.</i></span>
+  </h2>
+  <i class="abs" data-car="gen-intro" style="--x:1250;--y:140"></i>
+  <p class="t32 abs words" style="--x:370;--y:300;--w:1050">После Think Small «жук» перестал быть просто дешёвой машиной. Быть маленьким больше не стыдно — этим можно гордиться. В стране, где длину автомобиля мерили метрами хрома, круглый Beetle стал способом сказать: мне не нужно лишнего.</p>
+</section>
+
+<section class="scene shapes" data-section="shapes">
+  <div class="stage">
+    <div class="giant giant--shapes" data-fit="1180,430" style="--x:20;--y:250" aria-hidden="true"><span class="giant__in">ДВЕ ФОРМЫ</span></div>
+    <div class="abs shapes__ring shapes__ring--a" style="--x:230;--y:170" aria-hidden="true"></div>
+    <div class="abs shapes__ring shapes__ring--b" style="--x:700;--y:110" aria-hidden="true"></div>
+    <img class="abs shapes__bottle" src="img/10-bottle.png" alt="Бутылка Coca-Cola" style="--x:398;--y:206;--w:144">
+    <h3 class="abs shapes__title t47 med" style="--x:20;--y:96;--w:480"><span class="line"><i>Две формы, которые</i></span><span class="line"><i>знает весь мир</i></span></h3>
+    <i class="abs" data-car="shapes" style="--x:1020;--y:430"></i>
+    <button class="abs poster-thumb" data-title="2 shapes known the world over." data-year="1960-е" style="--x:20;--y:500;--w:175">
+      <span class="poster-thumb__img"><img src="img/10-poster-2shapes.png" alt="Постер 2 shapes known the world over"></span>
+      <span class="t20 poster-thumb__cap">Смотреть постер</span>
+    </button>
+  </div>
+</section>
+
+<section class="flow gen gen--people" data-section="people" style="--h:960">
+  <figure class="ph abs reveal-img" style="--x:20;--y:150;--w:350;--h:350" data-speed="0.14"><img src="img/10-hippie.png" alt="Расписанный Volkswagen Beetle и его владелец"></figure>
+  <i class="abs" data-car="people" style="--x:640;--y:330"></i>
+  <p class="t32 abs words" style="--x:895;--y:90;--w:522">Молодёжь шестидесятых выбрала «жука» в пику родительским седанам. Его расписывали цветами и пацификами, набивались вшестером и ехали на фестиваль. Дешёвый, неприхотливый, смешной — он был полной противоположностью статусной вещи.</p>
+  <p class="t20 abs fade" style="--x:370;--y:720;--w:875">Любили его и те, кто просто умел считать. Никаких лишних опций, мотор, который чинится в гараже, расход, о котором не думаешь. В 1972 году «жук» побил рекорд Ford Model T и стал самым массовым автомобилем в истории: 15 007 034 машины.</p>
+</section>
+
+<section class="flow herbie" data-section="herbie" style="--h:2640">
+  <div class="giant giant--53" data-fit="520,560" style="--x:880;--y:40" aria-hidden="true"><span class="giant__in">53</span></div>
+  <h2 class="stair t59 med">
+    <span class="line abs" style="--x:20;--y:110"><i>В каждом повороте его формы</i></span>
+    <span class="line abs punch" style="--x:294;--y:174"><i>— это <em>вызов</em> стандартам.</i></span>
+  </h2>
+  <img class="abs herbie__helmets" src="img/10-helmets.png" alt="Герои фильма The Love Bug в гоночных шлемах" style="--x:20;--y:290;--w:855">
+  <p class="t32 abs fade" style="--x:895;--y:470;--w:525">Потом пришло кино. «Жук» стал появляться на экране — и не в массовке, а в главной роли.</p>
+  <p class="t32 abs words" style="--x:372;--y:790;--w:1046">В 1968 году студия Disney выпустила «The Love Bug» — комедию про Херби, белого «жука» с номером 53, у которого есть характер и собственное мнение. Херби сам выигрывал гонки, мирил хозяев и обижался, когда его недооценивали. Фильм собрал такую кассу, что получил несколько продолжений.</p>
+  <figure class="ph abs reveal-img herbie__wide" style="--x:22;--y:1110;--w:1396;--h:395"><img src="img/10-herbie.png" alt="Херби, Volkswagen Beetle с номером 53, мчится по воде"></figure>
+  <p class="t20 abs fade" style="--x:20;--y:1590;--w:886">Продажи росли, география тоже. «Жука» собирали в Германии, Бразилии, Мексике, Южной Африке, и везде к нему относились как к чему-то домашнему. Реклама Volkswagen к этому времени продавала уже не столько машину, сколько образ жизни — простой и без показухи.</p>
+  <p class="t20 abs fade" style="--x:370;--y:1740;--w:525">Последний классический «жук» сошёл с конвейера в мексиканской Пуэбле 30 июля 2003 года. Всего их сделали 21 529 464. Для одних это была первая машина, для других — герой фильма, для третьих — символ целого десятилетия. Мало какой автомобиль успел побывать всем этим сразу.</p>
+  <i class="abs" data-car="silhouette" style="--x:720;--y:2290"></i>
+</section>
+
+<!-- 11-epilogue.html -->
+<!-- 11 ЭПИЛОГ -->
+<section class="flow epi" id="ch-epilogue" data-section="epilogue" style="--h:2960">
+  <p class="label t20 abs" style="--x:20;--y:58">Эпилог</p>
+  <figure class="ph abs reveal-img epi__sheet" style="--x:1245;--y:30;--w:175;--h:235" data-speed="-0.2"><img src="img/poster-think-small.png" alt=""></figure>
+  <figure class="ph abs reveal-img epi__sheet" style="--x:546;--y:470;--w:349;--h:235" data-speed="0.35"><img src="img/10-herbie.png" alt=""></figure>
+  <figure class="ph abs reveal-img epi__sheet" style="--x:20;--y:560;--w:175;--h:235" data-speed="-0.3"><img src="img/poster-nobody-thumb.png" alt=""></figure>
+  <h2 class="stair t59 med">
+    <span class="line abs" style="--x:20;--y:102"><i>Volkswagen Beetle —</i></span>
+    <span class="line abs" style="--x:372;--y:164"><i>перестал быть просто</i></span>
+    <span class="line abs" style="--x:686;--y:226"><i>автомобилем.</i></span>
+    <span class="line abs" style="--x:1070;--y:288"><i>Он стал</i></span>
+    <span class="line abs punch" style="--x:1208;--y:350"><i><em>героем.</em></i></span>
+  </h2>
+  <p class="t20 abs fade" style="--x:372;--y:378;--w:349">В 1999 году журнал Advertising Age назвал Think Small лучшей рекламной кампанией XX века.</p>
+  <p class="t101 med abs words epi__big" style="--x:20;--y:457;--w:1400">Честность и минимализм, которые перевернули маркетинг.</p>
+  <p class="t20 abs fade" style="--x:895;--y:810;--w:363">Её до сих пор разбирают на первых лекциях по рекламе — как пример того, что простая мысль сильнее громкой.</p>
+  <figure class="ph abs reveal-img epi__sheet" style="--x:1245;--y:800;--w:175;--h:175" data-speed="-0.45"><img src="img/10-hippie.png" alt=""></figure>
+  <i class="abs" data-car="epilogue" style="--x:1130;--y:1085"></i>
+  <h2 class="stair t59 med">
+    <span class="line abs" style="--x:20;--y:900"><i>Beetle — это</i></span>
+    <span class="line abs" style="--x:146;--y:962"><i>больше,</i></span>
+    <span class="line abs" style="--x:370;--y:1024"><i>чем машина.</i></span>
+    <span class="line abs punch" style="--x:370;--y:1210"><i><em>Это символ</em></i></span>
+    <span class="line abs" style="--x:370;--y:1272"><i>эпохи,</i></span>
+    <span class="line abs" style="--x:545;--y:1334"><i>который</i></span>
+    <span class="line abs" style="--x:720;--y:1396"><i>продолжает вдохновлять.</i></span>
+  </h2>
+  <p class="t20 abs fade" style="--x:20;--y:1500;--w:588">После неё изменилась не только автомобильная реклама. Агентства начали сажать арт-директора и копирайтера за один стол, а с читателем — говорить как со взрослым.</p>
+  <figure class="ph abs reveal-img epi__sheet epi__sheet--cut" style="--x:20;--y:1600;--w:525;--h:357" data-speed="0.12"><img src="img/10-helmets.png" alt=""></figure>
+  <figure class="ph abs reveal-img epi__sheet" style="--x:1070;--y:1640;--w:349;--h:216" data-speed="-0.2"><img src="img/10-herbie.png" alt=""></figure>
+  <p class="t20 abs fade" style="--x:720;--y:1720;--w:301">Урок простой: меньше слов, больше смысла.</p>
+  <figure class="ph abs reveal-img epi__sheet" style="--x:1245;--y:1960;--w:175;--h:230" data-speed="0.3"><img src="img/10-poster-2shapes.png" alt=""></figure>
+  <p class="t101 med abs words epi__big" style="--x:20;--y:2110;--w:1118">Показывай не иллюзии, а реальность.</p>
+  <figure class="ph abs reveal-img epi__sheet" style="--x:195;--y:2420;--w:350;--h:460" data-speed="-0.1"><img src="img/poster-think-small.png" alt=""></figure>
+  <p class="t32 abs fade" style="--x:895;--y:2440;--w:525">Think Small доказала: честность и уважение к уму читателя работают лучше громких обещаний. Шестьдесят с лишним лет спустя это всё ещё звучит свежо.</p>
+</section>
+
+<!-- 12-finale.html -->
+<!-- 12 ФИНАЛ -->
+<section class="scene finale" data-section="finale">
+  <div class="finale__space" aria-hidden="true"></div>
+  <div class="stage">
+    <svg class="abs finale__vw" style="--x:166;--y:-150;--w:1108" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><circle cx="12" cy="12" r="10.6"/><circle cx="12" cy="12" r="8.6"/><path d="M7.4 5.4l4.6 8.6 4.6-8.6M4.6 9.3L9.2 18l2.8-5.2 2.8 5.2 4.6-8.7"/></svg>
+    <h2 class="finale__type">
+      <span class="abs line t101 med" style="--x:228;--y:96"><i>Иногда,</i></span>
+      <span class="abs line t47" style="--x:597;--y:135"><i>чтобы</i></span>
+      <span class="abs line t47" style="--x:740;--y:191"><i>стать <em>великим,</em></i></span>
+      <span class="abs line t47" style="--x:1070;--y:242"><i>нужно</i></span>
+      <span class="abs line t47" style="--x:1070;--y:298"><i>быть</i></span>
+      <span class="abs finale__small med" style="--x:9;--y:330">маленьким</span>
+    </h2>
+    <p class="abs finale__end t32 med" style="--x:520;--y:452;--w:400">Think small.</p>
+  </div>
+</section>
+
+<!-- 13-footer.html -->
+<!-- 13 ФУТЕР -->
+<footer class="foot" data-section="footer">
+  <div class="foot__panel">
+    <p class="abs foot__logo"><span class="t59 med">Think</span><span class="t20">Small</span></p>
+    <i class="abs" data-car="footer" style="--x:175;--y:400"></i>
+    <nav class="abs foot__nav t47 med" style="--x:352;--y:52" aria-label="Главы">
+      <a href="#ch-preface"><span>Предисловие</span><sup>01</sup></a>
+      <a href="#ch-horizon"><span>Новый горизонт</span><sup>02</sup></a>
+      <a href="#ch-war"><span>Испытание войной</span><sup>03</sup></a>
+      <a href="#ch-alien"><span>Чужак в Америке</span><sup>04</sup></a>
+      <a href="#ch-boom"><span>Маркетинговый бум</span><sup>05</sup></a>
+      <a href="#ch-generation"><span>Символ поколения</span><sup>06</sup></a>
+      <a href="#ch-epilogue"><span>Эпилог</span><sup>07</sup></a>
+    </nav>
+    <div class="abs foot__credits t20" style="--x:1050;--y:66;--w:330">
+      <p><small>Дизайн и история</small>MO / Alex</p>
+      <p><small>3D-модель</small><a href="https://sketchfab.com/3d-models/vw-beetle-3d29ae085bc34e848fde037f42ef6d7b" target="_blank" rel="noopener">«VW Beetle», LucasPresoto</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Текстуры удалены, геометрия упрощена.</p>
+      <p><small>Шрифты</small>Nimbus Sans L (URW), DAMN</p>
+      <p><small>Оригинальная реклама</small>Doyle Dane Bernbach для Volkswagen</p>
+    </div>
+    <div class="abs foot__lang t20" style="--x:10;--y:690"><button type="button">Eng</button><button type="button">Deu</button><button type="button" aria-current="true">Rus</button></div>
+    <a class="abs foot__top t20" href="#top" style="--x:352;--y:690">Наверх ↑</a>
+    <p class="abs foot__year t20" style="--x:1050;--y:690">Longread, 2025</p>
+  </div>
+</footer>
+</main>
+<nav class="menu" aria-hidden="true">
+  <div class="menu__bg"></div>
+  <div class="menu__word" aria-hidden="true">KAFER</div>
+  <ol class="menu__list">
+    <li><a href="#ch-preface"><i><b>Предисловие</b></i><sup>01</sup></a></li>
+    <li><a href="#ch-horizon"><i><b>Новый горизонт</b></i><sup>02</sup></a></li>
+    <li><a href="#ch-war"><i><b>Испытание войной</b></i><sup>03</sup></a></li>
+    <li><a href="#ch-alien"><i><b>Чужак в Америке</b></i><sup>04</sup></a></li>
+    <li><a href="#ch-boom"><i><b>Маркетинговый бум</b></i><sup>05</sup></a></li>
+    <li><a href="#ch-generation"><i><b>Символ поколения</b></i><sup>06</sup></a></li>
+    <li><a href="#ch-epilogue"><i><b>Эпилог</b></i><sup>07</sup></a></li>
+  </ol>
+  <p class="menu__title"><span class="t59 med">Think</span><span class="t20">Small</span></p>
+  <p class="menu__lang t20"><span>Eng</span><span>Deu</span><span class="on">Rus</span></p>
+</nav>
+
+<!-- POSTER VIEWER -->
+<div class="viewer" hidden data-lenis-prevent>
+  <div class="viewer__bg"></div>
+  <div class="viewer__head"><p class="t59 med viewer__title"></p><p class="t20 viewer__year"></p></div>
+  <button class="viewer__close" aria-label="Закрыть">×</button>
+  <div class="viewer__scroll">
+    <img class="viewer__poster" src="" alt="">
+    <div class="viewer__copy t20"></div>
+  </div>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/sections/02-horizon.js"></script>
+<script src="js/sections/03-war.js"></script>
+<script src="js/sections/06-boom.js"></script>
+<script src="js/sections/08-lemon.js"></script>
+<script src="js/sections/09-rumors.js"></script>
+<script src="js/sections/10-generation.js"></script>
+<script src="js/sections/11-epilogue.js"></script>
+<script src="js/sections/12-finale.js"></script>
+<script src="js/sections/13-footer.js"></script>
+<script src="js/sections/90-menu.js"></script>
+<script src="js/sections/91-system.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+<script type="module" src="js/scene3d.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+/* 03 Испытание войной */
+.war{background:var(--blue)}
+.war .giant--1945{color:#cdd5da}
+.war .stair,.war .words,.war .fade{z-index:2}
+.war .ht{background:var(--blue);position:absolute}
+.war .ht img{filter:grayscale(1) contrast(1.35);mix-blend-mode:multiply}
+.war .ht::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.5;
+  background:radial-gradient(circle,#bac3c9 0 26%,transparent 30%) 0 0/calc(4*var(--u)) calc(4*var(--u)),radial-gradient(circle,#bac3c9 0 26%,transparent 30%) calc(2*var(--u)) calc(2*var(--u))/calc(4*var(--u)) calc(4*var(--u))}
+.war-next{background:var(--ink);color:var(--paper)}
+.war-next__sky{position:absolute;inset:0;opacity:.5;
+  background:radial-gradient(circle,rgba(219,222,224,.5) 0 12%,transparent 16%) 0 0/calc(9*var(--u)) calc(9*var(--u));
+  -webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 100%,#000 0,transparent 75%);mask-image:radial-gradient(ellipse 70% 55% at 50% 100%,#000 0,transparent 75%)}
+.war-next__title{font-weight:400}
+.war-next .wl{display:block;overflow:hidden;white-space:nowrap;padding-bottom:.14em}
+.war-next .wl>i{display:inline-block;font-style:normal;will-change:transform}
+.war-next__road{width:100vw;height:1px;background:rgba(219,222,224,.5);transform-origin:0 50%}

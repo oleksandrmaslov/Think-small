@@ -1,0 +1,13 @@
+/* 08 Lemon */
+.lemon{background:var(--paper);overflow:hidden}
+.lemon__ring{width:calc(74*var(--u));height:calc(74*var(--u));margin:calc(-37*var(--u)) 0 0 calc(-37*var(--u));border:calc(2*var(--u)) solid var(--ink);box-shadow:0 0 0 calc(2*var(--u)) var(--paper),inset 0 0 0 calc(2*var(--u)) var(--paper);border-radius:50%;z-index:61;transform:scale(0);opacity:0;transition:transform .8s cubic-bezier(.2,1.4,.3,1),opacity .3s}
+.lemon__ring::after{content:"";position:absolute;inset:calc(-10*var(--u));border:1px solid var(--ink);border-radius:50%;opacity:.5;animation:lemon-pulse 1.8s ease-out infinite}
+@keyframes lemon-pulse{0%{transform:scale(.8);opacity:.6}100%{transform:scale(1.7);opacity:0}}
+.lemon__label{white-space:nowrap;opacity:0;transform:translateY(calc(20*var(--u)));transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.lemon__arrow{height:auto;z-index:61}
+.lemon__arrow path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s cubic-bezier(.6,0,.2,1) .15s}
+.lemon.found .lemon__ring{transform:scale(1);opacity:1}
+.lemon.found .lemon__label{opacity:1;transform:none}
+.lemon.found .lemon__arrow path{stroke-dashoffset:0}
+.lemon__wedge{position:absolute;left:0;right:0;bottom:-1px;height:calc(290*var(--u));background:var(--ink);clip-path:polygon(0 86%,100% 0,100% 100%,0 100%)}
+@media (prefers-reduced-motion:reduce){.lemon__ring::after{animation:none}}
