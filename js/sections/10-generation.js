@@ -7,7 +7,7 @@
     const letters = $$('.giant--shapes .ch', el);
     const tl = gsap.timeline({ defaults: { ease: 'none' }, onUpdate: () => { car.shapesP = tl.progress(); },
       scrollTrigger: { trigger: el, start: 'top top', end: '+=220%', pin: true, scrub: 1, invalidateOnRefresh: true } });
-    tl.from(letters, { yPercent: 104, duration: .9, stagger: .06, ease: 'power3.out' }, 0)
+    tl.from(letters, { yPercent: 68, duration: .9, stagger: .06, ease: 'power3.out' }, 0)
       .from($$('.shapes__title .line i', el), { yPercent: 115, duration: .6, stagger: .12, ease: 'power3.out' }, .2)
       .from('.shapes__bottle', { y: () => 520 * u(), rotate: -14, duration: .9, ease: 'power3.out' }, .9)
       .from('.shapes__ring--a', { scale: 0, opacity: 0, duration: .9, ease: 'power2.out' }, 1.5)
@@ -68,6 +68,6 @@
     const a = aSil.getBoundingClientRect();
     if (a.top > c.vh * 2 || a.top < -c.vh * 4) return null;
     const sp = c.clamp01((c.vh * 1.5 - a.top) / (c.vh * 1.5));
-    return { x: a.left + c.lerp(-900, 0, c.smooth(0, 0.8, sp)) * c.u, y: a.top, w: 1380 * c.u, yaw: 0, pitch: 0, weight: c.smooth(0.02, 0.3, sp) };
+    return { x: a.left + c.lerp(-900, 0, c.smooth(0, 0.8, sp)) * c.u, y: a.top+a.height/2, w: 1270 * c.u, yaw: 0, pitch: 0, weight: c.smooth(0.02, 0.3, sp) };
   });
 })();

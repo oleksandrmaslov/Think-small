@@ -1,0 +1,28 @@
+.hero{--unit:min(var(--u),.12vh)}
+.hero .stage{inset:0;margin:auto;width:calc(1440*var(--unit));height:calc(800*var(--unit))}
+.hero__proof,.hero__page{position:absolute;inset:0}
+.hero__page{transform-origin:center;background:var(--paper)}
+.hero__title,.hero .loader__count{position:absolute;top:calc(65*var(--unit));left:calc(12*var(--unit));font-size:calc(342*var(--unit));line-height:.94;font-weight:bold;letter-spacing:-.069em;white-space:nowrap}
+.hero__title>span{font-size:.37em;letter-spacing:-.065em;margin-left:-.18em}
+.hero__title .period{display:inline-block}
+.hero__lead,.hero__byline,.hero__start,.hero .loader__quote,.skip-intro{position:absolute;left:calc(20*var(--unit))}
+.hero__lead,.hero .loader__quote{top:55%;width:25%;font-size:calc(32*var(--unit));line-height:1.06;letter-spacing:-.035em}
+.hero__byline,.hero__start,.skip-intro{bottom:6%;font-size:max(14px,calc(16*var(--unit)));line-height:1.18;letter-spacing:0}
+.hero__start,.skip-intro{left:auto;right:calc(20*var(--unit));text-decoration:underline;text-underline-offset:.24em}
+.hero .hero__car{left:29%;top:43%;width:70%;height:54%}
+.print-car{overflow:hidden;mix-blend-mode:multiply;pointer-events:none;position:absolute}
+.print-car img,.hero .hero__car img{position:absolute;width:148%;height:auto;top:50%;left:50%;transform:translate(-50%,-56%);opacity:1;filter:url(#print)}
+.print-car:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff 0 18%,transparent 21%) 0 0/4px 4px;mix-blend-mode:screen;opacity:.5}
+.has-3d .hero__car{visibility:hidden}
+.hero .loader__count{top:12%;font-variant-numeric:tabular-nums}
+.hero__proof{display:none}
+.preface .stair,.preface__answer{font-size:calc(110*var(--u));line-height:.98;letter-spacing:-.054em;font-weight:bold}
+.preface__answer{font-size:calc(80*var(--u));white-space:nowrap}
+.preface figure{mix-blend-mode:multiply}
+.preface figure img{filter:grayscale(1) contrast(1.18)}
+.hero__proof{overflow:hidden}
+.giant--kafer{color:#c6cdd1}
+.proof-cars{position:absolute;display:flex;bottom:8%;left:28%;width:44%;gap:6%}
+.proof-cars img{width:28%;mix-blend-mode:multiply}
+.proof-cars img:first-child{opacity:.23}
+.proof-cars img:nth-child(2){opacity:.5}

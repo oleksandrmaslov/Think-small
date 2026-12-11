@@ -1,0 +1,189 @@
+/* Recompose the reading sections in source order. Keep the typeset spreads
+   on the 1440 grid so their camera and letter positions still agree. */
+@media(max-width:1000px){
+ :root{--edge:clamp(16px,4vw,32px)}
+ .chrome__chap,.cursor{display:none}
+ .brand{left:var(--edge);font-size:16px}
+ .burger{right:var(--edge);width:104px}
+ .runner{width:38px}
+ .hero .stage{width:100%;height:100svh}
+ .hero__title,.hero .loader__count{left:3%;top:13%;font-size:min(34vw,21svh);line-height:.91}
+ .hero__title>span{display:block;text-align:right;margin:0;font-size:.55em}
+ .hero .hero__car{width:100%;left:0;top:50%;height:min(47vw,30svh);transform:translateY(-18%)}
+ .hero__lead,.hero .loader__quote{top:auto;bottom:14%;width:84%;font-size:clamp(20px,5.5vw,32px);left:var(--edge)}
+ .hero__byline,.hero__start,.skip-intro{bottom:5%;left:var(--edge);font-size:14px}
+ .hero__start,.skip-intro{right:var(--edge);left:auto;padding-block:10px}
+ .hero .loader__count{top:24%}
+ .giant--kafer{top:18%}
+ .proof-cars{bottom:39%;left:9%;width:82%}
+ .chap{grid-template-columns:auto 1fr auto;column-gap:12px;padding:14px var(--edge) 5px;font-size:11px}
+ .chap span:nth-child(n){grid-column:auto}
+ .chap span:last-child{display:none}
+ .chap:before{left:var(--edge);right:var(--edge)}
+ .flow:not(.nobody){height:auto;display:flex;flex-direction:column;padding:36px var(--edge) 72px;gap:28px}
+ .flow:not(.nobody)>.abs,.flow .stair .line,.horizon__people>.abs,.foot__panel>.abs{position:relative;inset:auto;width:auto}
+ .flow:not(.nobody) .line,.cap,.preface__answer{white-space:normal}
+ .flow .line i{max-width:100%}
+ .flow .stair,.flow .stair .line,.preface__answer{font-size:clamp(30px,8.3vw,70px);line-height:1;letter-spacing:-.045em}
+ .preface .stair .line{font-size:15vw;font-weight:bold}
+ .flow .stair .line:nth-child(even){text-align:right}
+ .flow .stair{margin:12px 0}
+ .flow .stair em{display:inline}
+ .preface .stair{order:-1}
+ .flow .t20,.epi__close,.bold__sub{font-size:clamp(17px,2.9vw,22px);line-height:1.31}
+ .flow .t32,.epi__edit .t32,.flow .t47{font-size:clamp(23px,5.8vw,42px);line-height:1.1;letter-spacing:-.036em}
+ .flow .t47{font-size:clamp(27px,7vw,56px)}
+ .flow p.t20:not(.whisper){max-width:52ch;align-self:flex-start}
+ .cols2{column-count:1}
+ .flow .ph{height:auto;aspect-ratio:var(--w)/var(--h);transform:none!important}
+ .flow .cap{margin-top:-18px;font-size:11px;line-height:1.36}
+ .flow .giant{top:18%}
+ .horizon__blueprint{height:42vw;margin-block:12px}
+ .horizon__blueprint:before,.horizon__blueprint:after{font-size:12px;top:3px}
+ body:not(.has-3d) .horizon__blueprint:after{width:60%;height:90%}
+ .flow .horizon__people{display:grid;grid-template-columns:1fr 1fr;gap:10px;height:auto}
+ .horizon__people h3{display:contents}
+ .horizon__people h3 .line:nth-child(n){font-size:4.9vw;text-align:left}
+ .horizon__people .horizon__role{font-size:clamp(14px,3.6vw,20px)}
+ .horizon__people br{display:block}
+ .horizon__people>i.abs{position:absolute;top:-20%;left:50%}
+ .horizon-line__thumb{left:auto;right:var(--edge);padding:6px;width:106px!important}
+ .war .war__ruins,.horizon>figure.ph,.gen--people figure.ph{aspect-ratio:1.2}
+ .war [data-car=ghost],.alien [data-car=spin],.herbie [data-car=silhouette]{height:40vw}
+ body:not(.has-3d) [data-car=ghost]::after{width:62vw;height:100%}
+ .flow.alien>img.abs{width:48%;align-self:center}
+ .flow.alien .whisper:nth-of-type(even){align-self:flex-end}
+ .flow.alien .line[data-car]{width:fit-content}
+ .flow.alien .line[data-car=he]{left:42%}
+ .boom__head .line{padding:0 0 .14em}
+ .flow .boom__sheet{height:auto;aspect-ratio:490/700;max-width:72%;align-self:end}
+ .boom__date{font-size:32vw}
+ .flow .epi__layout{width:100%;height:auto;aspect-ratio:700/935}
+ .epi h2,.epi__last{font-size:10.1vw}
+ .epi__layout strong{font-size:10vw}
+ .epi__edit label{margin-top:1em}
+ .epi__reset{margin-top:0}
+ .flow .herbie__helmets{max-width:100%;height:auto}
+ .herbie .herbie__wide{aspect-ratio:2.2}
+ .silhouette-car{width:92vw;height:42vw}
+ .flow .abs[data-car=people],.flow .abs[data-car=gen-intro]{margin:0 auto;height:20vw}
+ .gen i[data-car]{align-self:center}
+ .flow .abs[data-car=silhouette],.flow .abs[data-car=spin],.flow .abs[data-car=ghost]{margin-inline:auto}
+ body:not(.has-3d) .gen i[data-car]{width:42%;background:url(../img/beetle-34.png) center/contain no-repeat;filter:invert(1)}
+ .poster-thumb__cap{font-size:11px;line-height:1.1;letter-spacing:0}
+ .bold__sub{left:31%;top:89%;width:65%!important}
+ .bold .poster-thumb,.rumors__thumb,.shapes .poster-thumb{left:3%;width:21%!important;top:84%}
+ .success__card{width:60%!important;top:94%;left:6%}
+ .rumors__aside{font-size:4vw}
+ .shapes__title{font-size:6vw;top:-24%;width:auto!important}
+ .nobody .poster-thumb{right:3%;left:auto;width:18%!important}
+ .nobody .poster-thumb__cap{font-size:10px}
+ .lemon .stage{width:100%;height:min(100svh,960px);inset:0;margin:auto}
+ .lemon h2{font-size:21vw;left:3%;top:7%}
+ .lemon__ad{right:4%;width:17%;top:6%}
+ .lemon__inspection{left:3%;top:24%;width:94%;height:min(46vw,26%)}
+ .lemon__notes{left:var(--edge);width:calc(100% - 2*var(--edge));top:53%}
+ .lemon__question{font-size:clamp(28px,7vw,47px);margin:12px 0}
+ .lemon__toggle{margin:12px 0}
+ .lemon:before{height:7%}
+ .foot{padding:0}
+ .foot__panel{height:auto;display:flex;flex-direction:column;gap:24px;padding:36px var(--edge)}
+ .foot__logo .t59{font-size:44px}
+ .foot__logo .t20{margin-top:20px}
+ .foot__panel i.abs{position:absolute;left:80%;top:58px}
+ body:not(.has-3d) .foot__panel:after{left:80%;top:58px;width:26%;height:66px}
+ .foot__nav,.menu__list a{font-size:min(7vw,46px)}
+ .foot__nav sup,.menu__list sup{font-size:13px}
+ .foot__nav{gap:0}
+ .foot__nav a,.menu__list a{min-height:44px;align-items:center;gap:8px}
+ .foot__credits{gap:16px}
+ .foot__credits small{font-size:12px;letter-spacing:.03em;text-transform:uppercase}
+ .foot__lang{display:none}
+ .menu__list{left:var(--edge)}
+ .menu__title,.menu__lang{display:none}
+ .viewer__head{background:var(--ink);padding:22px 65px 15px var(--edge);top:0;left:0;max-width:100%;width:100%}
+ .viewer__title{font-size:21px}
+ .viewer__year{font-size:14px;margin-top:6px}
+ .viewer__close{top:8px}
+ .viewer__scroll{padding:130px var(--edge) 60px}
+ .viewer__copy{font-size:18px}
+}
+@media(max-width:1000px) and (max-aspect-ratio: 4/5){
+ .scene:not(.hero,.lemon,.horizon-line,.finale){height:100svh}
+ .scene:not(.hero,.lemon,.horizon-line,.finale) .stage{top:calc(50% - 400*var(--u))}
+ .bold__disc{height:300vw;width:300vw;margin-left:-150vw}
+ .bold__sub{top:82%}
+ .highway{bottom:-144%}
+ .highway .print-car{height:15%;top:8%}
+}
+@media(max-width:1000px) and (min-aspect-ratio:4/5){
+ .hero .stage{height:min(100svh,80vw)}
+ .hero__title{font-size:min(26vw,35vh);top:16%}
+ .hero__title>span{display:inline;font-size:.37em}
+ .hero .hero__car{left:38%;top:56%;width:60%;height:29vw}
+ .hero__lead{font-size:clamp(16px,3vw,28px);width:33%;bottom:21%}
+ .hero__start{left:25%;right:auto}
+ .hero__byline,.hero__start{font-size:12px}
+ .bold__sub{top:80%;font-size:16px}
+ .bold .poster-thumb,.rumors__thumb,.shapes .poster-thumb{width:12%!important;top:54%}
+ .success__card{top:79%}
+ .shapes__title{font-size:4vw;top:5%}
+ .lemon{min-height:570px}
+ .lemon .stage{height:100%}
+ .lemon h2{font-size:18vw;top:0}
+ .lemon__ad{width:12%;top:3%}
+ .lemon__inspection{top:32%;width:51%;height:60%}
+ .lemon__notes{top:34%;left:56%;width:40%}
+ .lemon__notes p.t20{font-size:15px}
+ .lemon__question,.lemon__toggle{margin:8px 0}
+}
+@media(max-width:600px) and (max-height:740px){
+ .lemon__notes{top:48%}
+ .lemon__toggle,.lemon__question{margin:7px 0}
+ .lemon__notes p.t20{font-size:15px}
+ .lemon__inspection{top:22%}
+ .lemon:before{height:4%}
+ .hero__lead{bottom:15%;font-size:18px}
+ .hero .hero__car{top:51%}
+}
+@media(max-height:520px){
+ .menu__list a{font-size:5.6vh;min-height:0}
+ .menu__list{left:8%}
+ .menu__title,.menu__lang{display:none}
+ .hero__byline,.hero__start{bottom:1%}
+}
+@media(max-width:1000px) and (max-aspect-ratio:4/5){
+ .rumors__aside{top:78%}
+ .rumors__title .line{font-size:9vw}
+ .rumors__title .line:first-child{top:-10%}
+ .rumors__title .line:nth-child(2){top:7%}
+ .rumors__title .rumors__no{left:4%;top:58%}
+ .rumors .poster-thumb{top:103%}
+ .success__title{font-size:9vw;left:7%;top:-4%}
+ .success__card{font-size:18px;top:106%;width:84%!important}
+ .small__a{top:-14%}
+ .small__c{top:97%}
+ .shapes__title{font-size:8vw;top:-31%}
+ .shapes .poster-thumb{top:100%}
+ .flow .horizon__people h3 .line:nth-child(n){font-size:4.65vw}
+ .war-next__title .wl{font-size:6vw}
+ .bold__sub{top:92%}
+ .bold .poster-thumb{top:92%}
+}
+@media(max-width:1000px) and (max-height:620px){
+ .lemon{min-height:640px}
+ .lemon .stage{height:100%}
+ .hero__lead{bottom:13%;font-size:16px}
+ .hero__byline,.hero__start{font-size:12px;bottom:3%}
+}
+@media(max-width:1000px) and (orientation:landscape){
+ .hero .hero__car{height:min(29vw,44vh);width:min(60vw,92vh)}
+ .hero__lead{font-size:min(2.7vw,4.1vh)}
+ .hero__title{font-size:min(26vw,32vh)}
+ .hero__start{left:27%}
+ .lemon .stage{height:100%}
+ .lemon__notes{top:34%}
+ .lemon__inspection{top:33%}
+ .bold__sub{top:72%;font-size:clamp(14px,2vw,17px)}
+ .bold .poster-thumb__cap,.rumors .poster-thumb__cap,.shapes .poster-thumb__cap{font-size:10px}
+}

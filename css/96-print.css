@@ -1,0 +1,93 @@
+:root{--paper:#e4e7e7;--pale:var(--paper);--blue:#b4c1c9;--ink:#121416;--micro:max(12px,calc(14*var(--u)))}
+body{letter-spacing:-.025em}
+main{overflow:clip}
+.grain{animation:none;inset:0;opacity:.09}
+.gridlines{opacity:0}
+::selection{background:#28323a;color:var(--paper)}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.t20{font-size:max(1rem,calc(20*var(--u)));line-height:1.31}
+.t47{font-size:calc(44*var(--u))}
+.t101,.t160,.t295,.finale__small{line-height:.99;letter-spacing:-.046em}
+.line{padding:.05em .13em .16em .04em;margin:-.05em -.13em -.16em -.04em}
+.chap,.chrome__chap,.cap,.poster-thumb__cap,.burger span{font-size:var(--micro);letter-spacing:.05em;font-variant-numeric:tabular-nums;text-transform:uppercase}
+.chap span:nth-child(1),.chap span:nth-child(4),.cap,.cap b,.chrome__chap i,.horizon__role,.foot__credits small,.foot__year{opacity:1}
+body .words .w{opacity:.76}
+body .words .w.on{opacity:1}
+.chrome{color:#ededed;transition:transform .35s}
+.chrome.reading{transform:translateY(-100px)}
+.chrome:focus-within,.chrome:has([aria-expanded=true]){transform:none}
+.brand{top:20px;font-weight:bold;font-size:18px;gap:7px}
+.brand svg{width:27px;height:27px}
+.chrome__chap{top:26px}
+.burger{top:12px;height:44px;width:116px;justify-content:center;gap:6px}
+.burger span{position:absolute;left:0;top:15px}
+.burger i,.burger:hover i,.burger:hover i:first-child{width:42px;height:2px;transition:transform .4s}
+.burger[aria-expanded=true] i{transform:translateY(4px) rotate(45deg)}
+.burger[aria-expanded=true] i:last-child{transform:translateY(-4px) rotate(-45deg)}
+.runner{width:calc(52*var(--u));mix-blend-mode:difference;filter:invert(1)}
+.poster-thumb__img,.horizon-line__thumb,.herbie__wide,.foot__panel,.gen--people,.fsheet{border-radius:0}
+.poster-thumb__img{background:var(--paper);box-shadow:0 1px 2px #12141655,0 8px 14px -5px #12141633}
+.poster-thumb__img img,.viewer__poster,.fsheet img{filter:grayscale(1);mix-blend-mode:multiply;object-fit:contain}
+.poster-thumb__cap{line-height:1.3}
+.rumors,.rumors-out,.viewer__copy,.viewer__head,.viewer__close{color:var(--paper)}
+.rumors__thumb .poster-thumb__img,.shapes .poster-thumb__img{background:#b8c0c4}
+.viewer__bg{background:var(--ink);backdrop-filter:none}
+.viewer__head{top:6vh;max-width:24vw}
+.viewer__title{font-size:clamp(26px,3vw,58px);line-height:1;letter-spacing:-.04em}
+.viewer__year{margin-top:12px}
+.viewer__poster{mix-blend-mode:normal;filter:grayscale(1) brightness(.88);margin:auto;max-width:100%;width:auto;max-height:80vh;box-shadow:0 2px 4px #0009,0 22px 40px #0004}
+.viewer__scroll{padding:6vh 25vw 10vh}
+.viewer__close{top:4vh;width:52px;height:52px;font-size:40px}
+.viewer__copy{margin:36px auto 0;display:block;max-width:60ch}
+.viewer__copy p+p{margin-top:1em}
+.horizon__blueprint:before,.horizon__blueprint:after{opacity:1}
+.hero__proof[hidden]{display:none!important}
+.menu__word{color:#212528}
+.menu__list{top:50%;transform:translateY(-50%)}
+.menu__list a{font-size:min(8.5vh,5.2vw)}
+.hero__start{right:auto;left:calc(195*var(--unit))}
+.hero__title{letter-spacing:-.055em}
+.lemon h2{font-size:calc(318*var(--u))}
+.lemon__notes{top:45%}
+.lemon__inspection{top:44%;height:52%}
+.print-car:after{background:radial-gradient(circle,#fff 0 22%,transparent 26%) 0 0/4px 4px;opacity:.42;mix-blend-mode:soft-light}
+.no-gl .print-car:after{display:none}
+.no-gl .highway .print-car{mix-blend-mode:normal}
+body:not(.has-3d) :where(.horizon__blueprint,.success .stage,.small .stage,.rumors .stage,.shapes .stage,.foot__panel,[data-car=ghost])::after{
+ content:"";position:absolute;background:url(../img/beetle-34.png) center/contain no-repeat;width:calc(240*var(--u));height:calc(165*var(--u));left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none
+}
+body:not(.has-3d) .horizon__blueprint::after{left:50%;top:50%;right:auto;bottom:auto}
+body:not(.has-3d) .success .stage::after{left:79%;top:66%}
+body:not(.has-3d) .small .stage::after{left:45%;top:39%}
+body:not(.has-3d) .rumors .stage::after{width:51%;height:62%;left:86%;top:52%;filter:invert(1);transform:translate(-50%,-50%) scaleX(-1)}
+body:not(.has-3d) .shapes .stage::after{width:36%;height:50%;left:71%;top:54%;filter:invert(1)}
+body:not(.has-3d) .foot__panel::after{left:12%;filter:invert(1)}
+body.reduced .small__word{transform:scale(.3)}
+body.reduced .runner{display:none}
+body.reduced *{transition:none!important;animation:none!important}
+@media(min-width:1001px) and (min-aspect-ratio: 19/10){
+ .lemon .stage,.bold .stage,.rumors .stage,.shapes .stage,.small .stage,.success .stage,.war-next .stage{scale:var(--fit,1)}
+}
+body:not(.has-3d) .horizon__blueprint::before{content:'Typ 1 · 1938'}
+.horizon__role{font-size:max(16px,calc(19*var(--u)))}
+.herbie__wide,.gen--people .ph{background:var(--paper)}
+.herbie__wide img,.gen--people .ph img{mix-blend-mode:multiply}
+.gen--people .ph{background:#bfc7cb}
+.shapes__bottle{filter:grayscale(1) brightness(.86)}
+.menu__list li{padding:.12em;margin:-.08em}
+.reduced .viewer *{transform:none!important;opacity:1!important}
+.reduced .hero__proof{display:none}
+.chrome__chap{pointer-events:none}
+.silhouette-car{width:88vw;height:41vw;left:50%;top:50%;transform:translate(-50%,-50%)}
+.has-3d .silhouette-car{display:none}
+.horizon__people h3 .line{font-size:calc(52*var(--u));line-height:1.08}
+.finale__end b{vertical-align:baseline}
+.foot__nav a,.menu__list a{font-variant-numeric:tabular-nums}
+.gen--people .ph{transform:none!important}
+@media(min-width:1001px){
+ .hero__start{left:max(154px,calc(212*var(--unit)))}
+ .boom__head .line{margin-inline:0}
+}
+.chrome:has([aria-expanded=true]) .chrome__chap{display:none}
+.chrome:has([aria-expanded=true]) .brand{pointer-events:none}
+.foot__credits small{font-weight:bold}

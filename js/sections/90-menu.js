@@ -26,6 +26,7 @@
         .to('.menu__bg', { scaleY: 0, duration: .7, ease: 'expo.inOut' }, .25);
       TS.lenis && TS.lenis.start();
     }
+    if(TS.reduce) tl.progress(1);
   };
   burger.addEventListener('click', () => set(!open));
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });

@@ -1,9 +1,14 @@
-/* 11 Эпилог: printed sheets drifting over big statements */
-.epi{background:var(--paper)}
-.epi__big{line-height:1.05;z-index:3}
-.epi__big .w{opacity:.12}
-.epi .stair,.epi p.t20,.epi p.t32{z-index:3}
-.epi__sheet{z-index:2;background:#fff;border-radius:calc(6*var(--u));box-shadow:0 calc(18*var(--u)) calc(50*var(--u)) rgba(45,45,45,.16)}
-.epi__sheet img{filter:grayscale(1) contrast(1.08)}
-.epi__sheet--cut{background:var(--blue)}
-.epi__sheet--cut img{object-fit:cover;object-position:50% 20%}
+.epi h2,.epi__last{font-size:calc(152*var(--u));line-height:1;letter-spacing:-.065em;font-weight:bold}
+.epi__layout{height:calc(935*var(--u));background:#c5cdd1;box-shadow:0 2px 4px #13171b44,0 23px 36px -14px #13171b38;overflow:hidden}
+.epi__sample{position:absolute;left:8%;top:9%;width:82%;aspect-ratio:2;max-width:92%}
+.epi__sample .print-car{inset:0}
+.has-3d .epi__sample .print-car{visibility:hidden}
+.epi__layout strong{position:absolute;bottom:0;left:0;right:0;background:var(--paper);padding:10% 0;font-size:calc(70*var(--u));line-height:1;letter-spacing:-.055em;text-align:center}
+.epi__edit label{display:flex;justify-content:space-between;margin-top:2em;font-size:max(16px,calc(18*var(--u)))}
+.epi__edit output{font-variant-numeric:tabular-nums}
+.epi__edit input{display:block;width:100%;height:46px;cursor:ew-resize;appearance:none;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat;color:inherit;margin-bottom:1em}
+.epi__edit input::-moz-range-thumb{border:none;width:22px;height:22px;border-radius:50%;background:var(--ink)}
+.epi__edit input::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:var(--ink)}
+.epi__reset{margin-top:1em;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.epi__close{font-size:max(16px,calc(20*var(--u)));line-height:1.28}
+.epi__last{font-size:calc(97*var(--u))}

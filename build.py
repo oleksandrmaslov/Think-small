@@ -11,7 +11,7 @@ ls = lambda pat: sorted(os.path.relpath(p, root).replace(os.sep, '/') for p in g
 styles = '\n'.join(f'<link rel="stylesheet" href="{p}">' for p in ls('css/*.css'))
 scripts = '\n'.join(['<script src="vendor/gsap.min.js"></script>', '<script src="vendor/ScrollTrigger.min.js"></script>', '<script src="vendor/lenis.min.js"></script>', '<script src="js/main.js"></script>']
     + [f'<script src="{p}"></script>' for p in ls('js/sections/*.js')]
-    + ['<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>', '<script type="module" src="js/scene3d.js"></script>'])
+    + ['<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>', '<script type="module" src="js/renderer.js"></script>'])
 body = '\n'.join(f'<!-- {os.path.basename(p)} -->\n' + rd(p) for p in ls('src/sections/*.html'))
 html = rd('src/head.html').replace('<!--STYLES-->', styles) + body + rd('src/tail.html').replace('<!--SCRIPTS-->', scripts)
 open(os.path.join(root, OUT), 'w', encoding='utf-8').write(html)

@@ -22,7 +22,7 @@
     const r = bp.getBoundingClientRect();
     if (r.top > c.vh * 1.3 || r.bottom < -c.vh * 0.6) return null;
     const t = c.through(r);
-    return { x: r.left + r.width * 0.5, y: r.top + r.height * 0.52, w: 300 * c.u, yaw: -0.5 - t * Math.PI * 2, pitch: 0.16, reveal: c.smooth(0.1, 0.3, t) * (1 - c.smooth(0.8, 0.92, t)), weight: c.smooth(0.06, 0.1, t) * (1 - c.smooth(0.92, 0.96, t)) };
+    return { x: r.left + r.width * 0.5, y: r.top + r.height * 0.52, w: r.width * .85, yaw: -0.5 - t * Math.PI * 2, pitch: 0.16, reveal: c.smooth(0.1, 0.3, t) * (1 - c.smooth(0.8, 0.92, t)), weight: c.smooth(0.06, 0.1, t) * (1 - c.smooth(0.92, 0.96, t)) };
   });
   // tiny, nose to the reader, between its two fathers
   const eng = document.querySelector('[data-car="engineers"]');

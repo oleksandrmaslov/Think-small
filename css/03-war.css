@@ -14,3 +14,13 @@
 .war-next .wl{display:block;overflow:hidden;white-space:nowrap;padding-bottom:.14em}
 .war-next .wl>i{display:inline-block;font-style:normal;will-change:transform}
 .war-next__road{width:100vw;height:1px;background:rgba(219,222,224,.5);transform-origin:0 50%}
+.war-next .wl{font-size:calc(90*var(--u));letter-spacing:-.045em;padding-right:.2em}
+.war-next .wl:last-child{top:calc(305*var(--u))}
+.highway{position:absolute;inset:55% 0 -12%;overflow:hidden;perspective:calc(420*var(--u));perspective-origin:50% 0}
+.highway .war-next__road{position:absolute;bottom:0;left:12%;width:76%;height:900%;transform:rotateX(76deg);transform-origin:50% 100%;background:var(--paper);display:flex;flex-direction:column}
+.war-next__road i{flex:1;border-top:calc(4*var(--u)) solid #687079;background:linear-gradient(90deg,transparent 4%,#939da2 4% 4.2%,transparent 4.2% 95.8%,#939da2 95.8% 96%,transparent 96%)}
+.war-next__road i:nth-child(even){background-color:#c3ccd1}
+.highway .print-car{width:36%;height:50%;top:22%;left:32%}
+.has-3d .highway .print-car{display:none}
+.war-next__road i{position:relative}
+.war-next__road i:after{content:'';position:absolute;left:49%;width:2%;height:60%;top:20%;background:var(--ink)}

@@ -8,7 +8,7 @@
     const letters = $$('.giant--rumors .ch', el);
     const lines = $$('.rumors__title .line i', el);
     const tl = gsap.timeline({ defaults: { ease: 'none' }, onUpdate: () => { p = tl.progress(); }, scrollTrigger: { trigger: el, start: 'top top', end: '+=240%', pin: true, scrub: 1, invalidateOnRefresh: true } });
-    tl.from(letters, { yPercent: 102, duration: .7, stagger: .07, ease: 'power3.out' }, 0)
+    tl.from(letters, { yPercent: 74, duration: .7, stagger: .07, ease: 'power3.out' }, 0)
       .from(lines[0], { yPercent: 118, duration: .45, ease: 'power3.out' }, .2)
       .from(lines[1], { yPercent: 118, duration: .45, ease: 'power3.out' }, .4)
       .from($('.rumors__thumb', el), { opacity: 0, y: () => 40 * u(), duration: .4, ease: 'power2.out' }, .7)

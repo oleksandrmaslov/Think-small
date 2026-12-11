@@ -10,9 +10,13 @@
     const lines = $$('.wl > i', el);
     gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 45%' } })
       .from(lines, { yPercent: 115, skewX: (i) => (i === 2 ? -24 : 0), duration: 1.3, stagger: .12, ease: 'expo.out' }, 0)
-      .from($('.war-next__road', el), { scaleX: 0, duration: 1.6, ease: 'expo.out' }, .1);
-    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: el, start: 'top top', end: '+=120%', pin: true, scrub: 1, onUpdate: (s) => { nextP = s.progress; } } })
-      .to($$('.wl', el), { x: (i) => [90, -120, 60][i] * u(), duration: 1 }, 0);
+      .from($('.war-next__road', el), { scaleY: 0, duration: 1.6, ease: 'expo.out' }, .1);
+    const travel = { p:0 };
+    gsap.timeline({ onUpdate:()=>{ nextP=travel.p; }, defaults: { ease: 'none' }, scrollTrigger: { trigger: el, start: 'top top', end: '+=120%', pin: true, scrub: 1,  } })
+      .to($$('.wl', el), { x: (i) => [90, -120, 60][i] * u(), duration: 1 }, 0)
+      .to(travel,{p:1,duration:1},0)
+      .to('.war-next__road',{yPercent:18,duration:1},0)
+      .to('.highway .print-car',{xPercent:0,yPercent:-36,scale:.12,duration:1,ease:'power2.inOut'},0);
   });
 
   // the Beetle after the war: a ghost of thin dots over the ruins, rebuilt as the British restart the line
@@ -23,21 +27,20 @@
     const g = ghost.getBoundingClientRect(), b = brit.getBoundingClientRect();
     if (g.top > c.vh * 1.3 || b.bottom < -c.vh * 0.5) return null;
     const k = c.smooth(c.vh * 0.95, c.vh * 0.45, b.top);      // 0 ruined .. 1 rebuilt
-    const a = { x: g.left, y: g.top, w: 440 * c.u };
+    const a = { x: g.left, y: g.top+g.height/2, w: 440 * c.u };
     const d = { x: b.left - 175 * c.u, y: b.top + b.height * 0.5, w: 300 * c.u };
     const fin = c.smooth(c.vh * 1.15, c.vh * 0.6, g.top);
     const fout = 1 - c.smooth(c.vh * 0.14, -c.vh * 0.1, b.bottom);
     return { x: c.lerp(a.x, d.x, k), y: c.lerp(a.y, d.y, k), w: c.lerp(a.w, d.w, k), yaw: c.lerp(-2.5, -0.55, k), pitch: c.lerp(0.02, 0.12, k), roll: c.lerp(-0.16, 0, k), reveal: c.lerp(0.3, 1, k) * fin * fout, weight: c.smooth(0, 0.08, fin) * c.smooth(0, 0.06, fout) };
   });
-  // night: it drives out along the horizon, headlights first, towards America
-  const next = document.querySelector('.war-next');
-  const road = document.querySelector('.war-next__road');
-  TS.carZone(330, (c) => {
-    if (!next) return null;
-    const s = next.getBoundingClientRect();
-    if (s.top > c.vh || s.bottom < 0) return null;
-    const p = nextP, rr = road.getBoundingClientRect();
-    const x = c.vw * (-0.2 + 0.62 * c.smooth(0.02, 0.45, p) + 0.85 * c.smooth(0.62, 1, p) * c.smooth(0.62, 1, p));
-    return { x, y: rr.top - 62 * c.u, w: 360 * c.u, yaw: -0.14, pitch: 0.03, ink: 1, reveal: c.smooth(c.vh * 0.5, 0, s.top) * c.smooth(c.vh * 0.5, c.vh, s.bottom), weight: c.smooth(c.vh * 0.6, c.vh * 0.1, s.top) };
+  // Drive into the fold of a continuous strip of ad pages.
+  const stage = $('.war-next .stage');
+  TS.carZone(330,c=>{
+    const r=stage.getBoundingClientRect();
+    if(r.top>c.vh || r.bottom<0)return null;
+    const t=c.smooth(0,1,nextP);
+    return { x:c.vw*.5,y:r.top+c.lerp(644,568,t)*c.u,w:c.lerp(530,66,t)*c.u,
+      yaw:c.lerp(.38,Math.PI/2,c.smooth(0,.44,nextP)),pitch:.09,
+      reveal:c.smooth(c.vh*.6,0,r.top),weight:c.smooth(c.vh*.8,c.vh*.4,r.top) };
   });
 })();

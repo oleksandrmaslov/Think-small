@@ -1,21 +1,29 @@
-/* 08 Lemon: the Beetle turns its face to the reader, who then finds the scratch on the bumper */
 (() => {
-  const { $ } = TS;
-  const sec = $('.lemon'), anchor = $('[data-car="lemon"]');
-  let turn = TS.reduce ? 1 : 0;
-
-  TS.section('lemon', (el) => {
-    ScrollTrigger.create({ trigger: anchor, start: 'top 95%', end: 'top 48%', scrub: 1,
-      onUpdate: (s) => { turn = s.progress; el.classList.toggle('found', s.progress > .93); } });
+  const { $, reduce }=TS;
+  const sec=$('.lemon'), anchor=$('.lemon__inspection'), button=$('.lemon__toggle');
+  const camera={approach:reduce?1:0,inside:0};
+  let manual=false;
+  function show(inside){
+    sec.classList.toggle('inside',inside);
+    button.setAttribute('aria-expanded',inside);
+    button.textContent=inside?'Вернуться к машине':'Заглянуть в салон';
+    $('#verdict').hidden=!inside;
+    gsap.to(camera,{inside:+inside,duration:reduce?0:.74,ease:'power3.inOut',overwrite:true});
+  }
+  button.addEventListener('click',()=>{manual=true;show(!sec.classList.contains('inside'))});
+  TS.section('lemon',()=>{
+    gsap.timeline({scrollTrigger:{trigger:sec,start:'top top',end:'+=140%',scrub:.65,pin:true,
+      onUpdate:s=>{if(!manual && (s.progress>.64)!==sec.classList.contains('inside'))show(s.progress>.64)}
+    }}).to(camera,{approach:1,duration:.55,ease:'power2.inOut'},0)
+      .from('.lemon h2',{yPercent:12,duration:.55,ease:'power3.out'},0)
+      .to({},{duration:.45},.55);
   });
-
-  TS.carZone(810, (c) => {
-    const s = sec.getBoundingClientRect();
-    if (s.top > c.vh * 1.3 || s.bottom < -c.vh * .6) return null;
-    const a = anchor.getBoundingClientRect();
-    const k = c.smooth(0, 1, turn);
-    return { x: a.left - (1 - k) * 420 * c.u, y: a.top, w: c.lerp(700, 900, k) * c.u, yaw: c.lerp(0.25, c.FRONT + 0.52, k), pitch: c.lerp(.02, .07, k),
-      reveal: c.smooth(c.vh * 1.25, c.vh * .9, a.top) * c.smooth(-c.vh * .12, c.vh * .12, a.top),
-      weight: c.smooth(c.vh * 1.4, c.vh * 1.1, a.top) };
+  TS.carZone(810,c=>{
+    const r=anchor.getBoundingClientRect();
+    if(r.top>c.vh*1.3 || r.bottom<0)return null;
+    const k=camera.approach;
+    return {x:r.left+r.width*(.5-.04*k),y:r.top+r.height/2,w:r.width*(.92+.12*k+.38*camera.inside),
+      yaw:c.lerp(-.18,c.FRONT+.52,k),pitch:.07,reveal:1-camera.inside,
+      weight:c.smooth(1.18,.92,r.top/c.vh)};
   });
 })();

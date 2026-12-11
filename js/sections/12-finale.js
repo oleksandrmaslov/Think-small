@@ -9,55 +9,66 @@
     const small = chars($('.finale__small', el));
     const lines = $$('.finale__type .line i', el);
 
-    /* pages: [kind, content, width, aspect] scattered in depth, never on the axis the Beetle travels along */
-    const pages = [
-      ['img', 'img/poster-think-small.png', 300, 1.32], ['ad', 'Lemon.', 280, 1.32], ['img', 'img/10-hippie.png', 300, 1], ['tone', '', 240, 1.32],
-      ['img', 'img/10-poster-2shapes.png', 300, 1.32], ['ad', 'Think small.', 320, 1.32], ['img', 'img/10-herbie.png', 520, .5], ['img', 'img/poster-nobody-thumb.png', 260, 1.32],
-      ['ad', 'Lemon.', 300, 1.32], ['tone', '', 200, 1], ['img', 'img/poster-think-small.png', 340, 1.32], ['ad', 'Think small.', 260, 1.32],
-      ['img', 'img/10-hippie.png', 260, 1], ['img', 'img/10-poster-2shapes.png', 280, 1.32], ['tone', '', 260, 1.32], ['img', 'img/10-herbie.png', 460, .5],
-      ['ad', 'Lemon.', 240, 1.32], ['img', 'img/poster-think-small.png', 280, 1.32],
+    const deck = [
+      ['poster-think-small',300,1.43],['08-poster-lemon',240,1.31],['10-hippie',300,1],
+      ['09-poster-couldnt',210,1.31],['10-herbie',560,.29],['poster-nobody-thumb',225,1.31],
+      ['10-poster-2shapes',300,1.31],['03-ruins',360,1.15],['cadillac',440,.69],
+      ['02-porsche',320,.65],['beetle-front',320,.64],['poster-think-small',320,1.43]
     ];
-    const deck = pages.concat(pages.slice(3), pages.slice(0, 8));
-    const sheets = deck.map(([kind, content, w, ar], i) => {
-      const d = document.createElement('div');
-      d.className = 'fsheet fsheet--' + kind;
-      d.style.width = `calc(${w}*var(--u))`; d.style.height = `calc(${w * ar}*var(--u))`;
-      d.style.margin = `calc(${-w * ar / 2}*var(--u)) 0 0 calc(${-w / 2}*var(--u))`;
-      if (kind === 'img') { const im = new Image(); im.src = content; im.alt = ''; d.appendChild(im); }
-      if (kind === 'ad') { const b = document.createElement('b'); b.textContent = content; b.style.fontSize = `calc(${w * .13}*var(--u))`; d.appendChild(b); }
+    const sheets = deck.map(([name,w,ar],i)=>{
+      const d=document.createElement('div'), im=new Image();
+      d.className='fsheet';
+      d.style.width='calc('+w+'*var(--u))';
+      d.style.aspectRatio=1/ar;
+      im.src='img/'+name+'.png';
+      im.alt='';
+      d.appendChild(im);
       space.appendChild(d);
-      const ang = i * 2.399963 + .6; // golden angle: an even spiral around the axis
-      const rad = 330 + (i % 5) * 95;
-      return { d, x: Math.cos(ang) * rad * 1.5, y: Math.sin(ang) * rad * .8, z0: -700 - i * 500, rot: ((i * 37) % 30) - 15, ry: ((i * 53) % 50) - 25 };
+      const angle=i*2.4+.4;
+      return {d,x:Math.cos(angle)*720,y:Math.sin(angle)*475,z0:-900-i*700,rot:i%2?-12:12,ry:Math.cos(angle)*32};
     });
-    const TRAVEL = 18500;
+    const TRAVEL=9700;
     const fly = { p: 0 };
     const place = () => sheets.forEach((s) => {
       const z = s.z0 + fly.p * TRAVEL;
       const near = z > 500 ? Math.max(0, 1 - (z - 500) / 300) : 1;
       const far = Math.min(1, Math.max(0, (z + 7000) / 1500));
-      gsap.set(s.d, { x: s.x * u(), y: s.y * u(), z: z * u(), rotation: s.rot + fly.p * s.rot * 2, rotationY: s.ry * (1 - fly.p), opacity: fly.p <= 0 ? 0 : near * far });
+      gsap.set(s.d, { xPercent:-50, yPercent:-50, x: s.x * u(), y: s.y * u(), z: z * u(), rotation: s.rot + fly.p * s.rot * 2, rotationY: s.ry * (1 - fly.p), opacity: Math.min(1,fly.p*24) * near * far });
     });
     place();
 
     /* zoom centre: the bowl of the soft sign, so the word opens like a door instead of flooding the page with ink */
     const origin = () => { const st = $('.stage', el).getBoundingClientRect(), r = small[5].getBoundingClientRect(); return `${r.left - st.left + r.width * .75}px ${r.top - st.top + r.height * .69}px`; };
     gsap.set(type, { transformOrigin: origin() });
+    addEventListener('resize',()=>{
+      const mark=small[5];
+      gsap.set(type,{transformOrigin:(mark.parentNode.offsetLeft+mark.offsetLeft+mark.offsetWidth*.75)+'px '+(mark.parentNode.offsetTop+mark.offsetTop+mark.offsetHeight*.69)+'px'});
+      place();
+    });
     gsap.set(lines.slice(1), { yPercent: 115 });
     gsap.set(small, { yPercent: 120 });
     gsap.set('.finale__small', { overflow: 'hidden', display: 'inline-block' });
+    const centerDot = () => $('.finale__end span').offsetWidth * -.5;
     const tl = gsap.timeline({ defaults: { ease: 'none' }, onUpdate: () => { car.finP = tl.progress(); },
       scrollTrigger: { trigger: el, start: 'top top', end: '+=520%', pin: true, scrub: 1, invalidateOnRefresh: true } });
     tl.to(lines.slice(1), { yPercent: 0, duration: .7, stagger: .28, ease: 'power3.out' }, .1)
       .from('.finale__vw', { rotate: -50, scale: .7, opacity: 0, duration: 2.2, ease: 'power2.out' }, 0)
       .to(small, { yPercent: 0, duration: .8, stagger: .06, ease: 'power3.out' }, 1.3)
       .set('.finale__small', { overflow: 'visible' }, 2.7)
-      .to(fly, { p: 1, duration: 7, ease: 'power1.inOut', onUpdate: place }, 2.6)
+      .to(fly, { p: 1, duration: 6.4, ease: 'power1.inOut', onUpdate: place }, 2.6)
       .to(type, { scale: 60, duration: 4.4, ease: 'power3.in' }, 3)
       .to('.finale__vw', { scale: 5, rotate: 90, opacity: 0, duration: 3.6, ease: 'power2.in' }, 3)
       .to(type, { opacity: 0, duration: .5 }, 7)
-      .to('.finale__end', { opacity: 1, duration: .6 }, 9.2)
-      .to({}, { duration: .5 }, 9.8);
+      .fromTo('.finale__car',{scale:2.8,opacity:0},{scale:1,opacity:1,duration:1.1},5.3)
+      .to('.finale__car',{scale:.045,duration:2.65,ease:'power2.inOut'},6.4)
+      .to('.finale__car',{opacity:0,duration:.23},8.9)
+      .fromTo('.finale__end b',{scale:0},{scale:1,duration:.3},8.84)
+      .fromTo('.finale__end span',{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0)',duration:.55,ease:'power2.out'},9.13)
+      .fromTo('.finale__end',{x:centerDot,yPercent:-28},{x:0,yPercent:0,duration:.55,ease:'power2.out'},9.13)
+      .to('.finale__end span',{clipPath:'inset(0 0 0 100%)',duration:.6,ease:'power3.inOut'},10.5)
+      .to('.finale__end',{x:centerDot,yPercent:-28,duration:.6,ease:'power3.inOut'},10.5)
+      .to('.runner',{opacity:0,duration:.38},7.8)
+      .to({}, { duration: .5 },11.1);
   });
 
   const el = document.querySelector('.finale'), stage = document.querySelector('.finale .stage');
@@ -66,10 +77,10 @@
     if (r.top > c.vh * 1.2 || r.bottom < -c.vh) return null;
     const s = stage.getBoundingClientRect();
     const p = c.st.finP;
-    const a = c.smooth(0.3, 0.9, p);
+    const a = c.smooth(.38,.766,p);
     const e = a * a * (3 - 2 * a);
-    return { x: c.vw / 2, y: s.top + c.lerp(420, 400, e) * c.u, w: 4200 * Math.pow(58 / 4200, c.lerp(a, e, .5)) * c.u,
+    return { x: c.vw / 2, y: s.top + c.lerp(420, 400, e) * c.u, w: 4200 * Math.pow(34 / 4200, c.lerp(a, e, .5)) * c.u,
       yaw: c.lerp(c.FRONT - Math.PI * 2, -0.5, e), pitch: c.lerp(0.02, 0.14, e), roll: 0,
-      reveal: c.smooth(0.27, 0.36, p) * (1 - c.smooth(-c.vh * 0.12, -c.vh * 0.4, r.top)), weight: c.smooth(c.vh * 0.9, c.vh * 0.15, r.top) };
+      reveal: c.smooth(.33,.42,p) * (1-c.smooth(.76,.785,p)) * (1 - c.smooth(-c.vh * 0.12, -c.vh * 0.4, r.top)), weight: c.smooth(c.vh * 0.9, c.vh * 0.15, r.top) };
   });
 })();
