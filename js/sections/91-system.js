@@ -22,7 +22,7 @@
     row.className = 'chap';
     row.style.background = cs.backgroundColor === 'rgba(0, 0, 0, 0)' ? '' : cs.backgroundColor;
     row.style.color = cs.color;
-    row.innerHTML = `<span>(${pad(i + 1)})</span><span>${title}</span><span>${years}</span><span>${pad(i + 1)} / ${pad(CH.length)}</span>`;
+    row.innerHTML = `<span>(${pad(i + 1)})</span><span>${title}</span><span>${years}</span>`;
     sec.parentNode.insertBefore(row, sec);
     live.push({ row, n: i + 1, title });
   });

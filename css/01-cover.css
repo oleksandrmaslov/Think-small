@@ -1,28 +1,68 @@
-.hero{--unit:min(var(--u),.12vh)}
-.hero .stage{inset:0;margin:auto;width:calc(1440*var(--unit));height:calc(800*var(--unit))}
+/* One eight-column print. The large word stays behind the title as the year resolves. */
+.hero{--unit:min(var(--u),.127svh);--stock:#dbdee0;background:var(--stock);color:#242628}
+.hero .stage{inset:0;width:100%;height:100svh;margin:auto}
 .hero__proof,.hero__page{position:absolute;inset:0}
-.hero__page{transform-origin:center;background:var(--paper)}
-.hero__title,.hero .loader__count{position:absolute;top:calc(65*var(--unit));left:calc(12*var(--unit));font-size:calc(342*var(--unit));line-height:.94;font-weight:bold;letter-spacing:-.069em;white-space:nowrap}
-.hero__title>span{font-size:.37em;letter-spacing:-.065em;margin-left:-.18em}
-.hero__title .period{display:inline-block}
-.hero__lead,.hero__byline,.hero__start,.hero .loader__quote,.skip-intro{position:absolute;left:calc(20*var(--unit))}
-.hero__lead,.hero .loader__quote{top:55%;width:25%;font-size:calc(32*var(--unit));line-height:1.06;letter-spacing:-.035em}
-.hero__byline,.hero__start,.skip-intro{bottom:6%;font-size:max(14px,calc(16*var(--unit)));line-height:1.18;letter-spacing:0}
-.hero__start,.skip-intro{left:auto;right:calc(20*var(--unit));text-decoration:underline;text-underline-offset:.24em}
-.hero .hero__car{left:29%;top:43%;width:70%;height:54%}
+.hero__page{background:var(--stock);isolation:isolate}
+.hero__back{position:absolute;inset:2.75% calc(20*var(--u));overflow:hidden}
+.hero .giant--kafer{color:#f7f8f8}
+.hero .giant--kafer .giant__in{transform:scale(var(--sx,1),calc(var(--sy,1)*var(--stretch,1)))}
+.hero__title,.hero .loader__count{position:absolute;left:25.48%;top:calc(4.7% - .137em);font-size:calc(295*var(--unit));line-height:.96;font-weight:400;letter-spacing:-.031em;white-space:nowrap;z-index:2}
+.hero__title>span{display:inline-block;font-size:.272em;letter-spacing:-.04em;margin-left:-.55em;-webkit-text-stroke:.022em}
+.hero__meta{position:absolute;inset:auto 0 6% 0;display:grid;grid-template-columns:repeat(8,1fr);margin-inline:calc(20*var(--u));align-items:end;font-size:clamp(15px,calc(20*var(--unit)),32px);line-height:1.13;letter-spacing:-.027em}
+.hero__meta>*,.hero__meta .hero__monogram{position:static}
+.hero__monogram{letter-spacing:-.15em}
+.hero__lead{grid-column:3/6;max-width:22em;text-wrap:balance}
+.hero__byline{grid-column:6/8}
+.hero__start{grid-column:8;text-align:right;white-space:nowrap}
+.hero__start b{font-weight:400;display:inline-block;transition:transform .35s}
+.hero__start:hover b{transform:translateY(.25em)}
+.hero .hero__car{left:50%;top:56.2%;width:calc(990*var(--unit));height:calc(428*var(--unit));translate:-50% -50%;opacity:.28}
 .print-car{overflow:hidden;mix-blend-mode:multiply;pointer-events:none;position:absolute}
 .print-car img,.hero .hero__car img{position:absolute;width:148%;height:auto;top:50%;left:50%;transform:translate(-50%,-56%);opacity:1;filter:url(#print)}
-.print-car:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff 0 18%,transparent 21%) 0 0/4px 4px;mix-blend-mode:screen;opacity:.5}
+.print-car:after{content:"";position:absolute;inset:0;pointer-events:none}
 .has-3d .hero__car{visibility:hidden}
-.hero .loader__count{top:12%;font-variant-numeric:tabular-nums}
-.hero__proof{display:none}
-.preface .stair,.preface__answer{font-size:calc(110*var(--u));line-height:.98;letter-spacing:-.054em;font-weight:bold}
-.preface__answer{font-size:calc(80*var(--u));white-space:nowrap}
-.preface figure{mix-blend-mode:multiply}
-.preface figure img{filter:grayscale(1) contrast(1.18)}
-.hero__proof{overflow:hidden}
-.giant--kafer{color:#c6cdd1}
-.proof-cars{position:absolute;display:flex;bottom:8%;left:28%;width:44%;gap:6%}
+.hero__proof{display:none;overflow:hidden}
+.hero .loader__count{font-variant-numeric:tabular-nums}
+.hero .loader__quote,.skip-intro{position:absolute;left:25.69%;top:44%;font-size:calc(32*var(--unit));line-height:1.07}
+.skip-intro{top:auto;bottom:6%;left:auto;right:1.39%;font-size:max(15px,calc(20*var(--unit)));text-decoration:underline;text-underline-offset:.2em}
+.proof-cars{position:absolute;display:flex;bottom:8%;left:25.69%;width:44%;gap:6%}
 .proof-cars img{width:28%;mix-blend-mode:multiply}
 .proof-cars img:first-child{opacity:.23}
 .proof-cars img:nth-child(2){opacity:.5}
+.preface .stair,.preface__answer{font-size:calc(123*var(--u));line-height:.98;letter-spacing:-.052em;font-weight:400}
+.preface__answer{font-size:calc(105*var(--u));white-space:nowrap}
+.preface__answer em{display:block;text-align:right}
+.preface figure{mix-blend-mode:multiply}
+.preface figure img{filter:grayscale(1) contrast(1.13);height:100%}
+@media(max-aspect-ratio: 6/5){
+ .hero__title,.hero .loader__count{top:10%;left:13%;font-size:24vw}
+ .hero .hero__car{width:min(90vw,95svh);height:min(41vw,41svh);top:56%}
+ .hero__meta{margin-inline:4%;bottom:6%}
+ .hero__lead{grid-column:2/6}
+ .hero__byline{grid-column:6/9;text-align:right}
+ .hero__start{position:absolute;right:0;bottom:-2em}
+}
+@media(max-width:650px) and (orientation:portrait){
+ .hero__title,.hero .loader__count{top:15%;left:4%;font-size:38.5vw}
+ .hero__title>span{display:block;text-align:right;font-size:.38em;margin:-.06em 0 0}
+ .hero .hero__car{width:100%;height:47vw;top:55%}
+ .hero__meta{bottom:6%;gap:25px 0;font-size:14px}
+ .hero__lead{grid-column:2/9;grid-row:1;font-size:clamp(17px,4.9vw,22px);max-width:18em}
+ .hero__byline{grid-column:2/6;grid-row:2;text-align:left}
+ .hero__monogram{grid-row:2}
+ .hero__start{grid-column:6/9;grid-row:2;position:static;padding-block:8px;margin-bottom:-8px}
+ .hero .loader__quote{font-size:6vw;left:15%}
+ .proof-cars{left:15%;width:72%;bottom:25%}
+ .skip-intro{right:4%}
+}
+@media(max-width:650px) and (max-height:740px) and (orientation:portrait){
+ .hero__title,.hero .loader__count{top:12%;font-size:min(37vw,20svh)}
+ .hero .hero__car{top:53%;width:92vw;height:40vw}
+ .hero__meta{gap:16px 0;font-size:13px}
+ .hero__lead{font-size:16px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .hero__meta{font-size:12px;bottom:4%}
+ .hero__lead{grid-column:2/5}
+ .hero .hero__car{width:105svh;height:46svh;top:54%}
+}

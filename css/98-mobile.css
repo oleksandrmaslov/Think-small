@@ -3,33 +3,25 @@
 @media(max-width:1000px){
  :root{--edge:clamp(16px,4vw,32px)}
  .chrome__chap,.cursor{display:none}
- .brand{left:var(--edge);font-size:16px}
- .burger{right:var(--edge);width:104px}
  .runner{width:38px}
- .hero .stage{width:100%;height:100svh}
- .hero__title,.hero .loader__count{left:3%;top:13%;font-size:min(34vw,21svh);line-height:.91}
- .hero__title>span{display:block;text-align:right;margin:0;font-size:.55em}
- .hero .hero__car{width:100%;left:0;top:50%;height:min(47vw,30svh);transform:translateY(-18%)}
- .hero__lead,.hero .loader__quote{top:auto;bottom:14%;width:84%;font-size:clamp(20px,5.5vw,32px);left:var(--edge)}
- .hero__byline,.hero__start,.skip-intro{bottom:5%;left:var(--edge);font-size:14px}
- .hero__start,.skip-intro{right:var(--edge);left:auto;padding-block:10px}
- .hero .loader__count{top:24%}
- .giant--kafer{top:18%}
- .proof-cars{bottom:39%;left:9%;width:82%}
  .chap{grid-template-columns:auto 1fr auto;column-gap:12px;padding:14px var(--edge) 5px;font-size:11px}
  .chap span:nth-child(n){grid-column:auto}
- .chap span:last-child{display:none}
+ .chap span:last-child{grid-column:auto}
  .chap:before{left:var(--edge);right:var(--edge)}
  .flow:not(.nobody){height:auto;display:flex;flex-direction:column;padding:36px var(--edge) 72px;gap:28px}
  .flow:not(.nobody)>.abs,.flow .stair .line,.horizon__people>.abs,.foot__panel>.abs{position:relative;inset:auto;width:auto}
  .flow:not(.nobody) .line,.cap,.preface__answer{white-space:normal}
  .flow .line i{max-width:100%}
  .flow .stair,.flow .stair .line,.preface__answer{font-size:clamp(30px,8.3vw,70px);line-height:1;letter-spacing:-.045em}
- .preface .stair .line{font-size:15vw;font-weight:bold}
  .flow .stair .line:nth-child(even){text-align:right}
  .flow .stair{margin:12px 0}
  .flow .stair em{display:inline}
- .preface .stair{order:-1}
+ .flow.preface .stair{order:-1}
+ .flow.preface .stair .line{font-size:13vw}
+ .flow.preface .preface__answer{font-size:11vw;line-height:1}
+ .flow.preface figure:first-of-type{margin-left:12%}
+ .flow.preface figure:last-of-type{margin-right:12%}
+ .flow.preface p.t20:last-child{padding-left:12%}
  .flow .t20,.epi__close,.bold__sub{font-size:clamp(17px,2.9vw,22px);line-height:1.31}
  .flow .t32,.epi__edit .t32,.flow .t47{font-size:clamp(23px,5.8vw,42px);line-height:1.1;letter-spacing:-.036em}
  .flow .t47{font-size:clamp(27px,7vw,56px)}
@@ -70,7 +62,7 @@
  .gen i[data-car]{align-self:center}
  .flow .abs[data-car=silhouette],.flow .abs[data-car=spin],.flow .abs[data-car=ghost]{margin-inline:auto}
  body:not(.has-3d) .gen i[data-car]{width:42%;background:url(../img/beetle-34.png) center/contain no-repeat;filter:invert(1)}
- .poster-thumb__cap{font-size:11px;line-height:1.1;letter-spacing:0}
+ .poster-thumb__cap{font-size:12px;line-height:1.1;letter-spacing:0}
  .bold__sub{left:31%;top:89%;width:65%!important}
  .bold .poster-thumb,.rumors__thumb,.shapes .poster-thumb{left:3%;width:21%!important;top:84%}
  .success__card{width:60%!important;top:94%;left:6%}
@@ -117,13 +109,6 @@
  .highway .print-car{height:15%;top:8%}
 }
 @media(max-width:1000px) and (min-aspect-ratio:4/5){
- .hero .stage{height:min(100svh,80vw)}
- .hero__title{font-size:min(26vw,35vh);top:16%}
- .hero__title>span{display:inline;font-size:.37em}
- .hero .hero__car{left:38%;top:56%;width:60%;height:29vw}
- .hero__lead{font-size:clamp(16px,3vw,28px);width:33%;bottom:21%}
- .hero__start{left:25%;right:auto}
- .hero__byline,.hero__start{font-size:12px}
  .bold__sub{top:80%;font-size:16px}
  .bold .poster-thumb,.rumors__thumb,.shapes .poster-thumb{width:12%!important;top:54%}
  .success__card{top:79%}
@@ -143,14 +128,11 @@
  .lemon__notes p.t20{font-size:15px}
  .lemon__inspection{top:22%}
  .lemon:before{height:4%}
- .hero__lead{bottom:15%;font-size:18px}
- .hero .hero__car{top:51%}
 }
 @media(max-height:520px){
  .menu__list a{font-size:5.6vh;min-height:0}
  .menu__list{left:8%}
  .menu__title,.menu__lang{display:none}
- .hero__byline,.hero__start{bottom:1%}
 }
 @media(max-width:1000px) and (max-aspect-ratio:4/5){
  .rumors__aside{top:78%}
@@ -173,14 +155,8 @@
 @media(max-width:1000px) and (max-height:620px){
  .lemon{min-height:640px}
  .lemon .stage{height:100%}
- .hero__lead{bottom:13%;font-size:16px}
- .hero__byline,.hero__start{font-size:12px;bottom:3%}
 }
 @media(max-width:1000px) and (orientation:landscape){
- .hero .hero__car{height:min(29vw,44vh);width:min(60vw,92vh)}
- .hero__lead{font-size:min(2.7vw,4.1vh)}
- .hero__title{font-size:min(26vw,32vh)}
- .hero__start{left:27%}
  .lemon .stage{height:100%}
  .lemon__notes{top:34%}
  .lemon__inspection{top:33%}

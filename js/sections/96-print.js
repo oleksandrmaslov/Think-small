@@ -4,6 +4,7 @@
   let prev=0, trigger;
   addEventListener('scroll',()=>{
     if(Math.abs(scrollY-prev)<4 && scrollY>0)return;
+    chrome.classList.toggle('at-cover',scrollY<8);
     chrome.classList.toggle('reading',scrollY>90 && scrollY>prev);
     prev=scrollY;
   },{passive:true});

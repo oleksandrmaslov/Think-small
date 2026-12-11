@@ -31,9 +31,9 @@
 <div class="grain" aria-hidden="true"></div>
 <div class="gridlines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-<header class="chrome">
+<header class="chrome at-cover">
   <a class="brand" href="#top"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9.3"/><path d="M7 5.2l5 9.3 5-9.3M4.2 9.5L9 18.6l3-5.6 3 5.6 4.8-9.1"/></svg><span>Volkswagen</span></a>
-  <button class="burger" aria-label="Меню" aria-expanded="false"><span>Главы</span><i></i><i></i></button>
+  <button class="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i><i></i></button>
 </header>
 
 <div class="runner" aria-hidden="true"><img src="img/beetle-side.png" alt=""></div>
@@ -48,34 +48,39 @@
 <!-- 00-hero.html -->
 <section class="scene hero" data-section="hero">
   <div class="stage">
-    <div class="hero__proof" aria-hidden="true">
-      <div class="giant giant--kafer" data-fit="1440,780" style="--x:0;--y:12" aria-hidden="true"><span class="giant__in">KÄFER</span></div>
-      <div class="proof-cars" aria-hidden="true"><img src="img/beetle-side.png" alt=""><img src="img/beetle-side.png" alt=""><img src="img/beetle-side.png" alt=""></div>
-      <div class="loader__count"><span>1938</span></div>
-      <p class="loader__quote">От первого завода<br>до журнальной полосы</p>
-      <button type="button" class="skip-intro">Пропустить</button>
-    </div>
     <div class="hero__page">
-      <h1 class="hero__title" lang="en">Think <span>small<span class="period">.</span></span></h1>
+      <div class="hero__back" aria-hidden="true">
+        <div class="giant giant--kafer" data-fit="1400,745" style="--x:0;--y:0"><span class="giant__in">KAFER</span></div>
+      </div>
+      <div class="hero__proof" aria-hidden="true">
+        <div class="loader__count"><span>1938</span></div>
+        <p class="loader__quote">От первого завода<br>до журнальной полосы</p>
+        <div class="proof-cars" aria-hidden="true"><img src="img/beetle-side.png" alt=""><img src="img/beetle-side.png" alt=""><img src="img/beetle-side.png" alt=""></div>
+        <button type="button" class="skip-intro">Пропустить</button>
+      </div>
+      <h1 class="hero__title" lang="en" aria-label="Think Small">Think <span>Small</span></h1>
       <div class="hero__car print-car" aria-hidden="true"><img src="img/hero-car.png" alt="" fetchpriority="high"></div>
-      <p class="hero__lead">Зачем Volkswagen купил целую полосу в журнале и оставил её почти пустой?</p>
-      <p class="hero__byline">Doyle Dane Bernbach<br>Нью-Йорк, 1959</p>
-      <a class="hero__start" href="#ch-preface">Листайте вниз</a>
+      <div class="hero__meta">
+        <span class="hero__monogram">MO</span>
+        <p class="hero__lead">Зачем Volkswagen купил целую полосу в журнале и оставил её почти пустой?</p>
+        <p class="hero__byline">Doyle Dane Bernbach<br>Нью-Йорк, 1959</p>
+        <a class="hero__start" href="#ch-preface">Листайте вниз <b>↓</b></a>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- 01-preface.html -->
-<section id="ch-preface" class="flow preface" data-section="preface" style="--h:924">
-  <figure class="ph abs reveal-img" style="--x:720;--y:82;--w:700;--h:480" data-speed="-.12"><img src="img/cadillac.png" alt="Хвостовые плавники американского автомобиля 1950-х"></figure>
+<section id="ch-preface" class="flow preface" data-section="preface" style="--h:940">
+  <figure class="ph abs reveal-img" style="--x:895;--y:58;--w:525;--h:360" data-speed="-.12"><img src="img/cadillac.png" alt="Хвостовые плавники американского автомобиля 1950-х"></figure>
   <h2 class="stair">
-    <span class="line abs" style="--x:20;--y:70"><i>Взгляните</i></span>
-    <span class="line abs" style="--x:195;--y:178"><i>на хвост.</i></span>
+    <span class="line abs" style="--x:20;--y:52"><i>Взгляните</i></span>
+    <span class="line abs" style="--x:370;--y:176"><i>на <em>хвост.</em></i></span>
   </h2>
-  <p class="t20 abs fade" style="--x:195;--y:345;--w:385">У «Кадиллака» сзади целый самолёт. Посмотрите, как далеко за крышу уходят плавники. А теперь переведите взгляд на «жука».</p>
-  <figure class="ph abs reveal-img" style="--x:20;--y:530;--w:505;--h:320" data-speed=".07"><img src="img/beetle-front.png" alt="Volkswagen Beetle, вид спереди"></figure>
-  <p class="abs preface__answer fade" style="--x:720;--y:620;--w:700">У него там мотор.</p>
-  <p class="abs t20 fade" style="--x:895;--y:725;--w:430">Если открыть капот спереди, найдёте запаску и место для чемодана. К этой машине приходилось привыкать с обоих концов.</p>
+  <p class="t20 abs fade" style="--x:545;--y:325;--w:320">У «Кадиллака» сзади целый самолёт. Посмотрите, как далеко за крышу уходят плавники. А теперь переведите взгляд на «жука».</p>
+  <figure class="ph abs reveal-img" style="--x:20;--y:356;--w:505;--h:320" data-speed=".07"><img src="img/beetle-front.png" alt="Volkswagen Beetle, вид спереди"></figure>
+  <p class="abs preface__answer fade" style="--x:720;--y:495;--w:700">У него там <em>мотор.</em></p>
+  <p class="abs t20 fade" style="--x:545;--y:694;--w:450">Если открыть капот спереди, найдёте запаску и место для чемодана. К этой машине приходилось привыкать с обоих концов.</p>
 </section>
 
 <!-- 02-horizon.html -->
@@ -306,7 +311,7 @@
       </svg>
     </div>
     <div class="lemon__notes">
-      <p class="lemon__question">Видите брак?</p>
+      <p class="lemon__question">Видите <em>брак?</em></p>
       <p class="t20">В Америке <em>lemon</em> называют машину, с которой одни неприятности. В 1960 году Volkswagen напечатал это слово под фотографией новенького «жука».</p>
       <button class="lemon__toggle" aria-controls="verdict" aria-expanded="false">Заглянуть в салон</button>
       <p id="verdict" class="t20" hidden>Снаружи ничего и не видно. Контролёр Курт Кронер нашёл изъян на хромированной планке бардачка. Пока планку меняли, корабль в Америку ушёл без этого «жука».</p>
