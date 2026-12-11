@@ -59,8 +59,8 @@
       .to(type, { scale: 60, duration: 4.4, ease: 'power3.in' }, 3)
       .to('.finale__vw', { scale: 5, rotate: 90, opacity: 0, duration: 3.6, ease: 'power2.in' }, 3)
       .to(type, { opacity: 0, duration: .5 }, 7)
-      .fromTo('.finale__car',{scale:2.8,opacity:0},{scale:1,opacity:1,duration:1.1},5.3)
-      .to('.finale__car',{scale:.045,duration:2.65,ease:'power2.inOut'},6.4)
+      .fromTo('.finale__car',{scale:1.7,opacity:0},{scale:1,opacity:1,duration:.8},6.7)
+      .to('.finale__car',{scale:.045,duration:1.65,ease:'power2.inOut'},7.45)
       .to('.finale__car',{opacity:0,duration:.23},8.9)
       .fromTo('.finale__end b',{scale:0},{scale:1,duration:.3},8.84)
       .fromTo('.finale__end span',{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0)',duration:.55,ease:'power2.out'},9.13)
@@ -77,10 +77,10 @@
     if (r.top > c.vh * 1.2 || r.bottom < -c.vh) return null;
     const s = stage.getBoundingClientRect();
     const p = c.st.finP;
-    const a = c.smooth(.38,.766,p);
+    const a = c.smooth(.53,.766,p);
     const e = a * a * (3 - 2 * a);
-    return { x: c.vw / 2, y: s.top + c.lerp(420, 400, e) * c.u, w: 4200 * Math.pow(34 / 4200, c.lerp(a, e, .5)) * c.u,
+    return { x: c.vw / 2, y: s.top + c.lerp(420, 400, e) * c.u, w: 1900 * Math.pow(34 / 1900, c.lerp(a, e, .5)) * c.u,
       yaw: c.lerp(c.FRONT - Math.PI * 2, -0.5, e), pitch: c.lerp(0.02, 0.14, e), roll: 0,
-      reveal: c.smooth(.33,.42,p) * (1-c.smooth(.76,.785,p)) * (1 - c.smooth(-c.vh * 0.12, -c.vh * 0.4, r.top)), weight: c.smooth(c.vh * 0.9, c.vh * 0.15, r.top) };
+      reveal: c.smooth(.57,.64,p) * (1-c.smooth(.76,.785,p)) * (1 - c.smooth(-c.vh * 0.12, -c.vh * 0.4, r.top)), weight: c.smooth(c.vh * 0.9, c.vh * 0.15, r.top) };
   });
 })();

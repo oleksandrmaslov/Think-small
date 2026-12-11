@@ -91,3 +91,9 @@ body:not(.has-3d) .horizon__blueprint::before{content:'Typ 1 · 1938'}
 .chrome:has([aria-expanded=true]) .chrome__chap{display:none}
 .chrome:has([aria-expanded=true]) .brand{pointer-events:none}
 .foot__credits small{font-weight:bold}
+/* Keep cut-outs within the colour range of the stock, including light ink. */
+.nobody__bg,.nobody__cut,.tiny-beetle,.bold__beetle,.drive{mix-blend-mode:multiply}
+body:not(.has-3d) :is(.rumors .stage,.shapes .stage,.foot .foot__panel,.gen i[data-car])::after,
+body:not(.has-3d) .gen i[data-car]{filter:invert(1) brightness(.86)}
+body:not(.has-3d) :where(.horizon__blueprint,.success .stage,.small .stage,[data-car=ghost])::after{mix-blend-mode:multiply}
+body:not(.has-3d) :where(.horizon__blueprint,[data-car=ghost])::after,.bold__beetle{filter:brightness(.86)}
