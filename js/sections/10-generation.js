@@ -3,20 +3,11 @@
   const { $, $$, u, car } = TS;
   car.shapesP = TS.reduce ? 1 : 0;
 
-  TS.section('shapes', (el) => {
-    const letters = $$('.giant--shapes .ch', el);
-    const tl = gsap.timeline({ defaults: { ease: 'none' }, onUpdate: () => { car.shapesP = tl.progress(); },
-      scrollTrigger: { trigger: el, start: 'top top', end: '+=220%', pin: true, scrub: 1, invalidateOnRefresh: true } });
-    tl.from(letters, { yPercent: 68, duration: .9, stagger: .06, ease: 'power3.out' }, 0)
-      .from($$('.shapes__title .line i', el), { yPercent: 115, duration: .6, stagger: .12, ease: 'power3.out' }, .2)
-      .from('.shapes__bottle', { clipPath: 'inset(0 0 100% 0)', duration: .62, ease: 'power3.inOut' }, .42)
-      .fromTo($('.stage',el),{'--covered':'100%'},{'--covered':'0%',duration:.66,ease:'power3.inOut'},1.52)
-      .from('.shapes__ring--a', { scale: .8, opacity: 0, duration: .6, ease: 'power2.out' }, .75)
-      .from('.shapes__ring--b', { scale: 0, opacity: 0, duration: .9, ease: 'power2.out' }, 1.7)
-      .to(letters, { opacity: .35, duration: .6 }, 1.7)
-      .from($('.poster-thumb__img', el), { clipPath: 'inset(100% 0% 0% 0%)', duration: .5, ease: 'power2.out' }, 2.1)
-      .from($('.poster-thumb__cap', el), { opacity: 0, duration: .2 }, 2.5)
-      .to({}, { duration: .5 });
+  TS.section('shapes',el=>{
+    gsap.timeline({scrollTrigger:{trigger:el,start:'top top',end:'+=125%',pin:true,scrub:.45}})
+      .from('.shapes-print div',{clipPath:'inset(0 50% 0 0)',duration:.85,ease:'power3.inOut'},.1)
+      .from('.shapes__title .line:last-child i',{yPercent:115,duration:.3,ease:'power2.out'},.56)
+      .to({},{duration:.3});
   });
 
   TS.section('herbie', (el) => {
@@ -28,7 +19,7 @@
 
   /* ---- the Beetle ---- */
   const q = (s) => document.querySelector(s);
-  const aIntro = q('[data-car="gen-intro"]'), elIntro = q('.gen--intro'), aShapes = q('[data-car="shapes"]'), elShapes = q('.shapes'),
+  const aIntro = q('[data-car="gen-intro"]'), elIntro = q('.gen--intro'), elShapes = q('.shapes'),
     aPeople = q('[data-car="people"]'), elPeople = q('.gen--people'), elWide = q('.herbie__wide'), aSil = q('[data-car="silhouette"]');
 
   // beside the headline, light ink on the dark sheet
@@ -39,13 +30,10 @@
     return { x: a.left, y: a.top, w: 330 * c.u, yaw: -0.5 - c.smooth(c.vh, -c.vh, s.top) * 0.6, pitch: 0.1, ink: 1,
       reveal: c.smooth(c.vh * 0.6, c.vh * 0.3, s.top), weight: c.smooth(c.vh * 0.95, c.vh * 0.6, s.top) };
   });
-  // "Две формы": side view turns to the famous face, next to the bottle
-  TS.carZone(1010, (c) => {
-    const s = elShapes.getBoundingClientRect();
-    if (s.top > c.vh * 1.2 || elPeople.getBoundingClientRect().bottom < 0) return null;
-    const a = aShapes.getBoundingClientRect();
-    const p = c.smooth(.46, .71, c.st.shapesP);
-    return { x: a.left + c.lerp(-180, 0, p) * c.u, y: a.top + c.lerp(10, 0, p) * c.u, w: c.lerp(780, 1060, p) * c.u, yaw: c.lerp(-0.25, c.FRONT, p), pitch: 0.03, ink: 1, reveal: c.smooth(.47,.64,c.st.shapesP), weight: c.smooth(c.vh * 0.85, c.vh * 0.15, s.top) };
+  TS.carZone(1010,c=>{
+    const a=elShapes.getBoundingClientRect();
+    if(a.top>c.vh||a.bottom<0)return null;
+    return {x:c.vw*.8,y:a.top,w:330*c.u,yaw:-1,reveal:0,weight:c.smooth(c.vh,.65*c.vh,a.top)};
   });
   // hippies: a slow turntable between the photo and the text
   TS.carZone(1020, (c) => {

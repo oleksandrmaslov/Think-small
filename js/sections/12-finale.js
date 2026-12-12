@@ -65,7 +65,7 @@
       .to('.finale__book i:last-child',{rotationY:89.9,duration:.88,ease:'power2.inOut'},7.95)
       .to('.finale__book',{scale:.025,duration:1.04,ease:'power2.in'},7.84)
       .set('.finale__book',{opacity:0},8.9)
-      .fromTo('.finale__car',{scale:1.7,opacity:0},{scale:.9,opacity:1,duration:.8},6.7)
+      .fromTo('.finale__car',{scale:1,opacity:0},{scale:.9,opacity:1,duration:.8},6.7)
       .to('.finale__car',{scale:.045,duration:1.65,ease:'power2.inOut'},7.45)
       .to('.finale__car',{opacity:0,duration:.23},8.9)
       .fromTo('.finale__end b',{scale:0},{scale:1,duration:.3},8.84)
@@ -86,7 +86,7 @@
     const a = c.smooth(.53,.766,p);
     const e = a * a * (3 - 2 * a);
     // Separate the rotation from the pullback. Hold the full profile across the gutter.
-    const width=c.lerp(1580,850,c.smooth(.57,.646,p));
+    const width=850;
     const fold=c.smooth(.662,.774,p);
     return { x: c.vw / 2, y: s.top + c.lerp(350,400,fold)*c.u, w: c.lerp(width,34,fold)*c.u,
       yaw: c.lerp(c.FRONT - Math.PI * 2, -0.5, e), pitch: c.lerp(0.02, 0.14, e), roll: 0,

@@ -1,42 +1,7 @@
 <section id="ch-alien" class="scene parking" data-section="parking">
   <div class="parking__page">
-    <h2>Попробуйте припарковаться<br><em>в Нью-Йорке.</em></h2>
-    <p class="t20">Вдоль тротуара уже стоят машины и между ними осталось место, мимо которого вы обычно проезжаете. На этот раз притормозите.</p>
-    <div class="curb">
-      <svg viewBox="0 0 1440 418" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Вид сверху. Volkswagen задним ходом занимает место между двумя американскими машинами." role="img">
-        <defs>
-          <pattern id="park-dots" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1h2m0 2h2" stroke="#181a1b" stroke-width="1.5"/></pattern>
-          <pattern id="park-shade" width="18" height="9" patternUnits="userSpaceOnUse"><path d="M-1 1L4 -1M-1 5L12 -1M-1 9L20 -1M7 9L20 3M15 9L20 7" stroke="#e6e5df" stroke-width="1"/></pattern>
-          <g id="sedan" stroke="#e6e5df" stroke-width="2">
-            <path fill="#232426" d="M5 10Q206 -1 466 8L503 22Q516 75 503 129L466 144Q225 152 5 140Z"/>
-            <path d="M12 18L169 15M12 132L169 135M32 29H129L152 41V108L129 122H32ZM347 17H473L486 33V118L473 133H347M351 24L475 37M351 126L475 113"/>
-            <path fill="url(#park-shade)" d="M153 31Q255 2 353 22Q375 73 353 128Q255 148 153 119Q134 70 153 31Z"/>
-            <path fill="#262729" d="M202 26Q252 19 310 25Q333 77 310 127Q252 133 202 124Q184 75 202 26Z"/>
-            <path d="M2 32H16V118H2ZM493 23H506V129H493ZM28 48V103M479 52V98M345 24L368 0M345 128L368 152M0 13H114L150 23M0 137H114L150 127"/>
-            <path stroke-width="5" d="M48 13H119M48 137H119M397 12H467M397 138H467"/>
-          </g>
-          <g id="compact" stroke="#191b1d" stroke-width="2">
-            <path fill="#e6e5df" d="M7 76Q6 17 74 9Q105 -2 164 5L252 5Q310 -2 341 9Q407 19 404 76Q407 133 341 144Q310 154 252 147H164Q105 154 74 144Q6 135 7 76Z"/>
-            <path fill="url(#park-dots)" d="M9 35Q21 12 103 7L139 16H258L317 7Q393 15 401 49L364 37L268 21H139L55 37ZM9 117Q21 140 103 145L139 136H258L317 145Q393 137 401 103L364 115L268 131H139L55 115Z"/>
-            <path fill="#191b1d" d="M90 26Q162 3 278 15Q304 79 278 137Q162 149 90 126Q73 76 90 26Z"/>
-            <path fill="#e6e5df" d="M124 28Q185 15 248 23Q266 76 248 129Q185 137 124 124Q101 76 124 28Z"/>
-            <path d="M287 22Q372 13 387 76Q372 139 287 130M26 52Q64 40 77 29M26 100Q64 112 77 123M295 76H383M6 39Q-3 75 6 113M405 35Q418 77 405 117M288 16L305 -4M288 136L305 156"/>
-            <path stroke-width="5" d="M49 60V92M56 59V93M63 56V96M70 54V98"/>
-            <ellipse cx="371" cy="27" rx="14" ry="8" fill="#e6e5df"/><ellipse cx="371" cy="125" rx="14" ry="8" fill="#e6e5df"/>
-          </g>
-        </defs>
-        <path stroke="#e6e5df" stroke-width="8" d="M0 6H1440"/>
-        <path stroke="#e6e5df" stroke-width="2" d="M478 6v175h-34M962 6v175h34"/>
-        <path stroke="#e6e5df" stroke-width="4" stroke-dasharray="54 38" d="M0 406H1440"/>
-        <use href="#sedan" x="-119" y="33"/><use href="#sedan" x="1049" y="33"/>
-        <path class="curb__route" stroke="#e6e5df" stroke-width="1.8" stroke-dasharray="6 8" d="M1090 279C953 279 817 109 680 109H720"/>
-        <use href="#compact" class="curb__auto" x="0" y="0"/>
-        <g class="curb__measure" stroke="#e6e5df" stroke-width="1.7"><path d="M514 211V277M927 211V277M1052 211V277M927 244h125M936 235l-9 9 9 9M1043 235l9 9-9 9"/><path d="M514 244H927" stroke-dasharray="3 5"/></g>
-        <text class="curb__measure" x="987" y="316" font-family="Text, sans-serif" fill="#e6e5df" text-anchor="middle" font-size="34">≈ 1,25 м</text>
-      </svg>
-    </div>
+  <p class="street">Попробуйте припарковаться в Нью-Йорке. <img class="ico round" src="img/ic-liberty.png" alt=""> Вдоль тротуара уже стоят <span class="curb"><img class="ico" src="img/ic-side.png" alt="три машины"> <img class="ico" src="img/ic-side.png" alt=""> <img class="ico" src="img/ic-side.png" alt=""><img class="curb__auto" src="img/hero-car.png" alt=""></span> и между ними осталось место, мимо которого вы обычно проезжаете. На этот раз притормозите. «Жук» короче обычной американской машины примерно на метр с четвертью. Такую разницу обещала реклама Volkswagen.</p>
     <div class="parking__control"><label for="maneuver">Припарковать «жука»</label><input id="maneuver" type="range" min="0" max="100" value="100" aria-label="Припарковать жука"><button type="button">Сначала ↺</button></div>
-    <p class="t20 parking__note">«Жук» короче обычной американской машины примерно на метр с четвертью. Такую разницу обещала реклама Volkswagen.</p>
   </div>
 </section>
 <section class="flow alien" data-section="alien" style="--h:2560">
@@ -65,10 +30,9 @@
     <span class="line abs punch" data-car="he" style="--x:1109;--y:1755"><i><em>он.</em></i></span>
   </h2>
   <div class="abs imprint" style="--x:20;--y:1860;--w:1400"><span>Volkswagen</span><span>Осмотр кузова</span><span>Тип 1</span></div>
-  <div class="abs inspection-grid" style="--x:370;--y:2000;--w:700" aria-hidden="true"></div>
-  <p class="t32 abs whisper" style="--x:20;--y:2040;--w:280">Две круглые фары.</p>
-  <p class="t32 abs whisper" style="--x:1070;--y:2110;--w:310">Почти вертикальное стекло.</p>
-  <p class="t32 abs whisper" style="--x:1070;--y:2370">Куда делся нос?</p>
-  <img class="abs tiny-beetle" src="img/beetle-34.png" alt="Volkswagen" style="--x:460;--y:2115;--w:530">
-  <i class="abs" data-car="spin" style="--x:720;--y:2240"></i>
+  <div class="abs details" style="--x:20;--y:1930;--w:1400">
+    <figure><div><img src="img/08-lemon-scan.webp" alt=""></div><figcaption>Две круглые фары.</figcaption></figure>
+    <figure><div><img src="img/08-lemon-scan.webp" alt=""></div><figcaption>Почти вертикальное стекло.</figcaption><i data-car="spin" style="position:absolute;top:0;left:50%" aria-hidden="true"></i></figure>
+    <figure><div><img src="img/beetle-front.png" alt=""></div><figcaption>Куда делся нос?</figcaption></figure>
+  </div>
 </section>

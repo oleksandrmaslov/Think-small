@@ -30,7 +30,7 @@
     // First clear the type, then let the sheet settle before it leaves the frame.
     tl.to('.hero__meta',{opacity:0,yPercent:35,duration:.16},0)
       .to('.giant--kafer .ch',{yPercent:-104,duration:.23,stagger:.022,ease:'power3.inOut'},0)
-      .to(page,{scale:.42,boxShadow:'0 2px 3px #10151c44, 0 28px 54px #10151c26',duration:.67},.09)
+      .to(page,{scale:.62,boxShadow:'0 1px 2px #10151c4a, 0 16px 27px -18px #10151c44',duration:.67},.09)
       .fromTo(photo,{'--plate':1},{'--plate':0,duration:.09,ease:'power1.inOut'},0)
       .fromTo('.car-canvas',{opacity:0},{opacity:.40,duration:.09,ease:'power1.inOut'},0)
       .to('.car-canvas',{opacity:1,duration:.29},.09)
@@ -39,8 +39,8 @@
       .to(photo,{x:()=>page.clientWidth*-.24,duration:.36},.53)
       .to('.hero__title',{scale:.48,x:(_,e)=>page.clientWidth*.5-e.offsetLeft-e.offsetWidth/2,duration:.32},0)
       .to('.hero__title',{y:(_,e)=>page.clientHeight*.72-e.offsetTop-e.offsetHeight/2,duration:.39},.22)
-      .to(el,{backgroundColor:'var(--blue)',duration:.7},0)
-      .to(page,{rotationY:-14,rotationX:6,transformPerspective:1400,duration:.22},.78)
+      .to(el,{backgroundColor:'var(--leaf)',duration:.7},0)
+      .to(page,{rotationY:-5,rotationX:1,transformPerspective:1600,duration:.22},.78)
       .to({},{duration:.09});
   });
   TS.carZone(90,c=>{

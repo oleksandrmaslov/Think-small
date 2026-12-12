@@ -3,16 +3,13 @@
   const slider=$('#maneuver'), auto=$('.curb__auto'), restart=$('.parking__control button');
   if(!slider)return;
   let manual=false;
-  const drive={t:1}, road=$('.curb');
+  const drive={t:1};
   const position=t=>{
-    // Reverse on an S curve, then edge forward to centre the car.
     drive.t=t;
-    const u=Math.min(1,t/.85), f=u*u*(3-2*u);
-    const x=884-410*u+40*Math.max(0,(t-.85)/.15), y=203-170*f;
-    const angle=Math.atan2(840*u*(1-u),410)*180/Math.PI;
-    auto.setAttribute('transform',`translate(${x} ${y}) rotate(${angle} 206 76)`);
-    road.style.setProperty('--pan',Math.min(0,-5+18*t)+'%');
-    road.style.setProperty('--measured',Math.max(0,10*t-9));
+    const k=Math.min(1,t/.85), eased=k*k*(3-2*k);
+    auto.style.transform=`translateY(${(1-eased)*-83}%)`;
+    auto.parentNode.style.setProperty('--shift', (1-eased)*.83+'em');
+    auto.style.clipPath=`inset(2% 2% ${2+96*(1-eased)}% 2%)`;
     slider.value=Math.round(t*100);
     const caption=t>=.95?'Сначала ↺':'Встать на место →';
     if(restart.textContent!==caption)restart.textContent=caption;

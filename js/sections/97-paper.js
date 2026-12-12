@@ -25,8 +25,8 @@
       scrollTrigger:{trigger:$('.boom__sheet',el),start:'top bottom',end:'center 68%',scrub:.65}});
   });
   section('boom-after',el=>{
-    gsap.from('.price',{clipPath:'inset(-5% -12% 94% -12%)',yPercent:-12,ease:'power2.out',
-      scrollTrigger:{trigger:el,start:'top 92%',end:'top 22%',scrub:.48}});
+    gsap.from('.parts dd',{clipPath:'inset(0% 0% 100% 0%)',stagger:.14,ease:'power2.out',
+      scrollTrigger:{trigger:el,start:'top 88%',end:'top 22%',scrub:.38}});
   });
   section('rumors-out',el=>{
     gsap.from('.stature',{clipPath:'inset(0 100% 0 0)',ease:'power2.out',

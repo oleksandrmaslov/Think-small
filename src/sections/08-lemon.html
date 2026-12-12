@@ -7,47 +7,22 @@
     </button>
     <div class="lemon__inspection">
       <div class="print-car"><img src="img/hero-car.png" alt=""></div>
-      <svg class="lemon__dash" viewBox="0 0 900 410" fill="none" stroke="currentColor" stroke-width="3" role="img" aria-label="Схема передней панели и хромированной планки на крышке бардачка">
+      <svg class="lemon__dash" viewBox="0 0 900 410" role="img" aria-label="Лобовое стекло и салон на фотографии из объявления Lemon.">
         <defs>
-          <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><circle r="1.35" cx="2" cy="2" fill="currentColor" stroke="none"/></pattern>
-          <pattern id="vent" width="11" height="2" patternUnits="userSpaceOnUse"><path d="M3 0V2" stroke-width="6"/></pattern>
           <clipPath id="loupe"><circle r="91"/></clipPath>
+          <image id="ad-copy" href="img/08-lemon-scan.webp" x="-219" y="-480" width="1350" height="1774"/>
         </defs>
-        <g id="dashboard">
-        <path d="M-40 65Q370 12 819 66Q871 78 888 198L844 327Q330 375 -40 352Z" fill="url(#hatch)"/>
-        <path d="M-30 89Q400 47 809 90Q851 91 852 149L827 304Q460 332 -30 315Z" fill="var(--blue)"/>
-        <path d="M-4 177H821V190H-4" fill="var(--paper)"/>
-        <rect x="330" y="106" width="469" height="179" rx="21" fill="var(--paper)" stroke-width="5"/>
-        <rect x="342" y="117" width="445" height="155" rx="15" fill="url(#hatch)" stroke-width="1"/>
-        <path d="M331 170H798V190H331Z" fill="var(--paper)"/>
-        <path d="M330 185H799M634 172l-11 10 16-5-9 9" stroke-width="2"/>
-        <circle cx="553" cy="151" r="15" fill="var(--paper)"/><path d="M553 143V159" stroke-width="5"/>
-        <rect x="49" y="102" width="239" height="116" rx="15" fill="url(#vent)"/>
-        <rect x="28" y="133" width="282" height="66" rx="9" fill="var(--paper)"/>
-        <path d="M87 145H251V172H87Z" fill="var(--ink)"/>
-        <path d="M104 151H233M180 146V171" stroke="var(--paper)" stroke-width="2"/>
-        <path d="M105 182H234" stroke-dasharray="22 4" stroke-width="14"/>
-        <g fill="var(--ink)"><circle cx="58" cy="165" r="18"/><circle cx="278" cy="165" r="18"/><circle cx="89" cy="266" r="18"/><circle cx="178" cy="266" r="18"/><circle cx="260" cy="266" r="18"/></g>
-        <path d="M-45 32Q220 203 -20 437" stroke-width="33"/><path d="M-45 32Q220 203 -20 437" stroke="var(--paper)" stroke-width="21"/>
-        </g>
-        <g class="lemon__mark"><path d="M887 395C780 392 655 347 740 305C809 271 817 365 750 327Q695 299 670 224L670 254M670 224L696 239" stroke-linecap="round"/></g>
-        <g class="lemon__lens" transform="translate(630 180)">
-          <g class="lemon__glass">
-            <circle r="98" stroke-width="6" fill="var(--paper)"/>
-            <g clip-path="url(#loupe)">
-              <use href="#dashboard" transform="scale(3) translate(-630 -180)"/>
-            </g>
-            <circle r="91" stroke-width="2"/>
-            <path d="M-78 -17A80 80 0 0 1 -17 -78" stroke-width="4" stroke="var(--leaf)" opacity=".8"/>
-            <circle r="102" fill="transparent" stroke="none"/>
+        <use href="#ad-copy"/>
+        <g class="lemon__sample" pointer-events="none">
+          <g clip-path="url(#loupe)"><use href="#ad-copy"/></g>
           </g>
-        </g>
+        <circle class="lemon__lens" r="91" stroke="currentColor" stroke-width="2" fill="transparent"/>
       </svg>
     </div>
     <div class="lemon__notes">
       <p class="lemon__question">Видите <em>брак?</em></p>
       <p class="t20">В Америке <em>lemon</em> называют машину, с которой одни неприятности. В 1960 году Volkswagen напечатал это слово под фотографией новенького «жука».</p>
-      <button class="lemon__toggle" aria-controls="verdict" aria-expanded="false">Заглянуть в салон</button>
+      <button class="lemon__toggle" aria-controls="verdict" aria-expanded="false">Рассмотреть снимок</button>
       <p id="verdict" class="t20" hidden>Снаружи ничего и не видно. Контролёр Курт Кронер нашёл изъян на хромированной планке бардачка. Пока планку меняли, корабль в Америку ушёл без этого «жука».</p>
     </div>
   </div>
