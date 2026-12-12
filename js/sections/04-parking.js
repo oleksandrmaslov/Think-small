@@ -14,14 +14,14 @@
     road.style.setProperty('--pan',Math.min(0,-5+18*t)+'%');
     road.style.setProperty('--measured',Math.max(0,10*t-9));
     slider.value=Math.round(t*100);
-    const caption=t>.01?'Сначала ↺':'Встать на место →';
+    const caption=t>=.95?'Сначала ↺':'Встать на место →';
     if(restart.textContent!==caption)restart.textContent=caption;
   };
   position(1);
   slider.addEventListener('input',()=>{manual=true;gsap.killTweensOf(drive);position(slider.value/100)});
   restart.addEventListener('click',()=>{
     manual=true;
-    gsap.to(drive,{t:slider.value>1?0:1,duration:TS.reduce?0:1.65,ease:'power2.inOut',overwrite:true,onUpdate:()=>position(drive.t)});
+    gsap.to(drive,{t:slider.value>=95?0:1,duration:TS.reduce?0:1.65,ease:'power2.inOut',overwrite:true,onUpdate:()=>position(drive.t)});
   });
   section('parking',el=>{
     const movement={t:0};
