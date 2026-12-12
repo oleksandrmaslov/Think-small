@@ -4,7 +4,8 @@
 .sort{font-style:normal;position:relative;display:inline-block;top:var(--raise,.1em);transform-origin:50% 100%}
 .beetle-mark{position:absolute;aspect-ratio:2.4;pointer-events:none}
 .beetle-mark img{width:148%;position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);filter:url(#print);clip-path:inset(2%);mix-blend-mode:multiply}
-.has-3d .beetle-mark img{visibility:hidden}
+/* A hidden SVG colour matrix still paints its alpha bias in Chrome. Remove the filtered image from layout. */
+.has-3d .beetle-mark img{display:none}
 .composition,.paradox,.scale-ad,.tall{position:relative;left:auto;top:auto;margin:auto;width:min(96vw,174svh);height:min(94svh,55vw);container-type:inline-size}
 .composition .block-type{inset:0 auto 0 0;width:48%}
 .composition h2{position:absolute;top:0;left:51%;font-size:10cqw}

@@ -32,11 +32,15 @@
     requestAnimationFrame(()=>{
       ScrollTrigger.refresh();
       // Resolve shared links after the pins add their full scroll distances.
-      const target=document.getElementById(location.hash.slice(1));
-      if(target?.matches('main > .flow,.scene'))requestAnimationFrame(()=>{
-        TS.lenis.resize();
-        TS.goChapter(target);
-      });
+      const jumpToHash=()=>{
+        const target=document.getElementById(location.hash.slice(1));
+        if(target?.matches('main > .flow,.scene'))requestAnimationFrame(()=>{
+          TS.lenis.resize();
+          TS.goChapter(target);
+        });
+      };
+      jumpToHash();
+      addEventListener('hashchange',jumpToHash);
     });
   }
   ScrollTrigger.addEventListener('refresh',registerCuts);
