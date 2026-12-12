@@ -6,11 +6,11 @@
 .chrome:has([aria-expanded=true]) .brand{visibility:hidden}
 .chap:has(+#ch-horizon){background:var(--leaf)!important}
 /* The date stops one menu width short of the trim when scrolling back. */
-.chap span:last-child{padding-right:max(66px,7vw);white-space:nowrap}
+.chap span:last-child{padding-right:clamp(68px,8.35vw,166px);white-space:nowrap}
 @media(min-width:1001px){.chap span:last-child{grid-column:7/-1}}
 @media(max-width:480px){
  .chap span:nth-child(2){font-size:clamp(13px,3.8vw,16px)}
- .chap span:last-child{font-size:12px;padding-right:57px}
+ .chap span:last-child{font-size:12px;padding-right:66px}
 }
 /* Let the skyline set the colour boundary. The original photograph stays in proportion. */
 .werk{position:absolute;inset:0 0 auto;height:62vw;overflow:hidden;background:var(--leaf)}
