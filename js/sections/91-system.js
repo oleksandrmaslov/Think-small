@@ -56,7 +56,7 @@
     const upd = () => {
       let k = -1;
       live.forEach((c, i) => { if (c.row.getBoundingClientRect().top < window.innerHeight * 0.5) k = i; });
-      const end = $('.foot'); if (end && end.getBoundingClientRect().top < window.innerHeight * 0.5) k = -1;
+      const end = $('.finale'); if (end && end.getBoundingClientRect().top < window.innerHeight * 0.5) k = -1;
       if (k === cur) return;
       cur = k;
       ind.classList.toggle('off', k < 0);

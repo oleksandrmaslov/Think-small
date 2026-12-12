@@ -3,10 +3,16 @@
   const { $, $$, u, car } = TS;
   car.shapesP = TS.reduce ? 1 : 0;
 
+  const spread=$('.shapes-print');
+  spread.addEventListener('click',()=>{
+    const covered=spread.getAttribute('aria-pressed')!=='true';
+    spread.setAttribute('aria-pressed',String(covered));
+    spread.setAttribute('aria-label',covered?'Открыть правую страницу с автомобилем':'Прикрыть правую страницу с автомобилем');
+  });
   TS.section('shapes',el=>{
     gsap.timeline({scrollTrigger:{trigger:el,start:'top top',end:'+=125%',pin:true,scrub:.45}})
       .from('.two-forms .sort',{yPercent:i=>i<3?102:-102,duration:.48,stagger:.025,ease:'power3.out'},0)
-      .from('.shapes-print div',{clipPath:'inset(0 50% 0 0)',duration:.85,ease:'power3.inOut'},.1)
+      .from('.shapes-print>span',{clipPath:'inset(0 50% 0 0)',duration:.85,ease:'power3.inOut'},.1)
       .from('.shapes__title .line:last-child i',{yPercent:115,duration:.3,ease:'power2.out'},.56)
       .to({},{duration:.3});
   });
@@ -15,6 +21,8 @@
     gsap.from('.herbie__helmets', { yPercent: 18, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.herbie__helmets', start: 'top 85%' } });
     gsap.to('.herbie__helmets', { y: () => -70 * u(), ease: 'none', scrollTrigger: { trigger: '.herbie__helmets', start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.fromTo('.giant--53', { y: () => 160 * u() }, { y: () => -220 * u(), ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'top -120%', scrub: true } });
+    gsap.from('.herbie__wide .negative',{clipPath:'inset(36% 0 36% 0)',ease:'power2.inOut',
+      scrollTrigger:{trigger:'.herbie__wide',start:'top bottom',end:'center 58%',scrub:.26}});
     gsap.fromTo('.herbie__wide img', { yPercent: -13 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.herbie__wide', start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 

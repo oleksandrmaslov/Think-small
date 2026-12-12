@@ -15,18 +15,33 @@
     return window;
   }));
   section('alien',el=>{
+    gsap.from('.chrome-strip img',{xPercent:16,stagger:.15,ease:'power2.out',
+      scrollTrigger:{trigger:'.chrome-strip',start:'top 89%',end:'bottom 48%',scrub:.38}});
     const images=$$('.contrast-photo img',el);
     const tl=gsap.timeline({scrollTrigger:{trigger:$('.contrast-photo',el),start:'top bottom',end:'center 45%',scrub:.6}});
     tl.from(images[0],{scale:1.36,xPercent:-13,ease:'power2.out'},0)
       .from(images[1],{scale:1.36,xPercent:13,ease:'power2.out'},.07);
   });
   section('boom',el=>{
-    gsap.from('.boom__sheet',{transformPerspective:1250,rotationY:53,rotation:12,yPercent:12,ease:'power2.out',
-      scrollTrigger:{trigger:$('.boom__sheet',el),start:'top bottom',end:'center 68%',scrub:.65}});
+    const sheet=$('.boom__sheet',el);
+    gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{
+      trigger:sheet,start:'top bottom',end:'top 16%',scrub:.36
+    }})
+      .from(sheet,{rotation:9,yPercent:8,duration:.65,ease:'power2.out'},0)
+      .fromTo('.boom__exposure',{scale:2},{scale:1,duration:.71},.24)
+      .set('.boom__exposure',{visibility:'hidden'},.95)
+      .to({},{duration:.08});
   });
   section('boom-after',el=>{
-    gsap.from('.parts dd',{clipPath:'inset(0% 0% 100% 0%)',stagger:.14,ease:'power2.out',
-      scrollTrigger:{trigger:el,start:'top 88%',end:'top 22%',scrub:.38}});
+    // Price first. The small change clicks into the raised column a beat later.
+    gsap.timeline({defaults:{ease:'power3.out'},scrollTrigger:{
+      trigger:'.parts',start:'top 95%',end:'bottom 82%',scrub:.26
+    }})
+      .from('.parts dd',{clipPath:'inset(0 100% 0 0)',stagger:.33,duration:.65},0)
+      .from('.parts sup',{yPercent:76,stagger:.33,duration:.42},.29);
+    gsap.from('.fender img',{yPercent:-12,ease:'none',scrollTrigger:{
+      trigger:'.fender',start:'top bottom',end:'bottom top',scrub:true
+    }});
   });
   section('rumors-out',el=>{
     gsap.from('.stature',{clipPath:'inset(0 100% 0 0)',ease:'power2.out',

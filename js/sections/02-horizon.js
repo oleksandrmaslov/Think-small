@@ -5,11 +5,12 @@
     gsap.from('.werk img',{yPercent:10,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'top 8%',scrub:true}});
   });
   TS.section('horizon-line', el => {
-    gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:el,start:'top top',end:'+=88%',pin:true,scrub:.38}})
-      .from('.horizon-line__img',{clipPath:'inset(0% 38% 0% 2%)',duration:.57},0)
-      .fromTo('.horizon-line__img img',{yPercent:-9},{yPercent:0,duration:1,ease:'none'},0)
-      .from('.horizon-line__thumb',{clipPath:'inset(100% 0 0 0)',duration:.26},.39)
-      .to('.horizon-line__img',{clipPath:'inset(0% 0% 0% 24%)',duration:.3},.74);
+    gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:el,start:'top top',end:'+=114%',pin:true,scrub:.38}})
+      .fromTo('.horizon-line__img img',{yPercent:-9},{yPercent:0,duration:1.28,ease:'none'},0)
+      .fromTo('.horizon-line__img',{'--recede':0},{'--recede':1,duration:.81},.08)
+      .from('.unpaid .sort',{yPercent:104,stagger:.046,duration:.51,ease:'power3.out'},.49)
+      .from('.horizon-line__thumb',{clipPath:'inset(100% 0 0 0)',duration:.32},.83)
+      .to({},{duration:.22});
   });
 
   // tiny, nose to the reader, between its two fathers

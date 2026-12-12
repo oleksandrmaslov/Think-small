@@ -20,15 +20,16 @@
 <link rel="stylesheet" href="css/09-rumors.css?v=975f9d4f92">
 <link rel="stylesheet" href="css/10-generation.css?v=031584248a">
 <link rel="stylesheet" href="css/11-epilogue.css?v=7f7e439cd5">
-<link rel="stylesheet" href="css/12-finale.css?v=8e188355fb">
-<link rel="stylesheet" href="css/13-footer.css?v=d4c6eee2e6">
+<link rel="stylesheet" href="css/12-finale.css?v=b12c2fe62e">
+<link rel="stylesheet" href="css/13-footer.css?v=8271423a96">
 <link rel="stylesheet" href="css/90-menu.css?v=f590c66134">
 <link rel="stylesheet" href="css/95-system.css?v=610d0b8339">
 <link rel="stylesheet" href="css/96-print.css?v=dd442b8be4">
 <link rel="stylesheet" href="css/98-mobile.css?v=fa0fdbadb3">
 <link rel="stylesheet" href="css/99-edition.css?v=3cf502cd91">
-<link rel="stylesheet" href="css/99-film.css?v=bfd30c2e64">
+<link rel="stylesheet" href="css/99-film.css?v=de5c4f1ac9">
 <link rel="stylesheet" href="css/99-posters.css?v=4e3eeb4608">
+<link rel="stylesheet" href="css/99-story.css?v=f3c251997b">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -63,6 +64,7 @@
       </div>
       <h1 class="hero__title" lang="en" aria-label="Think Small">Think <span>Small</span></h1>
       <div class="hero__car print-car" aria-hidden="true"><img src="img/hero-car.png" alt="" fetchpriority="high"></div>
+      <div class="hero__impression" aria-hidden="true"><div class="epi__columns"></div></div>
       <div class="hero__meta">
         <span class="hero__monogram">MO</span>
         <p class="hero__lead">Зачем Volkswagen купил целую полосу в журнале и оставил её почти пустой?</p>
@@ -75,13 +77,13 @@
 
 <!-- 01-preface.html -->
 <section id="ch-preface" class="flow preface" data-section="preface" style="--h:940">
-  <figure class="ph abs reveal-img" style="--x:895;--y:58;--w:525;--h:360" data-speed="-.12"><img src="img/cadillac.png" alt="Хвостовые плавники американского автомобиля 1950-х"></figure>
+  <figure class="ph abs" style="--x:895;--y:58;--w:525;--h:360" data-speed="-.12"><img src="img/cadillac.png" alt="Хвостовые плавники американского автомобиля 1950-х"></figure>
   <h2 class="stair">
     <span class="line abs" style="--x:20;--y:52"><i>Взгляните</i></span>
     <span class="line abs" style="--x:370;--y:176"><i>на <em>хвост.</em></i></span>
   </h2>
   <p class="t20 abs fade" style="--x:545;--y:325;--w:320">У «Кадиллака» сзади целый самолёт. Посмотрите, как далеко за крышу уходят плавники. А теперь переведите взгляд на «жука».</p>
-  <figure class="ph abs reveal-img" style="--x:20;--y:356;--w:505;--h:320" data-speed=".07"><img src="img/beetle-front.png" alt="Volkswagen Beetle, вид спереди"></figure>
+  <figure class="ph abs" style="--x:20;--y:356;--w:505;--h:320" data-speed=".07"><img src="img/beetle-front.png" alt="Volkswagen Beetle, вид спереди"></figure>
   <p class="abs preface__answer fade" style="--x:720;--y:495;--w:700">У него там <em>мотор.</em></p>
   <p class="abs t20 fade" style="--x:545;--y:694;--w:450">Если открыть капот спереди, найдёте запаску и место для чемодана. К этой машине приходилось привыкать с обоих концов.</p>
 </section>
@@ -108,23 +110,8 @@
   <div class="abs type-spec" style="--x:1070;--y:1178;--w:350" aria-hidden="true">
     <img src="img/beetle-side.png" alt=""><i></i><span>Volkswagen</span><span>Вид сбоку</span>
   </div>
-  <div class="abs imprint" style="--x:20;--y:1560;--w:1400"><span>Программа накоплений</span><span>Цена автомобиля</span><span>990 RM</span></div>
-  <p class="t20 abs fade" style="--x:20;--y:1640;--w:440">Нацистские власти объявили цену в 990 рейхсмарок. Покупатель каждую неделю вносил не меньше пяти марок и вклеивал в сберегательную книжку очередную марку.</p>
-  <div class="abs savings" style="--x:545;--y:1640;--w:875">
-    <div class="savings__book">
-      <div class="savings__head"><strong>Sparkarte</strong><span>Volkswagen</span></div>
-      <div class="savings__stamps" aria-hidden="true"></div>
-      <label for="weeks"><span>Марок в книжке</span><output for="weeks" id="stampCount">99 / 198</output></label>
-      <input type="range" min="0" max="198" value="99" id="weeks" aria-label="Количество сберегательных марок">
-    </div>
-  </div>
-  <div class="abs balance" style="--x:20;--y:1890;--w:440">
-    <span>По 5 рейхсмарок в неделю</span><output for="weeks" id="saved">495</output><span>из 990 рейхсмарок</span>
-  </div>
-  <p class="words t32 abs" style="--x:20;--y:2340;--w:1400">К концу войны на машину копили 336 638 человек. Сколько из них получили свой Volkswagen по этой программе? Ни один.</p>
-
-  <div class="abs imprint" style="--x:20;--y:2502;--w:1400"><span>Инженеры</span><span>Германия</span><span>1930-е</span></div>
-  <div class="abs horizon__people" style="--x:0;--y:2570">
+  <div class="abs imprint" style="--x:20;--y:1560;--w:1400"><span>Инженеры</span><span>Германия</span><span>1930-е</span></div>
+  <div class="abs horizon__people" style="--x:0;--y:1628">
     <figure class="ph abs reveal-img ht" style="--x:370;--y:0;--w:350;--h:229" data-speed="-0.06"><img src="img/02-porsche.png" alt="Фердинанд Порше"></figure>
     <figure class="ph abs reveal-img ht" style="--x:895;--y:0;--w:350;--h:229" data-speed="-0.06"><img src="img/02-ganz.png" alt="Йозеф Ганц"></figure>
     <i class="abs" data-car="engineers" style="--x:807;--y:115" aria-hidden="true"></i>
@@ -135,9 +122,25 @@
     <p class="t20 abs fade horizon__role" style="--x:370;--y:326">Автоинженер<br>Руководитель проекта Volkswagen</p>
     <p class="t20 abs fade horizon__role" style="--x:895;--y:326">Автоинженер<br>Редактор Motor-Kritik</p>
   </div>
+  <div class="abs imprint" style="--x:20;--y:2102;--w:1400"><span>Программа накоплений</span><span>Цена автомобиля</span><span>990 RM</span></div>
+  <p class="t20 abs fade" style="--x:20;--y:2182;--w:440">Нацистские власти объявили цену в 990 рейхсмарок. Покупатель каждую неделю вносил не меньше пяти марок и вклеивал в сберегательную книжку очередную марку.</p>
+  <div class="abs savings" style="--x:545;--y:2182;--w:875">
+    <div class="savings__book">
+      <div class="savings__head"><strong>Sparkarte</strong><span>Volkswagen</span></div>
+      <div class="savings__stamps" aria-hidden="true"></div>
+      <label for="weeks"><span>Марок в книжке</span><output for="weeks" id="stampCount">99 / 198</output></label>
+      <input type="range" min="0" max="198" value="99" id="weeks" aria-label="Количество сберегательных марок">
+    </div>
+  </div>
+  <div class="abs balance" style="--x:20;--y:2432;--w:440">
+    <span>По 5 рейхсмарок в неделю</span><output for="weeks" id="saved">495</output><span>из 990 рейхсмарок</span>
+  </div>
+  <p class="words t32 abs" style="--x:20;--y:2882;--w:1400">К концу войны на машину копили 336 638 человек. Сколько из них получили свой Volkswagen по этой программе?</p>
+
 </section>
 <section class="scene horizon-line" data-section="horizon-line">
   <figure class="horizon-line__img ht"><img src="img/02-line.jpg" alt="Сборочный конвейер Volkswagen в Вольфсбурге"></figure>
+  <p class="unpaid"><span class="block-type">НИ</span> <span class="block-type">ОДИН.</span></p>
   <div class="stage">
     <button class="abs poster-thumb horizon-line__thumb" data-title="Вольфсбург" data-year="Конвейер Volkswagen" data-full="img/02-line.jpg" style="--x:1245;--y:560;--w:155">
       <span class="poster-thumb__img"><img src="img/02-line.jpg" alt="Сборочный конвейер Volkswagen"></span>
@@ -148,7 +151,7 @@
 
 <!-- 03-war.html -->
 <!-- 03 ИСПЫТАНИЕ ВОЙНОЙ -->
-<section id="ch-war" class="flow war" data-section="war" style="--h:2370">
+<section id="ch-war" class="flow war" data-section="war" style="--h:2650">
   <p class="label t20 abs" style="--x:20;--y:72">Испытание войной</p>
   <h2 class="stair t80 med">
     <span class="line abs" style="--x:370;--y:56"><i>Вместо легковых</i></span>
@@ -162,9 +165,10 @@
   <p class="t32 abs fade war__end" style="--x:895;--y:978;--w:503">На заводе работали подневольные рабочие и узники концлагерей. В апреле 1945 года американские войска освободили их. После бомбардировок в цехах зияли дыры в крыше.</p>
   <div class="abs imprint" style="--x:20;--y:1440;--w:1400"><span>Возобновление производства</span><span>Вольфсбург</span><span>1945</span></div>
   <p class="words t32 abs war__british" style="--x:370;--y:1520;--w:1050">Летом завод перешёл под британское управление. Майор Айвен Хёрст добился заказа на 20 000 легковых Volkswagen для оккупационных властей. До конца декабря рабочие собрали первые 55 машин.</p>
-  <p class="t20 abs fade" style="--x:20;--y:1820;--w:875">В 1947 году голландский импортёр Бен Пон получил первую партию Volkswagen. Через год завод возглавил Генрих Нордхофф. Теперь ему предстояло наладить ещё и обслуживание машин за границей.</p>
-  <div class="abs imprint" style="--x:20;--y:2000;--w:1400"><span>Через Атлантику</span><span>Нидерланды — США</span><span>1949</span></div>
-  <p class="words t32 abs" style="--x:370;--y:2100;--w:1050">8 января 1949 года из Нидерландов отправили две машины в США. За океаном «жуку» предстояло занять место на улице, где даже у припаркованных машин был такой вид, будто они вот-вот взлетят.</p>
+  <div class="first-run abs" aria-hidden="true" style="--x:20;--y:1792;--w:1400"></div>
+  <p class="t20 abs fade" style="--x:20;--y:2090;--w:875">В 1947 году голландский импортёр Бен Пон получил первую партию Volkswagen. Через год завод возглавил Генрих Нордхофф. Теперь ему предстояло наладить ещё и обслуживание машин за границей.</p>
+  <div class="abs imprint" style="--x:20;--y:2280;--w:1400"><span>Через Атлантику</span><span>Нидерланды — США</span><span>1949</span></div>
+  <p class="words t32 abs" style="--x:370;--y:2380;--w:1050">8 января 1949 года из Нидерландов отправили две машины в США. За океаном «жуку» предстояло занять место на улице, где даже у припаркованных машин был такой вид, будто они вот-вот взлетят.</p>
 </section>
 <section class="scene war-next" data-section="war-next">
   <div class="arrival" aria-hidden="true"></div>
@@ -199,6 +203,9 @@
     <span class="line abs" style="--x:895;--y:980"><i>по европейским</i></span>
     <span class="line abs" style="--x:1070;--y:1037"><i>дорогам.</i></span>
   </h2>
+  <div class="chrome-strip abs" style="--x:895;--y:1178;--w:525" aria-hidden="true">
+    <div><img src="img/cadillac.png" alt=""></div><div><img src="img/cadillac.png" alt=""></div><div><img src="img/cadillac.png" alt=""></div>
+  </div>
   <h2 class="stair t59 med">
     <span class="line abs" style="--x:370;--y:1283"><i>Но в США</i></span>
     <span class="line abs" style="--x:556;--y:1340"><i>он выглядел</i></span>
@@ -251,6 +258,7 @@
   <div class="abs imprint" style="--x:20;--y:397;--w:1400"><span>Нью-Йорк</span><span>Doyle Dane Bernbach</span><span>Think small.</span></div>
   <button class="abs boom__sheet poster-thumb" data-title="Think small." data-year="Doyle Dane Bernbach" data-copy="#copy-think" style="--x:852;--y:491;--w:481;--h:690">
     <img src="img/poster-think-small.png" alt="Открыть объявление Think small.">
+    <span class="boom__exposure" aria-hidden="true"></span>
   </button>
   <p class="abs boom__date fade" style="--x:20;--y:490">1959</p>
   <div class="abs byline" style="--x:20;--y:817;--w:700">
@@ -271,10 +279,11 @@
 <section class="flow boom boom--after" data-section="boom-after" style="--h:744">
   <div class="abs imprint" style="--x:20;--y:20;--w:1400"><span>Мелкий шрифт</span><span>Volkswagen</span><span>Цены из объявления</span></div>
   <p class="abs fade t32" style="--x:20;--y:114;--w:684">Если прочитать мелкий шрифт, выясняется, что в «жука» с люком однажды набились восемнадцать студентов Нью-Йоркского университета. Тесновато, признаёт автор объявления.</p>
-  <p class="abs fade t20" style="--x:195;--y:395;--w:508">Через несколько строк он уже торгуется с вами до цента. Новое переднее крыло стоит 21 доллар 75 центов. Головка цилиндра обойдётся в 19,95. К концу страницы вы знаете цену запчастей к машине, которую ещё минуту назад не собирались покупать.</p>
+  <div class="fender abs" style="--x:20;--y:364;--w:164" aria-hidden="true"><img src="img/08-lemon-scan.webp" alt=""></div>
+  <p class="abs fade t20" style="--x:215;--y:367;--w:477">Через несколько строк он уже торгуется с вами до цента. Новое переднее крыло стоит 21 доллар 75 центов. Головка цилиндра обойдётся в 19,95. К концу страницы вы знаете цену запчастей к машине, которую ещё минуту назад не собирались покупать.</p>
   <dl class="abs parts" style="--x:800;--y:114;--w:620">
-    <dt>Переднее крыло</dt><dd>$21.75</dd>
-    <dt>Головка цилиндра</dt><dd>$19.95</dd>
+    <dt>Переднее крыло</dt><dd><span>$</span>21<sup>.75</sup></dd>
+    <dt>Головка цилиндра</dt><dd><span>$</span>19<sup>.95</sup></dd>
   </dl>
 </section>
 <section class="scene small" data-section="small">
@@ -375,7 +384,7 @@
 <section class="scene shapes" data-section="shapes">
   <div class="stage">
     <div class="two-forms" aria-hidden="true"><div class="block-type">ДВЕ</div><div class="block-type">ФОРМЫ</div></div>
-    <div class="shapes-print" role="img" aria-label="Оригинальный разворот Volkswagen с бутылкой и автомобилем"><div></div></div>
+    <button type="button" class="shapes-print" aria-label="Прикрыть правую страницу с автомобилем" aria-pressed="false"><span></span></button>
     <h3 class="abs shapes__title t47 med" style="--x:20;--y:96;--w:480"><span class="line"><i>Две формы, которые</i></span><span class="line"><i>знает весь мир</i></span></h3>
     <button class="abs poster-thumb" data-title="2 shapes known the world over." data-year="Doyle Dane Bernbach" data-full="img/10-two-shapes.webp" data-copy="#copy-shapes" style="--x:20;--y:555;--w:246">
       <span class="poster-thumb__img"><img src="img/10-poster-2shapes.png" alt="Постер 2 shapes known the world over"></span>
@@ -391,7 +400,7 @@
   <p class="t20 abs fade" style="--x:545;--y:689;--w:861">Пока одни владельцы расписывали кузов, другие покупали подержанного «жука» за возможность чинить его у себя в гараже. Двигатель с воздушным охлаждением обходился без радиатора. Проверять уровень антифриза не приходилось.</p>
 </section>
 
-<section class="flow herbie" data-section="herbie" style="--h:2890">
+<section class="flow herbie" data-section="herbie" style="--h:3020">
   <div class="giant giant--53" data-fit="520,560" style="--x:880;--y:40" aria-hidden="true"><span class="giant__in">53</span></div>
   <h2 class="stair t59 med">
     <span class="line abs" style="--x:20;--y:110"><i>А этому «жуку»</i></span>
@@ -400,12 +409,12 @@
   <img class="abs herbie__helmets" src="img/10-helmets.png" alt="Герои фильма The Love Bug в гоночных шлемах" style="--x:20;--y:290;--w:855">
   <p class="t32 abs fade" style="--x:895;--y:470;--w:525">Трое в шлемах. Угадайте, кто из них здесь главный.</p>
   <p class="t32 abs words" style="--x:372;--y:790;--w:1046">В комедии Disney «The Love Bug» (1968) гонщик Джим Дуглас думает, что побеждает благодаря собственному мастерству. У его белого Volkswagen под номером 53 на этот счёт другое мнение. Машину зовут Херби.</p>
-  <figure class="ph abs reveal-img herbie__wide" style="--x:22;--y:1110;--w:1396;--h:395"><div class="negative"><img src="img/10-herbie.png" alt="Херби, Volkswagen Beetle с номером 53, мчится по воде"></div></figure>
+  <figure class="ph abs herbie__wide" style="--x:22;--y:1110;--w:1396;--h:395"><div class="negative"><img src="img/10-herbie.png" alt="Херби, Volkswagen Beetle с номером 53, мчится по воде"></div></figure>
   <div class="abs imprint" style="--x:20;--y:1680;--w:1400"><span>Вольфсбург</span><span>С конвейера</span><span>17.02.1972</span></div>
-  <div class="abs meter" aria-hidden="true" style="--x:20;--y:1770;--w:822">15007034</div>
-  <p class="t20 abs fade" style="--x:895;--y:1772;--w:505">17 февраля 1972 года в Вольфсбурге собрали «жука» под номером 15 007 034. До этого рекорд по числу выпущенных машин одной модели принадлежал Ford Model T.</p>
-  <p class="t20 abs fade" style="--x:895;--y:1942;--w:505">Последний классический «жук» сошёл с конвейера в мексиканской Пуэбле 30 июля 2003 года. За всё время их выпустили больше 21 миллиона.</p>
-  <i class="abs" data-car="silhouette" style="--x:720;--y:2460"><span class="print-car silhouette-car"><img src="img/hero-car.png" alt=""></span></i>
+  <div class="abs meter" aria-hidden="true" style="--x:20;--y:1770;--w:1400">15007034</div>
+  <p class="t20 abs fade" style="--x:370;--y:2090;--w:476">17 февраля 1972 года в Вольфсбурге собрали «жука» под номером 15 007 034. До этого рекорд по числу выпущенных машин одной модели принадлежал Ford Model T.</p>
+  <p class="t20 abs fade" style="--x:895;--y:2090;--w:512">Последний классический «жук» сошёл с конвейера в мексиканской Пуэбле 30 июля 2003 года. За всё время их выпустили больше 21 миллиона.</p>
+  <i class="abs" data-car="silhouette" style="--x:720;--y:2630"><span class="print-car silhouette-car"><img src="img/hero-car.png" alt=""></span></i>
 </section>
 <template id="copy-shapes"><p>«Две формы, которые знает весь мир». Прикройте правую страницу. На левой хватает одного силуэта бутылки. Второй вы мысленно дорисовываете сами.</p></template>
 
@@ -429,35 +438,46 @@
     <button class="t20 epi__reset" type="button">Размер, как в объявлении</button>
   </div>
   <p class="abs epi__close fade" style="--x:814;--y:985;--w:540">В 1999 году Advertising Age поставил кампанию Volkswagen на первое место в своём списке лучших рекламных кампаний XX века.</p>
-  <p class="abs epi__last words" style="--x:20;--y:1280;--w:1400">А если убрать ещё немного?</p>
+  <p class="abs epi__last words" style="--x:20;--y:1280;--w:1400">А мы бы уместились?</p>
 </section>
 
 <!-- 12-finale.html -->
 <!-- 12 ФИНАЛ -->
 <section class="scene finale" id="finale" data-section="finale">
-  <div class="last-lead">
-    <h2 aria-label="Оставим его совсем маленьким">Оставим <em>его <i>совсем</i></em> <span class="block-type">маленьким</span></h2>
+  <div class="edition">
+    <h2>Мы потратили <span>на эту историю</span>
+      <span class="edition__count block-type" aria-hidden="true">00</span>
+      <em class="edition__unit"></em>
+    </h2>
   </div>
-  <div class="last-proof" aria-hidden="true">
-    <div><img src="img/02-line.jpg" alt=""></div>
-    <div><img src="img/03-quay.png" alt=""></div>
-    <div><img src="img/08-lemon-scan.webp" alt=""></div>
-    <div><img src="img/09-chamberlain.png" alt=""></div>
-    <div><img src="img/10-herbie.png" alt=""></div>
+  <div class="original">
+    <p>А им <span>хватило</span> <em>одной</em> полосы.</p>
+    <div><span>Think small.</span> <span>Doyle Dane Bernbach<br>Нью-Йорк, 1959</span></div>
+  </div>
+  <div class="archive-stack">
+    <button class="poster-thumb" data-title="Think small." data-year="Doyle Dane Bernbach" data-copy="#copy-think" type="button"><img src="img/poster-think-small.png" alt="Открыть оригинал Think small."></button>
+    <div class="gather" aria-hidden="true"></div>
   </div>
   <div class="last-page">
-    <p lang="en" aria-label="Think small."><span class="block-type" aria-hidden="true">THINK</span><span class="block-type" aria-hidden="true">SMALL</span></p>
+    <div class="last-line" lang="en" aria-label="Think small."><div><span>Think small</span></div><i></i></div>
     <div class="beetle-mark" aria-hidden="true"><img src="img/hero-car.png" alt=""></div>
-    <button class="last-stop" aria-label="Посмотреть финал ещё раз" disabled><span>Ещё раз</span></button>
+    <canvas class="last-photo" aria-hidden="true"></canvas>
+    <button type="button" class="last-stop" aria-label="Рассмотреть точку" aria-pressed="false"></button>
+    <footer class="colophon">
+      <a href="#top">В начало ↑</a>
+      <button type="button" class="replay">Повторить финал</button>
+      <button type="button" class="credits" aria-haspopup="dialog" aria-controls="credits">Титры</button>
+    </footer>
   </div>
 </section>
 
 <!-- 13-footer.html -->
 <!-- 13 ФУТЕР -->
-<footer class="foot" data-section="footer">
+<dialog class="foot" id="credits" aria-label="Титры" data-lenis-prevent>
+  <button type="button" class="credits-close" autofocus>Закрыть ×</button>
   <div class="foot__panel">
     <p class="abs foot__logo"><span class="t59 med">Think</span><span class="t20">Small</span></p>
-    <i class="abs" data-car="footer" style="--x:175;--y:400"></i>
+    <img class="abs foot__print" src="img/poster-think-small.png" alt="">
     <nav class="abs foot__nav t47 med" style="--x:352;--y:52" aria-label="Главы">
       <a href="#ch-preface"><span>Предисловие</span><sup>01</sup></a>
       <a href="#ch-horizon"><span>Новый горизонт</span><sup>02</sup></a>
@@ -477,7 +497,7 @@
     <a class="abs foot__top t20" href="#top" style="--x:352;--y:690">Наверх</a>
     <p class="abs foot__year t20" style="--x:1050;--y:690">Think small. © 2026</p>
   </div>
-</footer>
+</dialog>
 </main>
 <nav id="chapters" class="menu" aria-label="Содержание" aria-hidden="true" data-lenis-prevent>
   <div class="menu__bg"></div>
@@ -519,25 +539,27 @@
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script src="js/main.js"></script>
-<script src="js/sections/00-cover.js?v=43f83657aa"></script>
-<script src="js/sections/02-horizon.js?v=ba3a3d87aa"></script>
+<script src="js/sections/00-cover.js?v=e6425f1371"></script>
+<script src="js/sections/01-preface.js?v=0edb029006"></script>
+<script src="js/sections/02-horizon.js?v=fe3ad70ee1"></script>
 <script src="js/sections/02-savings.js?v=c4b07cdb25"></script>
-<script src="js/sections/03-war.js?v=3ca81abbe4"></script>
+<script src="js/sections/03-war.js?v=aa35dff126"></script>
 <script src="js/sections/04-parking.js?v=a773ea8f78"></script>
-<script src="js/sections/05-typesetting.js?v=5fa3191a89"></script>
+<script src="js/sections/05-typesetting.js?v=9bd328d70b"></script>
 <script src="js/sections/06-boom.js?v=d33dc07a48"></script>
-<script src="js/sections/08-lemon.js?v=91450ae5aa"></script>
+<script src="js/sections/08-lemon.js?v=d5a1d03715"></script>
 <script src="js/sections/09-rumors.js?v=4de40b422c"></script>
-<script src="js/sections/10-generation.js?v=ecbf1cfddb"></script>
+<script src="js/sections/10-generation.js?v=eed6f5246d"></script>
 <script src="js/sections/11-epilogue.js?v=fb36e9e740"></script>
-<script src="js/sections/12-finale.js?v=62154fe17d"></script>
-<script src="js/sections/13-footer.js?v=6ce46f7b18"></script>
-<script src="js/sections/90-menu.js?v=01709604b2"></script>
-<script src="js/sections/91-system.js?v=b0f74e3e01"></script>
+<script src="js/sections/12-finale.js?v=3cce105ce6"></script>
+<script src="js/sections/13-footer.js?v=8fc2654656"></script>
+<script src="js/sections/90-menu.js?v=02d477a0fb"></script>
+<script src="js/sections/91-system.js?v=6d4bbdecd1"></script>
 <script src="js/sections/96-print.js?v=ed821872f6"></script>
-<script src="js/sections/97-paper.js?v=dbed756754"></script>
-<script src="js/sections/98-film.js?v=0549f74159"></script>
+<script src="js/sections/97-paper.js?v=5dc238162b"></script>
+<script src="js/sections/98-film.js?v=07b6e5478c"></script>
 <script src="js/sections/99-press.js?v=9afc138d68"></script>
+<script src="js/sections/99-screen.js?v=dd46c26d2f"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 <script type="module" src="js/renderer.js"></script>
 </body>

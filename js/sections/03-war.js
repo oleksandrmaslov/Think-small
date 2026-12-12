@@ -1,7 +1,16 @@
 /* 03 Испытание войной */
 (() => {
   const { $, $$, u } = TS;
+  // Five rows of eleven. The total in the paragraph can be counted on the page.
+  const run=$('.first-run');
+  for(let i=0;i<55;i++){
+    const car=new Image();
+    car.src='img/beetle-side.png';car.alt='';run.append(car);
+  }
   TS.section('war', (el) => {
+    gsap.from(run.children,{clipPath:'inset(0 100% 0 0)',duration:5,stagger:1,ease:'none',
+      scrollTrigger:{trigger:run,start:'top 93%',end:'bottom 74%',scrub:.25}});
+
     gsap.fromTo($('.giant--1945', el), { y: () => 220 * u() }, { y: () => -120 * u(), ease: 'none', scrollTrigger: { trigger: $('.giant--1945', el), start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.from($$('.giant--1945 .ch', el), { yPercent: 102, duration: 1.4, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: $('.giant--1945', el), start: 'top 85%' } });
   });

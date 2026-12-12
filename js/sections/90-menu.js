@@ -12,13 +12,17 @@
   };
   new ResizeObserver(fit).observe($('.menu__list'));
   document.fonts.ready.then(fit);
-  function makeProofs(){
-    proofs=links.map((a,i)=>{
+  TS.proof=i=>{
       const card=document.createElement('div');
       card.className='menu__proof';
       const [,title,date]=TS.chapters[i];
       card.innerHTML='<header><span>Volkswagen</span><span>'+date+'</span></header>'+
         '<img src="img/'+pictures[i]+'" alt=""><div><strong>0'+(i+1)+'</strong><span>'+title+'</span></div>';
+      return card;
+  };
+  function makeProofs(){
+    proofs=links.map((a,i)=>{
+      const card=TS.proof(i);
       deck.appendChild(card);
       return card;
     });
@@ -93,11 +97,12 @@
     target.tabIndex=-1;
     target.focus({preventScroll:true});
   };
-  $$('.hero__start,.brand,.foot a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  $$('.hero__start,.brand,.colophon a,.foot a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     const target=$(a.hash);
     if(!target)return;
     e.preventDefault();
+    if(a.closest("dialog"))a.closest("dialog").close();
     TS.goChapter(target);
   }));
   links.forEach((a,i)=>{

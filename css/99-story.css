@@ -1,0 +1,99 @@
+/* The jacket trims down to the actual proportions of a magazine ad. */
+.hero .stage{filter:drop-shadow(0 1px 1px #10151c42) drop-shadow(0 12px 12px #10151c1c)}
+.hero__page{
+ --sheet:min(69.7svh,97vw);--depth:calc(var(--sheet)*1.434);
+ clip-path:inset(calc((50% - var(--depth)*.5)*var(--cut,0)) calc((50% - var(--sheet)*.5)*var(--cut,0)));
+}
+.hero__impression{position:absolute;left:50%;top:50%;translate:-50% -50%;width:var(--sheet);height:var(--depth);pointer-events:none;clip-path:inset(0 0 100% 0)}
+.hero__impression:before{content:'';position:absolute;inset:74% 0 0;background:var(--leaf)}
+.hero__impression .epi__columns{height:16%;top:auto}
+@media(max-width:650px) and (orientation:portrait){
+ .hero__title>span{display:block}
+}
+.horizon-line .horizon-line__img{clip-path:inset(0 calc(51%*var(--recede,1)) 0 0)}
+.horizon-line .stage{inset:0;height:100%;width:100%;pointer-events:none}
+.horizon-line .poster-thumb{pointer-events:auto;top:auto;bottom:3.5%;left:2%;background:var(--blue)}
+.unpaid{position:absolute;inset:3.8% 1.4% 4% 50%}
+.unpaid .block-type:first-child{inset:0 49% 56% 0}
+.unpaid .block-type:last-child{inset:45.8% 0 0}
+.first-run{display:grid;grid-template-columns:repeat(11,1fr);mix-blend-mode:multiply;overflow:hidden}
+.first-run img{width:71%;margin:auto;filter:contrast(1.13) grayscale(1)}
+@media(max-width:1000px){
+ .flow.horizon .horizon__people figure.ph{position:relative;inset:auto;min-width:0;width:100%}
+ .flow.horizon .horizon__people h3 .line{font-size:4.55vw;text-align:left}
+ .flow.horizon .horizon__people{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .horizon__people .horizon__role{letter-spacing:-.02em}
+ .horizon-line .poster-thumb{bottom:3%;left:4%;right:auto}
+}
+@media(max-aspect-ratio:1/1){
+ .horizon-line .horizon-line__img{clip-path:inset(0 0 calc(48%*var(--recede,1)) 0)}
+ .horizon-line .poster-thumb{bottom:51%}
+ .unpaid{inset:54% 3% 3%}
+ .unpaid .block-type:first-child{inset:0 0 0 0;width:26%}
+ .unpaid .block-type:last-child{inset:0 0 0 31%}
+}
+/* One detail of the Cadillac passes three times, like parked cars. */
+.chrome-strip{display:grid;grid-template-columns:repeat(3,1fr);height:calc(132*var(--u));gap:2px;mix-blend-mode:multiply}
+.chrome-strip div,.fender{overflow:hidden;position:relative}
+.chrome-strip img{position:absolute;height:202%;left:-24%;top:-37%;filter:grayscale(1) contrast(1.3)}
+.chrome-strip div:nth-child(2) img{left:-43%}
+.chrome-strip div:nth-child(3) img{left:-64%}
+body.no-gl .alien .line[data-car=alien]{overflow:visible}
+body.no-gl .alien .line[data-car=alien]:after{content:'';position:absolute;left:118%;bottom:0;background:url(../img/beetle-34.png) no-repeat center/contain;width:60%;height:148%;mix-blend-mode:multiply}
+.boom__exposure{position:absolute;inset:10% 59% 78% 15%;transform-origin:20% 20%;background:url(../img/poster-think-small.png) 20.27% 11.36% / 384.615% 833.33%;filter:grayscale(1) brightness(.89) contrast(1.09)}
+.parts dd{font-size:15.5vw;line-height:.96;letter-spacing:-.08em;display:flex;justify-content:end;align-items:flex-start;padding-right:.05em}
+.parts dd span,.parts dd sup{font-size:.46em;line-height:1;margin-top:.075em;letter-spacing:-.045em}
+.parts dd span{margin-right:.08em}
+.parts dd sup{margin-left:.14em}
+.boom--after .fender{position:absolute;height:calc(206*var(--u));mix-blend-mode:multiply}
+.fender img{position:absolute;width:420%;top:-128%;left:-142%;filter:grayscale(1) contrast(1.28)}
+.shapes-print{perspective:1200px;display:block}
+.shapes-print:after{content:'';position:absolute;inset:0 0 0 50%;background:var(--blue);transform-origin:left;transform:rotateY(95deg);backface-visibility:hidden;transition:transform .65s cubic-bezier(.78,0,.2,1)}
+.shapes-print[aria-pressed=true]:after{transform:rotateY(0)}
+.shapes-print:before{content:'Прикрыть страницу';position:absolute;top:calc(100% + .6em);right:0;font-size:clamp(14px,1.3vw,26px);border-bottom:1px solid currentColor;line-height:1.4}
+.shapes-print[aria-pressed=true]:before{content:'Открыть страницу'}
+.herbie .meter{font-size:18.4vw;gap:0}
+.herbie .meter span{height:1.04em;border:none}
+.herbie .meter i,.herbie .meter b{line-height:1.04}
+.herbie .meter span:last-child{background:var(--ink);color:var(--leaf)}
+.herbie__wide .negative img{object-fit:cover}
+@media(max-width:1000px){
+ .chrome-strip{height:22vw}
+ .flow.alien .stair{margin:0}
+ .flow.alien h2:nth-of-type(2) .line{font-size:11.2vw;text-align:left}
+ .flow.alien h2:nth-of-type(2) .line:nth-child(2){padding-left:9%}
+ .flow.alien .line[data-car=alien]{margin-left:17%}
+ body.no-gl .alien .line[data-car=alien]:after{left:109%;width:48%;height:120%}
+ .flow.boom .abs.fender{display:none}
+ .parts dd{font-size:30vw}
+ .herbie .meter{font-size:16.5vw}
+ .herbie__wide .negative{inset:0}
+ .flow.herbie .ph.herbie__wide{aspect-ratio:1.65}
+ .flow.herbie .negative img{width:100%;height:120%}
+}
+@media(max-aspect-ratio:1/1){
+ .shapes-print:before{bottom:calc(100% + .45em);top:auto;right:4%}
+}
+@media(prefers-reduced-motion:reduce){
+ .shapes-print:after{transition:none}
+ .boom__exposure{display:none}
+}
+/* Keep the proof on the same origin when turning a phone. */
+.archive-stack .menu__proof{top:0;left:0}
+/* A loupe only appears on a photograph, never over the copy. */
+.hero .hero__car{pointer-events:auto}
+.press-lens{position:fixed;left:0;top:0;z-index:63;pointer-events:none;border-radius:50%;background:var(--leaf);translate:-50% -50%;box-shadow:0 0 0 1px var(--ink);scale:0;transition:scale .28s cubic-bezier(.15,.83,.33,1.08)}
+.press-lens.open{scale:1}
+@media(pointer:fine){.hero .hero__car,.preface figure,.details figure div,.herbie__wide .negative,.gen--people figure{cursor:crosshair}}
+@media(prefers-reduced-motion:reduce){.press-lens{display:none}.last-stop:before{transition:none}}
+.archive-stack .reader-proof img{width:148%;height:auto;filter:url(#print);mix-blend-mode:normal}
+.hero__impression .epi__columns{pointer-events:none}
+@media(min-width:1001px){
+ .herbie .meter{letter-spacing:-.042em}
+}
+.inside .lemon__dash{cursor:crosshair}
+.last-page:has(.last-stop[aria-pressed=true]){cursor:zoom-out}
+@media(hover:none) and (pointer:coarse){
+ .last-stop:not(:disabled,:focus):after{content:'Коснитесь точки';position:absolute;top:115%;font-size:14px;white-space:nowrap}
+ .last-stop.showing:after{visibility:hidden}
+}

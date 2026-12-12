@@ -16,6 +16,7 @@
     if(height&&baseline)run.style.setProperty('--raise',ink.actualBoundingBoxAscent-baseline+'px');
     run.style.transform='scale('+el.clientWidth/run.offsetWidth+','+el.clientHeight/(height||run.offsetHeight)+')';
   };
+  TS.fitType=fit;
   const measure=new ResizeObserver(entries=>entries.forEach(entry=>fit(entry.target)));
   blocks.forEach(el=>{
     const run=document.createElement('span');

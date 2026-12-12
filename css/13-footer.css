@@ -19,3 +19,15 @@
 .foot__lang button[aria-current]{opacity:1;box-shadow:inset 0 0 0 1px currentColor}
 .foot__top{padding:calc(6*var(--u)) 0;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
 .foot__year{padding:calc(6*var(--u)) 0;opacity:.5}
+dialog.foot{border:0;max-width:none;max-height:none;width:100%;height:100%;background:var(--carbon);color:var(--leaf);margin:0;padding:0;overflow:auto;overscroll-behavior:contain}
+dialog.foot[open]{display:grid;align-content:safe center}
+dialog.foot .foot__panel{background:none;color:inherit}
+body:not(.has-3d) dialog.foot .foot__panel:after{content:none}
+html:has(dialog.foot[open]){overflow:hidden}
+.foot__print{left:1.55%;width:18%;top:24%;rotate:-4deg;filter:grayscale(1) brightness(.89)}
+.credits-close{position:absolute;top:14px;right:2%;z-index:2;min-height:44px;font-size:clamp(17px,1.5vw,36px)}
+@media(max-width:1000px){
+ dialog.foot .foot__panel{padding-top:26px}
+ .foot__panel .foot__print{display:none}
+ .foot__panel .foot__credits,.foot__panel .foot__year,.foot__panel .foot__top{font-size:17px}
+}

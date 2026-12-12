@@ -65,7 +65,7 @@
 .rumors-out .stature{font-size:17.2vw;letter-spacing:-.077em;line-height:1.02}
 .stature small{font-size:.26em;margin-left:.24em;letter-spacing:-.04em}
 .shapes-print{position:absolute;width:71%;aspect-ratio:1.95;top:50%;left:27%;transform:translateY(-50%);background:var(--leaf)}
-.shapes-print div{position:absolute;inset:0;background:url(../img/10-two-shapes.webp) 50% 11%/112% auto no-repeat;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.12)}
+.shapes-print>span{position:absolute;inset:0;background:url(../img/10-two-shapes.webp) 50% 11%/112% auto no-repeat;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.12)}
 .shapes .shapes__title{top:4%;font-size:2.58vw;left:1.4%;width:26%!important}
 .shapes .poster-thumb{top:auto;bottom:5%}
 body:not(.has-3d) .shapes .stage:after{content:none}

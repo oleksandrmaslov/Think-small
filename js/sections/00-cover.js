@@ -23,25 +23,28 @@
       .from(photo,{xPercent:-130,duration:1.25,ease:'expo.out'},2.04)
       .to(car,{intro:1,duration:.36},2.08);
     if (location.hash || scrollY>0) finish();
+    const trim=$('.hero__impression'), measure=()=>trim.clientWidth;
     const tl=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{
-      trigger:el,start:'top top',end:'+=130%',pin:true,scrub:.6,invalidateOnRefresh:true,
+      trigger:el,start:'top top',end:'+=148%',pin:true,scrub:.6,invalidateOnRefresh:true,
       onUpdate:s=>{ car.heroP=s.progress; if(s.progress && intro.progress()<1)finish(); }
     }});
     // First clear the type, then let the sheet settle before it leaves the frame.
     tl.to('.hero__meta',{opacity:0,yPercent:35,duration:.16},0)
       .to('.giant--kafer .ch',{yPercent:-104,duration:.23,stagger:.022,ease:'power3.inOut'},0)
-      .to(page,{scale:.62,boxShadow:'0 1px 2px #10151c4a, 0 16px 27px -18px #10151c44',duration:.67},.09)
+      .to(page,{scale:.82,duration:.64},.09)
       .fromTo(photo,{'--plate':1},{'--plate':0,duration:.09,ease:'power1.inOut'},0)
       .fromTo('.car-canvas',{opacity:0},{opacity:.40,duration:.09,ease:'power1.inOut'},0)
       .to('.car-canvas',{opacity:1,duration:.29},.09)
-      .to(photo,{opacity:1,scale:.24,x:()=>page.clientWidth*.35,duration:.34},0)
-      .to(photo,{y:()=>page.clientHeight*.25-photo.offsetTop,duration:.35},.29)
-      .to(photo,{x:()=>page.clientWidth*-.24,duration:.36},.53)
-      .to('.hero__title',{scale:.48,x:(_,e)=>page.clientWidth*.5-e.offsetLeft-e.offsetWidth/2,duration:.32},0)
-      .to('.hero__title',{y:(_,e)=>page.clientHeight*.72-e.offsetTop-e.offsetHeight/2,duration:.39},.22)
+      .to(photo,{opacity:1,scale:()=>measure()*.224/photo.clientWidth,x:()=>measure()*.32,duration:.34},0)
+      .to(photo,{y:()=>page.clientHeight*.5-trim.clientHeight*.34-photo.offsetTop,duration:.35},.29)
+      .to(photo,{x:()=>measure()*-.22,duration:.36},.53)
+      .to('.hero__title',{scale:(_,e)=>Math.min(measure()*.42/e.offsetWidth,trim.clientHeight*.081/e.offsetHeight),x:(_,e)=>page.clientWidth*.5-e.offsetLeft-e.offsetWidth/2,duration:.32},0)
+      .to('.hero__title',{y:(_,e)=>page.clientHeight*.5+trim.clientHeight*.292-e.offsetTop-e.offsetHeight/2,duration:.39},.22)
       .to(el,{backgroundColor:'var(--leaf)',duration:.7},0)
-      .to(page,{rotationY:-5,rotationX:1,transformPerspective:1600,duration:.22},.78)
-      .to({},{duration:.09});
+      .fromTo(page,{'--cut':0},{'--cut':1,duration:.51},.24)
+      .fromTo(trim,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:.27,ease:'power2.out'},.69)
+      .to(page,{rotation:-2.1,duration:.4},.57)
+      .to({},{duration:.18});
   });
   TS.carZone(90,c=>{
     const r=photo.getBoundingClientRect();

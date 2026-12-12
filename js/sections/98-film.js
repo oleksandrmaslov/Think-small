@@ -1,5 +1,5 @@
 (() => {
-  const {$}=TS, strip=$('.details');
+  const {$}=TS, strip=$('.details'), finale=$('.finale');
   if(TS.reduce)return;
   ScrollTrigger.config({ignoreMobileResize:true});
   // A phone rotation changes all the page heights before the current poster.
@@ -9,7 +9,10 @@
     if(innerWidth===measuredWidth)return;
     measuredWidth=innerWidth;
     if(bookmark||!TS.lenis||TS.lenis.isStopped)return;
-    const pin=ScrollTrigger.getAll().find(st=>st.pin&&st.isActive);
+    // At the last pixel ScrollTrigger releases the pin, but the dot is
+    // still the reader's place. Carry it across an orientation change too.
+    const pin=ScrollTrigger.getAll().find(st=>st.pin&&(st.isActive||
+      (st.pin===finale && st.progress>=.999)));
     if(pin)bookmark={pin,progress:pin.progress};
   },{capture:true,passive:true});
   for(const type of ['wheel','touchstart','keydown','pointerdown']){

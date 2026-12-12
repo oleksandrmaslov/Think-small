@@ -15,16 +15,20 @@
     gsap.killTweensOf(point);
     lens.setPointerCapture(e.pointerId);
   });
-  lens.addEventListener('pointermove',e=>{
-    if(!lens.hasPointerCapture(e.pointerId))return;
+  svg.addEventListener('pointermove',e=>{
+    if(!sec.classList.contains('inside')||(!lens.hasPointerCapture(e.pointerId)&&e.pointerType!=='mouse'))return;
+    gsap.killTweensOf(point);
     const pos=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
     point.x=gsap.utils.clamp(112,791,pos.x);
     point.y=gsap.utils.clamp(106,304,pos.y);
     locate();
   });
-  lens.addEventListener('lostpointercapture',()=>{
+  function reset(){
+    gsap.killTweensOf(point);
     gsap.to(point,{x:556,y:223,duration:reduce?0:.65,ease:'power3.inOut',onUpdate:locate});
-  });
+  }
+  lens.addEventListener('lostpointercapture',reset);
+  svg.addEventListener('pointerleave',e=>{if(!lens.hasPointerCapture(e.pointerId))reset()});
   locate();
   let manual=false;
   function show(inside){
@@ -32,7 +36,7 @@
     button.setAttribute('aria-expanded',inside);
     button.textContent=inside?'Вернуться к машине':'Рассмотреть снимок';
     $('#verdict').hidden=!inside;
-    gsap.to(camera,{inside:+inside,duration:reduce?0:.74,ease:'power3.inOut',overwrite:true});
+    gsap.to(camera,{inside:+inside,duration:reduce?0:.74,ease:'power3.inOut',overwrite:'auto'});
   }
   button.addEventListener('click',()=>{manual=true;show(!sec.classList.contains('inside'))});
   TS.section('lemon',()=>{

@@ -1,18 +1,28 @@
 <!-- 12 ФИНАЛ -->
 <section class="scene finale" id="finale" data-section="finale">
-  <div class="last-lead">
-    <h2 aria-label="Оставим его совсем маленьким">Оставим <em>его <i>совсем</i></em> <span class="block-type">маленьким</span></h2>
+  <div class="edition">
+    <h2>Мы потратили <span>на эту историю</span>
+      <span class="edition__count block-type" aria-hidden="true">00</span>
+      <em class="edition__unit"></em>
+    </h2>
   </div>
-  <div class="last-proof" aria-hidden="true">
-    <div><img src="img/02-line.jpg" alt=""></div>
-    <div><img src="img/03-quay.png" alt=""></div>
-    <div><img src="img/08-lemon-scan.webp" alt=""></div>
-    <div><img src="img/09-chamberlain.png" alt=""></div>
-    <div><img src="img/10-herbie.png" alt=""></div>
+  <div class="original">
+    <p>А им <span>хватило</span> <em>одной</em> полосы.</p>
+    <div><span>Think small.</span> <span>Doyle Dane Bernbach<br>Нью-Йорк, 1959</span></div>
+  </div>
+  <div class="archive-stack">
+    <button class="poster-thumb" data-title="Think small." data-year="Doyle Dane Bernbach" data-copy="#copy-think" type="button"><img src="img/poster-think-small.png" alt="Открыть оригинал Think small."></button>
+    <div class="gather" aria-hidden="true"></div>
   </div>
   <div class="last-page">
-    <p lang="en" aria-label="Think small."><span class="block-type" aria-hidden="true">THINK</span><span class="block-type" aria-hidden="true">SMALL</span></p>
+    <div class="last-line" lang="en" aria-label="Think small."><div><span>Think small</span></div><i></i></div>
     <div class="beetle-mark" aria-hidden="true"><img src="img/hero-car.png" alt=""></div>
-    <button class="last-stop" aria-label="Посмотреть финал ещё раз" disabled><span>Ещё раз</span></button>
+    <canvas class="last-photo" aria-hidden="true"></canvas>
+    <button type="button" class="last-stop" aria-label="Рассмотреть точку" aria-pressed="false"></button>
+    <footer class="colophon">
+      <a href="#top">В начало ↑</a>
+      <button type="button" class="replay">Повторить финал</button>
+      <button type="button" class="credits" aria-haspopup="dialog" aria-controls="credits">Титры</button>
+    </footer>
   </div>
 </section>
