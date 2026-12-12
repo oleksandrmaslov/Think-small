@@ -10,6 +10,8 @@
 .shapes__ring{width:calc(480*var(--u));height:calc(480*var(--u));border:1px solid rgba(219,222,224,.55);border-radius:50%;z-index:2;pointer-events:none}
 .shapes__ring--b{width:calc(640*var(--u));height:calc(640*var(--u))}
 .shapes .poster-thumb{color:var(--paper)}
+.shapes .poster-thumb__img{aspect-ratio:3080/1888}
+body.no-gl .shapes .stage::after{clip-path:inset(0 var(--covered,0%) 0 0)}
 .gen--people .ph{background:#3a3a3a}
 .gen--people .ph img{filter:contrast(1.15)}
 .gen--people{border-radius:0 0 calc(40*var(--u)) calc(40*var(--u))}

@@ -14,7 +14,13 @@
     chrome.inert=viewing;
     menu.inert=!browsing;
     document.documentElement.style.overflow=viewing||browsing?'hidden':'';
-    if(viewing) $('.viewer__close').focus({preventScroll:true});
+    if(viewing) {
+      const sheet=$('.viewer__sheet'), archive=trigger?.dataset.archive;
+      sheet.href=archive||$('.viewer__poster').src;
+      sheet.querySelector('span').textContent=archive?'Архив Volkswagen ↗':'В полном размере ↗';
+      sheet.setAttribute('aria-label',archive?'Открыть архив Volkswagen в новой вкладке':'Открыть изображение в полном размере в новой вкладке');
+      $('.viewer__close').focus({preventScroll:true});
+    }
     else if(browsing) $('.menu__list a').focus({preventScroll:true});
     else if(trigger) trigger.focus({preventScroll:true});
   }

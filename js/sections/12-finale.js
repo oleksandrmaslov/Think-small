@@ -12,7 +12,7 @@
     const deck = [
       ['poster-think-small',300,1.43],['08-poster-lemon',240,1.31],['10-hippie',300,1],
       ['09-poster-couldnt',210,1.31],['10-herbie',560,.29],['poster-nobody-thumb',225,1.31],
-      ['10-poster-2shapes',300,1.31],['03-ruins',360,1.15],['cadillac',440,.69],
+      ['10-poster-2shapes',450,1888/3080],['03-ruins',360,1.15],['cadillac',440,.69],
       ['02-porsche',320,.65],['beetle-front',320,.64],['poster-think-small',320,1.43]
     ];
     const sheets = deck.map(([name,w,ar],i)=>{

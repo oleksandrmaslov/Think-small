@@ -26,13 +26,17 @@ body .words .w.on{opacity:1}
 .rumors,.rumors-out,.viewer__copy,.viewer__head,.viewer__close{color:var(--paper)}
 .rumors__thumb .poster-thumb__img,.shapes .poster-thumb__img{background:#b8c0c4}
 .viewer__bg{background:var(--ink);backdrop-filter:none}
-.viewer__head{top:6vh;max-width:24vw}
-.viewer__title{font-size:clamp(26px,3vw,58px);line-height:1;letter-spacing:-.04em}
-.viewer__year{margin-top:12px}
-.viewer__poster{mix-blend-mode:normal;filter:grayscale(1) brightness(.88);margin:auto;max-width:100%;width:auto;max-height:80vh;box-shadow:0 2px 4px #0009,0 22px 40px #0004}
-.viewer__scroll{padding:6vh 25vw 10vh}
-.viewer__close{top:4vh;width:52px;height:52px;font-size:40px}
-.viewer__copy{margin:36px auto 0;display:block;max-width:60ch}
+/* The open sheet and its marginalia stay on the same grid as the feature. */
+body:has(.viewer:not([hidden])) .cursor{visibility:hidden}
+.viewer__scroll{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-content:start;align-items:start;gap:0;padding:max(80px,6vh) calc(20*var(--u)) 6vh;overscroll-behavior:contain}
+.viewer__head,.viewer__copy{grid-column:1/4;padding-right:calc(44*var(--u));position:static;color:var(--paper)}
+.viewer__title{font-size:clamp(38px,5.25vw,100px);line-height:.98;letter-spacing:-.05em;text-wrap:balance}
+.viewer__year{margin-top:16px}
+.viewer__sheet{grid-column:4/9;grid-row:1/4;display:block;justify-self:center;max-width:100%;text-align:center;cursor:zoom-in;color:var(--paper)}
+.viewer__poster{mix-blend-mode:normal;filter:grayscale(1) brightness(.87);margin:auto;max-width:100%;width:auto;max-height:82svh;box-shadow:0 2px 4px #0009,0 22px 40px #0004}
+.viewer__sheet span{display:inline-block;margin-top:16px;font-size:16px;text-decoration:underline;text-underline-offset:.2em}
+.viewer__close{top:12px;width:50px;height:50px;font-size:40px;background:var(--ink)}
+.viewer__copy{grid-row:2;margin:clamp(36px,8vh,140px) 0 0;display:block;max-width:54ch}
 .viewer__copy p+p{margin-top:1em}
 .horizon__blueprint:before,.horizon__blueprint:after{opacity:1}
 .hero__proof[hidden]{display:none!important}

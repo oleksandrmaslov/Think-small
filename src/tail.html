@@ -18,10 +18,16 @@
 <!-- POSTER VIEWER -->
 <div class="viewer" role="dialog" aria-modal="true" aria-labelledby="poster-heading" hidden data-lenis-prevent>
   <div class="viewer__bg"></div>
-  <div class="viewer__head"><p id="poster-heading" class="t59 med viewer__title"></p><p class="t20 viewer__year"></p></div>
   <button class="viewer__close" aria-label="Закрыть">×</button>
   <div class="viewer__scroll">
-    <img class="viewer__poster" src="" alt="">
+    <div class="viewer__head">
+      <p id="poster-heading" class="t59 viewer__title"></p>
+      <p class="t20 viewer__year"></p>
+    </div>
+    <a class="viewer__sheet" target="_blank" rel="noopener" aria-label="Открыть изображение в полном размере в новой вкладке">
+      <img class="viewer__poster" alt="">
+      <span>В полном размере ↗</span>
+    </a>
     <div class="viewer__copy t20"></div>
   </div>
 </div>

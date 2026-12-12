@@ -93,12 +93,13 @@
  .foot__lang{display:none}
  .menu__list{left:var(--edge)}
  .menu__title,.menu__lang{display:none}
- .viewer__head{background:var(--ink);padding:22px 65px 15px var(--edge);top:0;left:0;max-width:100%;width:100%}
- .viewer__title{font-size:21px}
- .viewer__year{font-size:14px;margin-top:6px}
- .viewer__close{top:8px}
- .viewer__scroll{padding:130px var(--edge) 60px}
- .viewer__copy{font-size:18px}
+ .viewer__scroll{display:flex;flex-direction:column;align-items:stretch;padding:22px var(--edge) 60px}
+ .viewer__head{padding:0 55px 24px 0}
+ .viewer__title{font-size:clamp(30px,7vw,50px)}
+ .viewer__year{font-size:16px;margin-top:8px}
+ .viewer__close{top:8px;right:6px}
+ .viewer__poster{max-height:65svh}
+ .viewer__copy{font-size:18px;margin:32px auto 0;padding-right:0}
 }
 @media(max-width:1000px) and (max-aspect-ratio: 4/5){
  .scene:not(.hero,.lemon,.horizon-line,.finale){height:100svh}

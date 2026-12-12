@@ -14,9 +14,11 @@
   TS.section('lemon',()=>{
     gsap.timeline({scrollTrigger:{trigger:sec,start:'top top',end:'+=140%',scrub:.65,pin:true,
       onUpdate:s=>{if(!manual && (s.progress>.64)!==sec.classList.contains('inside'))show(s.progress>.64)}
-    }}).to(camera,{approach:1,duration:.55,ease:'power2.inOut'},0)
-      .from('.lemon h2',{yPercent:12,duration:.55,ease:'power3.out'},0)
-      .to({},{duration:.45},.55);
+    }})
+      .from('.lemon h2',{yPercent:12,duration:.24,ease:'power3.out'},0)
+      .to(camera,{approach:1,duration:.39,ease:'power2.inOut'},.07)
+      // Let the reader inspect the car before the dashboard takes its place.
+      .to({},{duration:.54},.46);
   });
   TS.carZone(810,c=>{
     const r=anchor.getBoundingClientRect();

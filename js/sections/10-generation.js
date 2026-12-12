@@ -9,8 +9,9 @@
       scrollTrigger: { trigger: el, start: 'top top', end: '+=220%', pin: true, scrub: 1, invalidateOnRefresh: true } });
     tl.from(letters, { yPercent: 68, duration: .9, stagger: .06, ease: 'power3.out' }, 0)
       .from($$('.shapes__title .line i', el), { yPercent: 115, duration: .6, stagger: .12, ease: 'power3.out' }, .2)
-      .from('.shapes__bottle', { y: () => 520 * u(), rotate: -14, duration: .9, ease: 'power3.out' }, .9)
-      .from('.shapes__ring--a', { scale: 0, opacity: 0, duration: .9, ease: 'power2.out' }, 1.5)
+      .from('.shapes__bottle', { clipPath: 'inset(0 0 100% 0)', duration: .62, ease: 'power3.inOut' }, .42)
+      .fromTo($('.stage',el),{'--covered':'100%'},{'--covered':'0%',duration:.66,ease:'power3.inOut'},1.52)
+      .from('.shapes__ring--a', { scale: .8, opacity: 0, duration: .6, ease: 'power2.out' }, .75)
       .from('.shapes__ring--b', { scale: 0, opacity: 0, duration: .9, ease: 'power2.out' }, 1.7)
       .to(letters, { opacity: .35, duration: .6 }, 1.7)
       .from($('.poster-thumb__img', el), { clipPath: 'inset(100% 0% 0% 0%)', duration: .5, ease: 'power2.out' }, 2.1)
@@ -43,8 +44,8 @@
     const s = elShapes.getBoundingClientRect();
     if (s.top > c.vh * 1.2 || elPeople.getBoundingClientRect().bottom < 0) return null;
     const a = aShapes.getBoundingClientRect();
-    const p = c.smooth(0.08, 0.6, c.st.shapesP);
-    return { x: a.left + c.lerp(-180, 0, p) * c.u, y: a.top + c.lerp(10, 0, p) * c.u, w: c.lerp(780, 1060, p) * c.u, yaw: c.lerp(-0.25, c.FRONT, p), pitch: 0.03, ink: 1, weight: c.smooth(c.vh * 0.85, c.vh * 0.15, s.top) };
+    const p = c.smooth(.46, .71, c.st.shapesP);
+    return { x: a.left + c.lerp(-180, 0, p) * c.u, y: a.top + c.lerp(10, 0, p) * c.u, w: c.lerp(780, 1060, p) * c.u, yaw: c.lerp(-0.25, c.FRONT, p), pitch: 0.03, ink: 1, reveal: c.smooth(.47,.64,c.st.shapesP), weight: c.smooth(c.vh * 0.85, c.vh * 0.15, s.top) };
   });
   // hippies: a slow turntable between the photo and the text
   TS.carZone(1020, (c) => {
