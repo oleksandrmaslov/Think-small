@@ -34,10 +34,20 @@
 
   // The press marks double as position references for the fixed WebGL camera.
   // Never blend across long gaps between unrelated scenes.
-  const strip=$('.details'), end=$('.small');
+  const strip=$('.details'), end=$('.small'), stranger=$('.alien [data-car="alien"]');
   TS.carZone(690,c=>{
     const top=strip.getBoundingClientRect().top;
-    if(top>c.vh*1.35||end.getBoundingClientRect().bottom<0)return null;
+    if(end.getBoundingClientRect().bottom<0)return null;
+    // On a tall screen the next photo strip enters while "чужаком" is still
+    // in the middle of the page. Keep the car on its line until the ink exits.
+    const a=stranger.getBoundingClientRect();
+    if(a.bottom>0 && a.top<c.vh){
+      const gap=c.vw-a.right, y=a.top+a.height*.45;
+      return {x:a.right+gap*.46,y,w:Math.min(gap*.80,390*c.u),
+        yaw:c.lerp(-.25,c.FRONT+.1,c.smooth(.90,.32,y/c.vh)),pitch:.07,
+        reveal:c.smooth(.95,.75,y/c.vh)*c.smooth(.04,.18,y/c.vh),weight:1};
+    }
+    if(top>c.vh*1.35 && a.top>=c.vh)return null;
     return {x:c.vw*.5,y:top,w:240*c.u,yaw:0,reveal:0,weight:1};
   });
   TS.markCar=(name,order,yaw,ink=0)=>{
