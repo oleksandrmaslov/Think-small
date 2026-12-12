@@ -1,8 +1,31 @@
 (() => {
   const {$}=TS, strip=$('.details');
   if(TS.reduce)return;
-  // Hold a photograph against the moving edge of its paper, then let it leave at reading speed.
   ScrollTrigger.config({ignoreMobileResize:true});
+  // A phone rotation changes all the page heights before the current poster.
+  // Remember the active pin's fraction until its new start and end are known.
+  let measuredWidth=innerWidth, bookmark;
+  addEventListener('resize',()=>{
+    if(innerWidth===measuredWidth)return;
+    measuredWidth=innerWidth;
+    if(bookmark||!TS.lenis||TS.lenis.isStopped)return;
+    const pin=ScrollTrigger.getAll().find(st=>st.pin&&st.isActive);
+    if(pin)bookmark={pin,progress:pin.progress};
+  },{capture:true,passive:true});
+  for(const type of ['wheel','touchstart','keydown','pointerdown']){
+    addEventListener(type,()=>{bookmark=null},{capture:true,passive:true});
+  }
+  ScrollTrigger.addEventListener('refresh',()=>{
+    if(!bookmark)return;
+    const {pin,progress}=bookmark;
+    bookmark=null;
+    if(!pin.enabled||TS.lenis.isStopped)return;
+    TS.lenis.resize();
+    TS.lenis.scrollTo(Math.round(pin.start+progress*(pin.end-pin.start)),{immediate:true});
+    ScrollTrigger.update();
+    pin.getTween()?.progress?.(1);
+  });
+  // Hold a photograph against the moving edge of its paper, then let it leave at reading speed.
   function registerCuts(){
     if(!$('.finale').parentElement.classList.contains('pin-spacer'))return;
     ScrollTrigger.removeEventListener('refresh',registerCuts);
