@@ -20,7 +20,9 @@
 .print-car{overflow:hidden;mix-blend-mode:multiply;pointer-events:none;position:absolute}
 .print-car img,.hero .hero__car img{position:absolute;width:148%;height:auto;top:50%;left:50%;transform:translate(-50%,-56%);opacity:1;filter:url(#print)}
 .print-car:after{content:"";position:absolute;inset:0;pointer-events:none}
-.has-3d .hero__car{visibility:hidden}
+/* The printed profile is the cover. The same anchor drives the model on the first scroll. */
+.has-3d .hero .hero__car img{opacity:var(--plate,1)}
+.has-3d .hero .hero__car:after{display:none}
 .hero__proof{display:none;overflow:hidden}
 .hero .loader__count{font-variant-numeric:tabular-nums}
 .hero .loader__quote,.skip-intro{position:absolute;left:25.69%;top:44%;font-size:calc(32*var(--unit));line-height:1.07}

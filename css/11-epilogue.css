@@ -2,7 +2,7 @@
 .epi__layout{height:calc(935*var(--u));background:#c5cdd1;box-shadow:0 2px 4px #13171b44,0 23px 36px -14px #13171b38;overflow:hidden}
 .epi__sample{position:absolute;left:8%;top:9%;width:82%;aspect-ratio:2;max-width:92%}
 .epi__sample .print-car{inset:0}
-.has-3d .epi__sample .print-car{visibility:hidden}
+.has-3d .epi__sample .print-car{display:none}
 .epi__layout strong{position:absolute;bottom:0;left:0;right:0;background:var(--paper);padding:10% 0;font-size:calc(70*var(--u));line-height:1;letter-spacing:-.055em;text-align:center}
 .epi__edit label{display:flex;justify-content:space-between;margin-top:2em;font-size:max(16px,calc(18*var(--u)))}
 .epi__edit output{font-variant-numeric:tabular-nums}
