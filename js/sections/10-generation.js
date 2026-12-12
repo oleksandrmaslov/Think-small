@@ -53,7 +53,7 @@
     if (s.top > c.vh * 1.2 || s.bottom < 0) return null;
     const a = aPeople.getBoundingClientRect();
     const t = c.clamp01((c.vh - s.top) / (c.vh + s.height));
-    return { x: a.left, y: a.top, w: 440 * c.u, yaw: -0.8 - t * Math.PI * 2, pitch: 0.12, ink: 1,
+    return { x: a.left, y: a.top, w: 300 * c.u, yaw: -0.8 - t * Math.PI * 2, pitch: 0.12, ink: 1,
       reveal: 1 - c.smooth(c.vh * 0.75, c.vh * 0.35, s.bottom), weight: c.smooth(c.vh * 0.9, c.vh * 0.3, s.top) };
   });
   // Herbie: races along the bottom edge of the film still
@@ -61,7 +61,7 @@
     const r = elWide.getBoundingClientRect();
     if (r.top > c.vh * 1.3 || r.bottom < -c.vh * 0.6) return null;
     const t = c.through(r);
-    return { x: c.lerp(-0.25 * c.vw, 1.3 * c.vw, c.smooth(0.12, 0.9, t)), y: r.bottom + 28 * c.u, w: 360 * c.u, yaw: -0.1, pitch: 0.02,
+    return { x: c.lerp(-0.25 * c.vw, 1.3 * c.vw, c.smooth(0.12, 0.9, t)), y: r.bottom - 82 * c.u, w: 360 * c.u, yaw: -0.1, pitch: 0.02,
       weight: c.smooth(0.02, 0.1, t) * (1 - c.smooth(0.9, 0.98, t)) };
   });
   // the silhouette the whole world knows: huge, pure side view

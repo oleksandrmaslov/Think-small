@@ -21,7 +21,7 @@
       sheet.setAttribute('aria-label',archive?'Открыть архив Volkswagen в новой вкладке':'Открыть изображение в полном размере в новой вкладке');
       $('.viewer__close').focus({preventScroll:true});
     }
-    else if(browsing) $('.menu__list a').focus({preventScroll:true});
+    else if(browsing) $('.menu__list a[aria-current],.menu__list a.selected').focus({preventScroll:true});
     else if(trigger) trigger.focus({preventScroll:true});
   }
   const watch=new MutationObserver(sync);

@@ -11,7 +11,9 @@
         <defs>
           <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><circle r="1.35" cx="2" cy="2" fill="currentColor" stroke="none"/></pattern>
           <pattern id="vent" width="11" height="2" patternUnits="userSpaceOnUse"><path d="M3 0V2" stroke-width="6"/></pattern>
+          <clipPath id="loupe"><circle r="91"/></clipPath>
         </defs>
+        <g id="dashboard">
         <path d="M-40 65Q370 12 819 66Q871 78 888 198L844 327Q330 375 -40 352Z" fill="url(#hatch)"/>
         <path d="M-30 89Q400 47 809 90Q851 91 852 149L827 304Q460 332 -30 315Z" fill="var(--blue)"/>
         <path d="M-4 177H821V190H-4" fill="var(--paper)"/>
@@ -27,7 +29,19 @@
         <path d="M105 182H234" stroke-dasharray="22 4" stroke-width="14"/>
         <g fill="var(--ink)"><circle cx="58" cy="165" r="18"/><circle cx="278" cy="165" r="18"/><circle cx="89" cy="266" r="18"/><circle cx="178" cy="266" r="18"/><circle cx="260" cy="266" r="18"/></g>
         <path d="M-45 32Q220 203 -20 437" stroke-width="33"/><path d="M-45 32Q220 203 -20 437" stroke="var(--paper)" stroke-width="21"/>
-        <g class="lemon__mark"><circle cx="630" cy="180" r="49" stroke-width="5"/><path d="M887 395C780 392 655 347 740 305C809 271 817 365 750 327Q695 299 670 224L670 254M670 224L696 239" stroke-linecap="round"/></g>
+        </g>
+        <g class="lemon__mark"><path d="M887 395C780 392 655 347 740 305C809 271 817 365 750 327Q695 299 670 224L670 254M670 224L696 239" stroke-linecap="round"/></g>
+        <g class="lemon__lens" transform="translate(630 180)">
+          <g class="lemon__glass">
+            <circle r="98" stroke-width="6" fill="var(--paper)"/>
+            <g clip-path="url(#loupe)">
+              <use href="#dashboard" transform="scale(3) translate(-630 -180)"/>
+            </g>
+            <circle r="91" stroke-width="2"/>
+            <path d="M-78 -17A80 80 0 0 1 -17 -78" stroke-width="4" stroke="var(--leaf)" opacity=".8"/>
+            <circle r="102" fill="transparent" stroke="none"/>
+          </g>
+        </g>
       </svg>
     </div>
     <div class="lemon__notes">

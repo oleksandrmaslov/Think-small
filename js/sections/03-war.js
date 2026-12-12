@@ -28,7 +28,7 @@
     if (g.top > c.vh * 1.3 || b.bottom < -c.vh * 0.5) return null;
     const k = c.smooth(c.vh * 0.95, c.vh * 0.45, b.top);      // 0 ruined .. 1 rebuilt
     const a = { x: g.left, y: g.top+g.height/2, w: 440 * c.u };
-    const d = { x: b.left - 175 * c.u, y: b.top + b.height * 0.5, w: 300 * c.u };
+    const d = c.vw<=1000 ? {...a,w:c.vw*.58} : { x: b.left - 175 * c.u, y: b.top + b.height * 0.5, w: 300 * c.u };
     const fin = c.smooth(c.vh * 1.15, c.vh * 0.6, g.top);
     const fout = 1 - c.smooth(c.vh * 0.14, -c.vh * 0.1, b.bottom);
     return { x: c.lerp(a.x, d.x, k), y: c.lerp(a.y, d.y, k), w: c.lerp(a.w, d.w, k), yaw: c.lerp(-2.5, -0.55, k), pitch: c.lerp(0.02, 0.12, k), roll: c.lerp(-0.16, 0, k), reveal: c.lerp(0.3, 1, k) * fin * fout, weight: c.smooth(0, 0.08, fin) * c.smooth(0, 0.06, fout) };

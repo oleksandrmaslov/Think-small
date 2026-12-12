@@ -11,6 +11,7 @@
     ['ch-generation', 'Символ поколения', '1960—2003'],
     ['ch-epilogue', 'Эпилог', '1959'],
   ];
+  TS.chapters = CH;
   const pad = (n) => String(n).padStart(2, '0');
   const live = [];
   CH.forEach(([id, title, years], i) => {
