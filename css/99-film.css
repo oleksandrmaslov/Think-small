@@ -4,9 +4,22 @@
 .chrome:not(.at-cover) .burger[aria-expanded=false]{width:54px;height:48px;justify-content:center;align-items:end;gap:5px;padding:10px;right:1.4vw;top:10px;background:var(--leaf)}
 .chrome:not(.at-cover) .burger[aria-expanded=false] i{height:4px}
 .chap:has(+#ch-horizon){background:var(--leaf)!important}
-.werk{position:absolute;inset:0 0 auto;height:38vw;overflow:hidden;background:var(--leaf)}
-.werk img{position:absolute;width:100%;top:0;transform-origin:top;scale:1 .59}
-.werk:after{content:'';position:absolute;inset:91% 0 -2px;background:linear-gradient(transparent,var(--blue))}
+/* The date stops one menu width short of the trim when scrolling back. */
+.chap span:last-child{padding-right:60px;white-space:nowrap}
+@media(min-width:1001px){.chap span:last-child{grid-column:7/-1}}
+@media(max-width:480px){
+ .chap span:nth-child(2){font-size:clamp(13px,3.8vw,16px)}
+ .chap span:last-child{font-size:12px;padding-right:48px}
+}
+/* Let the skyline set the colour boundary. The original photograph stays in proportion. */
+.werk{position:absolute;inset:0 0 auto;height:62vw;overflow:hidden;background:var(--leaf)}
+.werk img{position:absolute;width:100%;height:auto;top:0}
+.werk:after{content:'';position:absolute;inset:86% 0 -2px;background:linear-gradient(transparent,var(--blue))}
+.horizon .horizon__lead .w{opacity:1;white-space:nowrap}
+@media(min-width:1001px){
+ .horizon>.stair>.line{font-size:calc(65*var(--u));letter-spacing:-.043em}
+ .horizon .horizon__lead{text-indent:calc(175*var(--u))}
+}
 .horizon-line__img img{height:112%}
 .war-next{background:var(--blue);color:var(--ink)}
 .arrival{position:absolute;inset:0;background:var(--carbon) url(../img/03-quay.png) center 42%/cover}
@@ -69,7 +82,7 @@
 .tall h2 em{text-align:right;padding-right:2%;font-size:1.26em}
 .tall p{position:absolute;left:25%;bottom:3%;font-size:3.3cqw}
 .rumors-out{background:var(--blue);color:var(--ink)}
-.wilt{overflow:hidden;aspect-ratio:1.32}
+.wilt{overflow:hidden;aspect-ratio:1.32;background:var(--blue)}
 .wilt img{width:100%;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.32)}
 .rumors-out .stature{font-size:17.2vw;letter-spacing:-.077em;line-height:1.02}
 .stature small{font-size:.26em;margin-left:.24em;letter-spacing:-.04em}
@@ -79,11 +92,14 @@
 .shapes .poster-thumb{top:auto;bottom:5%}
 body:not(.has-3d) .shapes .stage:after{content:none}
 @media(max-width:1000px){
- .werk{height:31vw;position:relative;margin:-8vw calc(-1 * var(--edge)) -29px}
- .werk img{scale:1 .48}
+ .werk{height:85vw}
+ .werk img{width:128%;left:-17%}
  .flow.horizon{background:var(--blue)}
- .horizon:before{content:'';position:absolute;inset:0 0 auto;height:52vw;background:var(--leaf)}
- .flow.horizon .stair{position:relative}
+ .flow.horizon>.stair{position:relative;margin:calc(31vw - 36px) 0 0}
+ .flow.horizon>.stair>.line{font-size:7.45vw;letter-spacing:-.046em}
+ .flow.horizon>.stair>.line:first-child{text-align:right}
+ .flow.horizon>.stair>.line:last-child{text-align:left}
+ .flow.horizon .horizon__lead{text-indent:12vw}
  .flow .details{gap:4vw 2vw;grid-template-columns:1fr 1fr}
  .details figure:last-child{grid-column:span 2}
  .details figure:last-child div{aspect-ratio:2}
@@ -150,7 +166,6 @@ body .grain{inset:0;pointer-events:none;animation:none;mix-blend-mode:overlay;op
 }
 .shapes-print{background:var(--blue)}
 @media(max-width:1000px){
- .werk img{scale:1 .48}
  .details figure:last-child img{width:100%;left:0;top:0}
  .lemon__dash{translate:0}
 }

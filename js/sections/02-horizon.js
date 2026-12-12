@@ -2,7 +2,7 @@
 (() => {
   const { $, u } = TS;
   TS.section('horizon', el => {
-    gsap.from('.werk img',{yPercent:23,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'top 8%',scrub:true}});
+    gsap.from('.werk img',{yPercent:10,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'top 8%',scrub:true}});
   });
   TS.section('horizon-line', el => {
     gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:el,start:'top top',end:'+=88%',pin:true,scrub:.38}})
