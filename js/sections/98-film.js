@@ -1,22 +1,8 @@
 (() => {
-  const {section,$}=TS;
-  // This stretch is a photographic proof. Keep the GL model off the printed photographs.
-  const strip=$('.details'), end=$('.small');
-  TS.carZone(690, c=>{
-    const top=strip.getBoundingClientRect().top;
-    if(top>c.vh*1.35 || end.getBoundingClientRect().bottom<0)return null;
-    return {x:c.vw*.5,y:top,w:240*c.u,yaw:0,reveal:0,weight:1};
-  });
-  section('bold',el=>{
-    gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:el,start:'top top',end:'+=108%',pin:true,scrub:.4}})
-      .from('.composition h2 em',{clipPath:'inset(0% 100% 0% 0%)',duration:.62},.16)
-      .from('.composition .proof-car',{xPercent:105,duration:.7},0)
-      .from('.composition p',{clipPath:'inset(0 0 100% 0)',duration:.36},.57)
-      .from('.composition button',{clipPath:'inset(100% 0 0 0)',duration:.44},.51)
-      .to({},{duration:.16});
-  });
+  const {$}=TS, strip=$('.details');
   if(TS.reduce)return;
   // Hold a photograph against the moving edge of its paper, then let it leave at reading speed.
+  ScrollTrigger.config({ignoreMobileResize:true});
   function registerCuts(){
     if(!$('.finale').parentElement.classList.contains('pin-spacer'))return;
     ScrollTrigger.removeEventListener('refresh',registerCuts);
@@ -32,8 +18,8 @@
       ['hero','.stage',.27], ['horizon-line','.horizon-line__img',.22],
       ['war-next','.arrival-page',.25], ['parking','.parking__page',.22],
       ['bold','.composition',.22], ['success','.scale-ad',.25],
-      ['small','.question',.24], ['lemon','.stage',.14], ['rumors','.tall',.3],
-      ['shapes','.shapes-print',.23], ['finale','.stage',.35]
+      ['small','.paradox',.24], ['lemon','.stage',.14], ['rumors','.tall',.3],
+      ['shapes','.shapes-print',.23]
     ];
     for(const [name,target,drift] of cuts){
       const scene=$('[data-section="'+name+'"]');
@@ -43,7 +29,15 @@
         trigger:surface,start:'bottom bottom',end:'bottom top',scrub:true,invalidateOnRefresh:true
       }});
     }
-    requestAnimationFrame(()=>ScrollTrigger.refresh());
+    requestAnimationFrame(()=>{
+      ScrollTrigger.refresh();
+      // Resolve shared links after the pins add their full scroll distances.
+      const target=document.getElementById(location.hash.slice(1));
+      if(target?.matches('main > .flow,.scene'))requestAnimationFrame(()=>{
+        TS.lenis.resize();
+        TS.goChapter(target);
+      });
+    });
   }
   ScrollTrigger.addEventListener('refresh',registerCuts);
 })();

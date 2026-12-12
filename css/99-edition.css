@@ -205,11 +205,4 @@ main section[tabindex="-1"]:focus{outline:none}
 .inside .lemon__glass{scale:1;transition:scale .63s .46s cubic-bezier(.16,.88,.25,1.22)}
 .lemon__inspection:has(.lemon__lens:active) .lemon__mark{opacity:0}
 /* Restrict the original copy to the foot of each leaf. The car spans the gutter. */
-.finale__book{position:absolute;inset:1% 13%;display:flex;perspective:120vw;opacity:0;pointer-events:none}
-.finale__book i{position:relative;width:50%;height:100%;transform-origin:100% center;box-shadow:0 1px 2px #19191b66,0 20px 30px -14px #19191b44;background:var(--leaf)}
-.finale__book i+i{transform-origin:0 center}
-.finale__book i:before{content:'';position:absolute;inset:auto 0 0;height:24%;background:url(../img/poster-think-small.png) center bottom/100% auto no-repeat;mix-blend-mode:multiply;filter:grayscale(1)}
-.finale__book i+i:before{height:19%;background-image:url(../img/08-poster-lemon.png)}
-.finale__book i:after{content:'';position:absolute;inset:0;background:linear-gradient(to left,#26252733,transparent 11%)}
-.finale__book i+i:after{scale:-1 1}
 @media(prefers-reduced-motion:reduce){.lemon *{transition:none!important}}

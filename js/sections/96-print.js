@@ -1,13 +1,26 @@
 (() => {
   const { $, $$ } = TS;
   const chrome=$('.chrome'), menu=$('.menu'), viewer=$('.viewer');
-  let prev=0, trigger;
-  addEventListener('scroll',()=>{
-    if(Math.abs(scrollY-prev)<4 && scrollY>0)return;
-    chrome.classList.toggle('at-cover',scrollY<8);
-    chrome.classList.toggle('reading',scrollY>90 && scrollY>prev);
+  let prev=scrollY, travel=0, trigger, idle;
+  function header(){
+    const delta=scrollY-prev;
+    travel=delta*travel<0?delta:travel+delta;
     prev=scrollY;
+    chrome.classList.toggle('at-cover',scrollY<8);
+    if(scrollY<=90||travel<-15)chrome.classList.remove('reading');
+    else if(travel>44)chrome.classList.add('reading');
+    clearTimeout(idle);
+    if(scrollY>90)idle=setTimeout(()=>{if(!chrome.matches(":has(:hover,:focus-visible)"))chrome.classList.add("reading")},1850);
+  }
+  header();
+  addEventListener('scroll',header,{passive:true});
+  addEventListener('pointermove',e=>{
+    if(e.pointerType==='mouse' && e.clientY<90 && e.clientX>innerWidth*.85){
+      chrome.classList.remove('reading');
+      travel=0;
+    }
   },{passive:true});
+  addEventListener('blur',()=>gsap.set($('.cursor'),{scale:0,overwrite:true}));
   function sync(){
     const viewing=!viewer.hidden, browsing=menu.getAttribute('aria-hidden')==='false';
     $('main').inert=viewing||browsing;

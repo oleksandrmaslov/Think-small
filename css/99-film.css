@@ -1,15 +1,16 @@
 /* One stock per spread. The silhouette is the edge of the next sheet. */
 .runner,.chrome:not(.at-cover) .chrome__chap,.chrome:not(.at-cover) .brand{display:none}
-.chrome:not(.at-cover):not(:has([aria-expanded=true])){mix-blend-mode:normal;color:var(--ink)}
-.chrome:not(.at-cover) .burger[aria-expanded=false]{width:54px;height:48px;justify-content:center;align-items:end;gap:5px;padding:10px;right:1.4vw;top:10px;background:var(--leaf)}
-.chrome:not(.at-cover) .burger[aria-expanded=false] i{height:4px}
+/* Keep the mark full-sized even away from the jacket. */
+.chrome:not(.at-cover) .burger{top:clamp(12px,2.1svh,32px)}
+.chrome.reading:not(:has(:focus-visible,[aria-expanded=true])){transform:translateY(calc(-100% - 14vw - 90px))}
+.chrome:has([aria-expanded=true]) .brand{visibility:hidden}
 .chap:has(+#ch-horizon){background:var(--leaf)!important}
 /* The date stops one menu width short of the trim when scrolling back. */
-.chap span:last-child{padding-right:60px;white-space:nowrap}
+.chap span:last-child{padding-right:max(66px,7vw);white-space:nowrap}
 @media(min-width:1001px){.chap span:last-child{grid-column:7/-1}}
 @media(max-width:480px){
  .chap span:nth-child(2){font-size:clamp(13px,3.8vw,16px)}
- .chap span:last-child{font-size:12px;padding-right:48px}
+ .chap span:last-child{font-size:12px;padding-right:57px}
 }
 /* Let the skyline set the colour boundary. The original photograph stays in proportion. */
 .werk{position:absolute;inset:0 0 auto;height:62vw;overflow:hidden;background:var(--leaf)}
@@ -17,7 +18,7 @@
 .werk:after{content:'';position:absolute;inset:86% 0 -2px;background:linear-gradient(transparent,var(--blue))}
 .horizon .horizon__lead .w{opacity:1;white-space:nowrap}
 @media(min-width:1001px){
- .horizon>.stair>.line{font-size:calc(65*var(--u));letter-spacing:-.043em}
+ .horizon>.stair>.line{font-size:calc(97*var(--u));letter-spacing:-.043em}
  .horizon .horizon__lead{text-indent:calc(175*var(--u))}
 }
 .horizon-line__img img{height:112%}
@@ -50,37 +51,14 @@
 .details figcaption{font-size:2.14vw;line-height:1.04;letter-spacing:-.04em;padding-top:.45em}
 .bold,.success,.small,.rumors{display:grid;align-items:center}
 .bold{background:var(--leaf)}
-.composition,.scale-ad,.tall{position:relative;width:min(96vw,172svh);margin:auto}
-.composition,.tall{aspect-ratio:1.79;container-type:inline-size}
-.composition h2{position:absolute;inset:5% 0 auto;font-size:15.9cqw}
-.composition h2 span{margin-left:25%}
-.composition h2 em{text-align:right;margin-right:2%}
-.composition .proof-car{position:absolute;top:8%;width:13%;mix-blend-mode:multiply;left:2%}
-.composition p{position:absolute;left:49%;right:2%;top:71%;font-size:2.24cqw;line-height:1.11;border-top:var(--rule);padding-top:.6em}
-.composition .poster-thumb,.tall .poster-thumb{width:11%!important;top:auto;bottom:2%;left:0}
-.scale-ad h2{font-size:min(8vw,13.3svh);letter-spacing:-.057em}
-.scale-ad span:nth-child(2){padding-left:25%}
-.scale-ad em{font-size:2.86em;transform-origin:0 100%;padding-right:.1em}
-.scale-sill{border-bottom:var(--rule);display:flex;justify-content:space-between;align-items:flex-end}
-.scale-sill p{font-size:max(16px,1.58vw);margin-bottom:1%}
-.scale-sill img,.question img{width:21%;filter:url(#print);clip-path:inset(2% 2%);mix-blend-mode:multiply;margin-bottom:-2.1%}
 .parts{font-size:1.55vw;letter-spacing:-.026em}
 .parts dt{border-top:var(--rule);padding-block:.45em}
 .parts dd{text-align:right;font-size:12vw;line-height:1;letter-spacing:-.07em;font-variant-numeric:tabular-nums;padding-bottom:.16em}
 .small{background:var(--paper)}
-.question{margin:auto;width:min(96vw,169svh);font-size:min(12.6vw,21svh);letter-spacing:-.06em;line-height:.94}
-.question em{margin-left:13%;font-size:1.21em;padding-bottom:.07em}
-.question span:nth-child(3){display:flex;align-items:baseline;justify-content:flex-end;padding-right:2%;gap:3%}
-.question img{width:26%}
-.question span:last-child{font-size:.67em;padding-left:13%}
 .lemon:before{display:none}
 .lemon__dash{filter:grayscale(1) contrast(1.35);mix-blend-mode:multiply;transform:none;transition:clip-path .75s cubic-bezier(.68,0,.2,1)}
 .lemon__inspection .print-car{mix-blend-mode:multiply}
 .inside .lemon__inspection .print-car{transform:none}
-.tall h2{font-size:13.6cqw}
-.tall h2 span:nth-child(2){padding-left:25%}
-.tall h2 em{text-align:right;padding-right:2%;font-size:1.26em}
-.tall p{position:absolute;left:25%;bottom:3%;font-size:3.3cqw}
 .rumors-out{background:var(--blue);color:var(--ink)}
 .wilt{overflow:hidden;aspect-ratio:1.32;background:var(--blue)}
 .wilt img{width:100%;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.32)}
@@ -95,10 +73,10 @@ body:not(.has-3d) .shapes .stage:after{content:none}
  .werk{height:85vw}
  .werk img{width:128%;left:-17%}
  .flow.horizon{background:var(--blue)}
- .flow.horizon>.stair{position:relative;margin:calc(31vw - 36px) 0 0}
- .flow.horizon>.stair>.line{font-size:7.45vw;letter-spacing:-.046em}
- .flow.horizon>.stair>.line:first-child{text-align:right}
- .flow.horizon>.stair>.line:last-child{text-align:left}
+ .flow.horizon>.stair{position:relative;margin:calc(14vw - 36px) 0 0}
+ .flow.horizon>.stair>.line{font-size:9.6vw;letter-spacing:-.046em}
+ .flow.horizon>.stair>.line:nth-child(even){text-align:left;padding-left:13vw}
+ .flow.horizon>.stair>.line:last-child{padding-left:25vw}
  .flow.horizon .horizon__lead{text-indent:12vw}
  .flow .details{gap:4vw 2vw;grid-template-columns:1fr 1fr}
  .details figure:last-child{grid-column:span 2}
@@ -119,24 +97,6 @@ body:not(.has-3d) .shapes .stage:after{content:none}
  .parking .parking__page{margin-inline:4vw;gap:4svh}
  .parking .street{font-size:min(6.7vw,3.7svh);line-height:1.08}
  .parking .parking__control{width:100%}
- .composition,.tall{width:92vw;height:min(83svh,148vw);aspect-ratio:auto}
- .composition h2{top:26%;font-size:19.2cqw}
- .composition h2 span{margin-left:0}
- .composition .proof-car{top:5%;left:0;width:25%}
- .composition p{left:31%;right:0;top:64%;font-size:min(4.65vw,2.52svh)}
- .composition .poster-thumb,.tall .poster-thumb{top:64%;width:23%!important}
- .scale-ad{width:92vw}
- .scale-ad h2{font-size:12vw}
- .scale-ad span:nth-child(2){padding-left:6%}
- .scale-ad em{font-size:1.9em}
- .scale-sill{margin-top:6vh}
- .scale-sill img{width:38%;margin-bottom:-4%}
- .question{width:92vw;font-size:16.5vw}
- .question em{font-size:1.09em;margin:4vw 0}
- .question span:last-child{font-size:.62em;padding:0;margin-top:8vw}
- .tall h2{top:12%;position:relative;font-size:17cqw}
- .tall h2 em{font-size:1.12em;margin-top:3vw}
- .tall p{bottom:auto;top:64%;left:30%;font-size:5.7vw}
  .shapes-print{left:0;width:100%}
  .shapes .shapes__title{top:-48%;width:94%!important;font-size:8vw;left:4%}
  .shapes .poster-thumb{top:108%;left:4%;width:32%!important}
@@ -157,10 +117,6 @@ body .grain{inset:0;pointer-events:none;animation:none;mix-blend-mode:overlay;op
 @media(min-aspect-ratio:1/1) and (max-width:1000px){.lemon__inspection{width:50%}}
 @media(max-aspect-ratio:1/1){.lemon__inspection{width:92%;left:4%}}
 @media(min-aspect-ratio:3/5) and (max-aspect-ratio:1/1){
- .tall h2{font-size:13.6cqw;top:3%}
- .composition h2{font-size:16cqw;top:21%}
- .tall .poster-thumb,.composition .poster-thumb{width:17%!important}
- .composition p{font-size:min(3.6vw,2.52svh)}
  .shapes .poster-thumb{width:22%!important;top:100%}
  .shapes .shapes__title{top:-37%;font-size:6.5vw}
 }
@@ -172,7 +128,6 @@ body .grain{inset:0;pointer-events:none;animation:none;mix-blend-mode:overlay;op
 @media(max-aspect-ratio:1/1){
  .arrival{background-size:cover;background-position:60% 48%}
  .arrival-page{height:61%}
- .scale-sill p{width:56%}
  .parking .street{font-size:min(7vw,3.8svh)}
 }
 /* Set the counts in type on the stock, without ticket edges or imitation machinery. */

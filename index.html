@@ -20,14 +20,15 @@
 <link rel="stylesheet" href="css/09-rumors.css?v=975f9d4f92">
 <link rel="stylesheet" href="css/10-generation.css?v=031584248a">
 <link rel="stylesheet" href="css/11-epilogue.css?v=7f7e439cd5">
-<link rel="stylesheet" href="css/12-finale.css?v=1e465f8f85">
+<link rel="stylesheet" href="css/12-finale.css?v=dd760bfebf">
 <link rel="stylesheet" href="css/13-footer.css?v=d4c6eee2e6">
-<link rel="stylesheet" href="css/90-menu.css?v=fedfb40d34">
+<link rel="stylesheet" href="css/90-menu.css?v=f590c66134">
 <link rel="stylesheet" href="css/95-system.css?v=610d0b8339">
 <link rel="stylesheet" href="css/96-print.css?v=dd442b8be4">
 <link rel="stylesheet" href="css/98-mobile.css?v=fa0fdbadb3">
-<link rel="stylesheet" href="css/99-edition.css?v=6913983957">
-<link rel="stylesheet" href="css/99-film.css?v=45dcd241c9">
+<link rel="stylesheet" href="css/99-edition.css?v=3cf502cd91">
+<link rel="stylesheet" href="css/99-film.css?v=6d3143469b">
+<link rel="stylesheet" href="css/99-posters.css?v=342c06ff3e">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -90,8 +91,10 @@
 <section id="ch-horizon" class="flow horizon" data-section="horizon" style="--h:3070">
   <p class="label t20 abs" style="--x:20;--y:52">Новый горизонт</p>
   <h2 class="stair t80 med">
-    <span class="line abs" style="--x:370;--y:362"><i>Сколько стоит автомобиль</i></span>
-    <span class="line abs" style="--x:20;--y:431"><i><em>для тех, кто его</em> собирает?</i></span>
+    <span class="line abs" style="--x:20;--y:56"><i>Сколько стоит</i></span>
+    <span class="line abs" style="--x:195;--y:157"><i>автомобиль</i></span>
+    <span class="line abs" style="--x:20;--y:258"><i><em>для тех, кто его</em></i></span>
+    <span class="line abs" style="--x:370;--y:359"><i>собирает?</i></span>
   </h2>
 
   <div class="werk" aria-hidden="true"><img src="img/02-werk.png" alt=""></div>
@@ -217,10 +220,11 @@
 
 <!-- 05-bold.html -->
 <!-- 05 СМЕЛО / ДУМАЙ СКРОМНЕЕ -->
-<section class="scene bold" data-section="bold">
+<section class="scene bold" id="bold" data-section="bold">
   <div class="bold__disc" hidden></div>
-  <div class="composition">
-    <img class="proof-car" src="img/beetle-34.png" alt="">
+  <div class="composition stage">
+    <div class="block-type" aria-hidden="true">СМЕЛО</div>
+    <div class="beetle-mark" aria-hidden="true"><img src="img/hero-car.png" alt=""></div>
     <h2><span>Думай</span> <em>скромнее.</em></h2>
     <p>В английском заголовке всего два слова. Чтобы добраться от машины до этих двух слов, взгляду приходится пересечь почти всю страницу.</p>
     <button class="abs poster-thumb" data-title="Think small." data-year="Кампания с 1959 года" data-copy="#copy-think" style="--x:23;--y:429;--w:175">
@@ -258,8 +262,9 @@
 
 <section class="scene success" data-section="success">
   <div class="scale-ad">
+    <div class="block-type" aria-hidden="true">УСПЕХ</div>
     <h2><span>Рядом с ним</span> <span>ваш дом кажется</span> <em>больше.</em></h2>
-    <div class="scale-sill"><p lang="en">It makes your house look bigger.</p><img src="img/hero-car.png" alt=""></div>
+    <div class="scale-sill"><p lang="en">It makes your house look bigger.</p><div class="beetle-mark" aria-hidden="true"><img src="img/hero-car.png" alt=""></div></div>
   </div>
 </section>
 
@@ -273,9 +278,13 @@
   </dl>
 </section>
 <section class="scene small" data-section="small">
+  <div class="paradox">
+  <div class="block-type" aria-hidden="true">DDB</div>
   <h2 class="question"><span>А что, если</span> <em>маленькая</em>
-    <span><img src="img/hero-car.png" alt="">машина</span>
+    <span>машина</span>
     <span>вам как раз впору?</span></h2>
+  <div class="beetle-mark" aria-hidden="true"><img src="img/hero-car.png" alt=""></div>
+  </div>
 </section>
 
 <!-- 07-nobody.html -->
@@ -331,8 +340,10 @@
 
 <!-- 09-rumors.html -->
 <!-- 09 СЛУХИ / ОНИ ГОВОРИЛИ ЧТО ОН НЕ ВЛЕЗЕТ -->
-<section class="scene rumors" data-section="rumors">
+<section class="scene rumors" id="rumors" data-section="rumors">
   <div class="tall">
+    <div class="block-type" aria-hidden="true">СЛУХИ</div>
+    <div class="beetle-mark" aria-hidden="true"><img src="img/hero-car.png" alt=""></div>
     <h2><span>Они говорили,</span> <span>что он</span> <em>не влезет</em></h2>
     <p>(И правда не влез.)</p>
     <button class="abs poster-thumb rumors__thumb" data-title="They said it couldn’t be done. It couldn’t." data-year="Уилт Чемберлен" data-full="img/09-chamberlain.png" data-copy="#copy-wilt" style="--x:21;--y:452;--w:175">
@@ -363,6 +374,7 @@
 
 <section class="scene shapes" data-section="shapes">
   <div class="stage">
+    <div class="two-forms" aria-hidden="true"><div class="block-type">ДВЕ</div><div class="block-type">ФОРМЫ</div></div>
     <div class="shapes-print" role="img" aria-label="Оригинальный разворот Volkswagen с бутылкой и автомобилем"><div></div></div>
     <h3 class="abs shapes__title t47 med" style="--x:20;--y:96;--w:480"><span class="line"><i>Две формы, которые</i></span><span class="line"><i>знает весь мир</i></span></h3>
     <button class="abs poster-thumb" data-title="2 shapes known the world over." data-year="Doyle Dane Bernbach" data-full="img/10-two-shapes.webp" data-copy="#copy-shapes" style="--x:20;--y:555;--w:246">
@@ -422,18 +434,21 @@
 
 <!-- 12-finale.html -->
 <!-- 12 ФИНАЛ -->
-<section class="scene finale" data-section="finale">
-  <div class="finale__space" aria-hidden="true"></div>
-  <div class="stage">
-    <svg class="abs finale__vw" style="--x:166;--y:-150;--w:1108" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><circle cx="12" cy="12" r="10.6"/><circle cx="12" cy="12" r="8.6"/><path d="M7.4 5.4l4.6 8.6 4.6-8.6M4.6 9.3L9.2 18l2.8-5.2 2.8 5.2 4.6-8.7"/></svg>
-    <h2 class="finale__type">
-      <span class="abs line t101 med" style="--x:20;--y:140"><i>Оставим</i></span>
-      <span class="abs line t101 med" style="--x:545;--y:220"><i>его совсем</i></span>
-      <span class="abs finale__small med" style="--x:9;--y:330">маленьким</span>
-    </h2>
-    <div class="finale__book" aria-hidden="true"><i></i><i></i></div>
-    <div class="print-car finale__car"><img src="img/hero-car.png" alt=""></div>
-    <p class="finale__end" lang="en"><span>Think small</span><b>.</b></p>
+<section class="scene finale" id="finale" data-section="finale">
+  <div class="last-lead">
+    <h2>Оставим <em>его <i>совсем</i></em> <span class="block-type">маленьким</span></h2>
+  </div>
+  <div class="last-proof" aria-hidden="true">
+    <div><img src="img/02-line.jpg" alt=""></div>
+    <div><img src="img/03-quay.png" alt=""></div>
+    <div><img src="img/08-lemon-scan.webp" alt=""></div>
+    <div><img src="img/09-chamberlain.png" alt=""></div>
+    <div><img src="img/10-herbie.png" alt=""></div>
+  </div>
+  <div class="last-page">
+    <p lang="en" aria-label="Think small."><span class="block-type" aria-hidden="true">THINK</span><span class="block-type" aria-hidden="true">SMALL</span></p>
+    <div class="beetle-mark" aria-hidden="true"><img src="img/hero-car.png" alt=""></div>
+    <button class="last-stop" aria-label="Посмотреть финал ещё раз" disabled><span>Ещё раз</span></button>
   </div>
 </section>
 
@@ -509,18 +524,19 @@
 <script src="js/sections/02-savings.js?v=c4b07cdb25"></script>
 <script src="js/sections/03-war.js?v=3ca81abbe4"></script>
 <script src="js/sections/04-parking.js?v=a773ea8f78"></script>
-<script src="js/sections/06-boom.js?v=2ca901b778"></script>
-<script src="js/sections/08-lemon.js?v=ffc018b45a"></script>
-<script src="js/sections/09-rumors.js?v=fdc64ed07f"></script>
-<script src="js/sections/10-generation.js?v=21fc411f96"></script>
+<script src="js/sections/05-typesetting.js?v=5fa3191a89"></script>
+<script src="js/sections/06-boom.js?v=d33dc07a48"></script>
+<script src="js/sections/08-lemon.js?v=91450ae5aa"></script>
+<script src="js/sections/09-rumors.js?v=4de40b422c"></script>
+<script src="js/sections/10-generation.js?v=ecbf1cfddb"></script>
 <script src="js/sections/11-epilogue.js?v=fb36e9e740"></script>
-<script src="js/sections/12-finale.js?v=4172ca1c72"></script>
-<script src="js/sections/13-footer.js?v=1c049c658c"></script>
-<script src="js/sections/90-menu.js?v=7005fae43e"></script>
+<script src="js/sections/12-finale.js?v=8ed6f7d159"></script>
+<script src="js/sections/13-footer.js?v=6ce46f7b18"></script>
+<script src="js/sections/90-menu.js?v=01709604b2"></script>
 <script src="js/sections/91-system.js?v=b0f74e3e01"></script>
-<script src="js/sections/96-print.js?v=21f4ef81d5"></script>
+<script src="js/sections/96-print.js?v=ed821872f6"></script>
 <script src="js/sections/97-paper.js?v=dbed756754"></script>
-<script src="js/sections/98-film.js?v=86e2ddd11d"></script>
+<script src="js/sections/98-film.js?v=820f71bc8d"></script>
 <script src="js/sections/99-press.js?v=9afc138d68"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 <script type="module" src="js/renderer.js"></script>

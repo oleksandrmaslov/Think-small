@@ -4,12 +4,6 @@
   TS.section('footer', (el) => {
     gsap.from($$('.foot__nav a', el), { yPercent: 60, opacity: 0, duration: 1, stagger: .06, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 65%' } });
     gsap.from($$('.foot__credits p, .foot__logo, .foot__lang, .foot__top, .foot__year', el), { opacity: 0, y: () => 24 * u(), duration: 1, stagger: .06, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 55%' } });
-    $$('a[href^="#"]', el).forEach((a) => a.addEventListener('click', (e) => {
-      const t = document.querySelector(a.getAttribute('href'));
-      if (!t || !TS.lenis) return;
-      e.preventDefault();
-      TS.lenis.scrollTo(t, { duration: 2.2 });
-    }));
   });
   const panel = document.querySelector('.foot__panel'), anchor = document.querySelector('[data-car="footer"]');
   // parked for the night under the title, light ink on the dark panel

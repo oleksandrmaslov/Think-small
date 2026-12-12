@@ -36,10 +36,10 @@
   }
   button.addEventListener('click',()=>{manual=true;show(!sec.classList.contains('inside'))});
   TS.section('lemon',()=>{
+    gsap.from('.lemon h2',{clipPath:'inset(0 100% 0 0)',duration:.68,ease:'power3.out',scrollTrigger:{trigger:sec,start:'top 70%',toggleActions:'play none none reverse'}});
     gsap.timeline({scrollTrigger:{trigger:sec,start:'top top',end:'+=140%',scrub:.65,pin:true,
       onUpdate:s=>{if(!manual && (s.progress>.64)!==sec.classList.contains('inside'))show(s.progress>.64)}
     }})
-      .from('.lemon h2',{clipPath:'inset(0 76% 0 0)',duration:.32,ease:'power3.out'},0)
       .to(camera,{approach:1,duration:.39,ease:'power2.inOut'},.07)
       // Let the reader inspect the car before the dashboard takes its place.
       .to({},{duration:.54},.46);

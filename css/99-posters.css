@@ -1,0 +1,87 @@
+/* Each setting has a fixed measure. Animate individual letters inside it. */
+.block-type{position:absolute;overflow:hidden;font:400 1px/1 Giant,Impact,sans-serif;pointer-events:none;transform-origin:0 50%;letter-spacing:0}
+.block-type>span{position:relative;display:block;width:max-content;font-size:300px;line-height:.7;letter-spacing:-.012em;white-space:nowrap;transform-origin:0 0}
+.sort{font-style:normal;position:relative;display:inline-block;top:var(--raise,.1em);transform-origin:50% 100%}
+.beetle-mark{position:absolute;aspect-ratio:2.4;pointer-events:none}
+.beetle-mark img{width:148%;position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);filter:url(#print);clip-path:inset(2%);mix-blend-mode:multiply}
+.has-3d .beetle-mark img{visibility:hidden}
+.composition,.paradox,.scale-ad,.tall{position:relative;left:auto;top:auto;margin:auto;width:min(96vw,174svh);height:min(94svh,55vw);container-type:inline-size}
+.composition .block-type{inset:0 auto 0 0;width:48%}
+.composition h2{position:absolute;top:0;left:51%;font-size:10cqw}
+.composition h2 em{font-size:.96em;padding-right:.09em}
+.composition .beetle-mark{width:31%;right:1%;top:38%}
+.composition p{position:absolute;width:34%;top:68%;right:0;font-size:1.88cqw;line-height:1.12}
+.composition .poster-thumb{width:10%!important;left:51.5%;top:68%}
+.success{background:var(--blue)}
+.scale-ad h2{font-size:5.48cqw;line-height:.96}
+.scale-ad h2 span:nth-child(2){margin-left:10%}
+.scale-ad h2 em{position:absolute;top:0;right:1%;font-size:11.2cqw;transform-origin:100% 100%;padding-right:.06em}
+.scale-ad .block-type{inset:22% 0 21%}
+.scale-sill p{position:absolute;bottom:0;left:.3%;font-size:3.1cqw;letter-spacing:-.05em}
+.scale-sill .beetle-mark{width:24%;right:1%;bottom:0}
+.paradox .block-type{inset:auto auto 0 0;width:57%;height:65%}
+.question{font-size:9.6cqw}
+.question em{margin-left:13%;padding-right:.1em}
+.question span:nth-child(3){position:absolute;right:1%;top:16%}
+.question span:last-child{position:absolute;bottom:2%;left:60%;font-size:7.85cqw}
+.paradox .beetle-mark{width:34%;left:61%;top:36%}
+.rumors{background:var(--carbon);color:var(--leaf)}
+.tall h2{font-size:9.4cqw}
+.tall h2 span{display:inline}
+.tall h2 em{position:absolute;left:13%;bottom:0;font-size:13.9cqw;padding-right:.11em}
+.tall .block-type{inset:20% auto 27% 0;width:58%}
+.tall .beetle-mark{width:41%;left:58.5%;top:32%}
+.tall .beetle-mark img{transform:translate(-50%,-56%) scaleX(-1);filter:url(#print) invert(1);mix-blend-mode:screen}
+.tall p{position:absolute;font-size:2.12cqw;right:0;bottom:3%}
+.tall .poster-thumb{width:8%!important;left:.3%;top:auto;bottom:0}
+.tall .poster-thumb__cap{white-space:nowrap}
+.two-forms{position:absolute;left:1.4%;top:23%;width:23.6%;height:38%}
+.two-forms .block-type{inset:0 0 50.8%}
+.two-forms .block-type+div{inset:50.8% 0 0}
+@media(max-aspect-ratio:1/1){
+ .composition,.paradox,.scale-ad,.tall{width:92vw;height:min(86svh,155vw)}
+ .composition .block-type{inset:0 0 auto;width:auto;height:39%}
+ .composition h2{left:0;top:41%;font-size:13.8cqw}
+ .composition h2 em{margin-left:22%;font-size:1.09em}
+ .composition .beetle-mark{width:40%;top:40%}
+ .composition .poster-thumb{top:67%;left:0;width:23%!important}
+ .composition p{top:67%;width:69%;font-size:4.65cqw}
+ .scale-ad h2{font-size:10.4cqw}
+ .scale-ad h2 span:nth-child(2){margin-left:8%}
+ .scale-ad h2 em{position:relative;text-align:right;font-size:20cqw}
+ .scale-ad .block-type{top:28%;bottom:22%}
+ .scale-sill p{font-size:6.25cqw;width:43%;line-height:1.06}
+ .scale-sill .beetle-mark{width:54%;bottom:1%}
+ .paradox .block-type{width:60%;height:46%;top:27%}
+ .question{font-size:17.2cqw}
+ .question span:nth-child(3){font-size:10.35cqw;top:28%;right:0}
+ .paradox .beetle-mark{width:39%;left:61%;top:47%}
+ .question span:last-child{left:0;font-size:16.5cqw;bottom:0}
+ .tall h2{font-size:14.5cqw}
+ .tall h2 span{display:block}
+ .tall h2 span+span{text-align:right}
+ .tall .block-type{top:22%;bottom:37%}
+ .tall .beetle-mark{top:37%}
+ .tall h2 em{left:0;top:65%;font-size:21.25cqw;bottom:auto}
+ .tall p{bottom:4%;font-size:6.4cqw}
+ .tall .poster-thumb{width:17%!important}
+ .two-forms{top:107%;left:auto;right:4%;width:56%;height:61%}
+}
+@media(max-aspect-ratio:1/1) and (min-aspect-ratio:3/5){
+ .composition,.paradox,.scale-ad,.tall{width:min(92vw,65svh);height:92svh}
+ .scale-ad .block-type{top:30%}
+ .question span:last-child{font-size:15cqw}
+ .composition p{font-size:4.4cqw}
+ .tall .poster-thumb{width:14%!important}
+ .two-forms{top:100%;height:50%}
+}
+.scene.bold .composition.stage{top:auto;scale:none}
+/* Keep the whole double-page spread inside landscape screens, including the folio. */
+@media(min-aspect-ratio:16/9){
+ .scene.shapes .stage{width:172svh;height:95svh;left:50%;top:50%;translate:-50% -50%;scale:none;container-type:inline-size}
+ .shapes .shapes__title{font-size:2.58cqw}
+ .shapes .poster-thumb{width:16%!important;left:1.4%;top:auto;bottom:3%}
+ .composition .poster-thumb__cap,.tall .poster-thumb__cap{font-size:clamp(10px,1.14cqw,20px)}
+}
+main[tabindex="-1"]:focus,main [data-section][tabindex="-1"]:focus{outline:none}
+main{overflow-anchor:none}

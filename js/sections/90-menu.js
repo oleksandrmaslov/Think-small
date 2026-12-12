@@ -2,9 +2,16 @@
 (() => {
   const { $, $$, reduce } = TS;
   const menu=$('.menu'), burger=$('.burger'), deck=$('.menu__deck');
-  const links=$$('.menu__list a'), rows=$$('.menu__list li');
+  const links=$$('.menu__list a'), labels=$$('.menu__list b');
   const pictures=['cadillac.png','02-line.jpg','03-ruins.png','beetle-front.png','08-lemon-scan.webp','10-hippie.png','poster-think-small.png'];
   let open=false, selected=-1, timeline, proofs;
+  // Match the longest line to the type column, keeping a single face and size.
+  const fit=()=>{
+    const measure=Math.min(1.38,...labels.map(b=>b.parentElement.clientWidth/Math.max(1,b.offsetWidth)));
+    menu.style.setProperty('--measure',measure);
+  };
+  new ResizeObserver(fit).observe($('.menu__list'));
+  document.fonts.ready.then(fit);
   function makeProofs(){
     proofs=links.map((a,i)=>{
       const card=document.createElement('div');
@@ -18,7 +25,7 @@
   }
   function select(index){
     if(selected===index || !open)return;
-    const prev=proofs[selected];
+    const previous=selected,prev=proofs[previous];
     selected=index;
     links.forEach((a,i)=>a.classList.toggle('selected',i===index));
     const next=proofs[index];
@@ -26,8 +33,8 @@
     gsap.killTweensOf(proofs);
     gsap.set(proofs,{visibility:'hidden'});
     if(prev)gsap.set(prev,{visibility:'visible',clipPath:'inset(0 0 0 0)',rotation:0});
-    gsap.fromTo(next,{visibility:'visible',clipPath:'inset(100% 0 0 0)',rotation:3},
-      {clipPath:'inset(0% 0 0 0)',rotation:0,duration:reduce||!prev?0:.46,ease:'power3.inOut'});
+    gsap.fromTo(next,{visibility:'visible',clipPath:index>previous?'inset(100% 0 0 0)':'inset(0 0 100% 0)',rotation:0},
+      {clipPath:'inset(0% 0 0 0)',rotation:0,duration:reduce||!prev?0:.29,ease:'power3.inOut'});
   }
   function set(v){
     if(v===open)return;
@@ -41,15 +48,16 @@
       let current=0;
       links.forEach((a,i)=>{if($(a.hash).getBoundingClientRect().top<=innerHeight*.45)current=i});
       links.forEach((a,i)=>i===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+      fit();
       selected=-1;
       select(current);
       menu.classList.add('open');
       TS.lenis?.stop();
       timeline=gsap.timeline({defaults:{ease:'power3.out'}})
-        .fromTo('.menu__bg',{scaleY:0},{scaleY:1,duration:.52,ease:'power3.inOut'})
-        .fromTo('.menu__inner',{opacity:0},{opacity:1,duration:.15},.29)
-        .fromTo(rows,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:.48,stagger:.042},.32)
-        .fromTo(deck,{yPercent:25,rotation:-9},{yPercent:0,rotation:-3,duration:.82},.25);
+        .fromTo('.menu__bg',{scaleY:0},{scaleY:1,duration:.38,ease:'power3.inOut'})
+        .fromTo('.menu__inner',{opacity:0},{opacity:1,duration:.11},.19)
+        .fromTo('.menu__list i',{clipPath:'inset(0% 0 100% 0)'},{clipPath:'inset(0% 0 0% 0)',duration:.36,stagger:.027},.19)
+        .fromTo(deck,{yPercent:25,rotation:-9},{yPercent:0,rotation:-3,duration:.56},.15);
     }else{
       timeline=gsap.timeline({onComplete:()=>menu.classList.remove('open')})
         .to('.menu__inner',{opacity:0,duration:.16})
@@ -72,6 +80,26 @@
       (e.shiftKey?links.at(-1):burger).focus();
     }
   });
+  // Chapter jumps must not run the entire film backwards across every pin.
+  TS.goChapter=target=>{
+    const surface=target.closest('.pin-spacer')||target;
+    const row=surface.previousElementSibling;
+    const destination=row?.matches('.chap')?row:surface;
+    const y=destination.getBoundingClientRect().top+scrollY;
+    if(TS.lenis)TS.lenis.scrollTo(Math.round(y),{immediate:true,force:true});
+    else destination.scrollIntoView();
+    ScrollTrigger.update();
+    ScrollTrigger.getAll().forEach(st=>st.getTween()?.progress?.(1));
+    target.tabIndex=-1;
+    target.focus({preventScroll:true});
+  };
+  $$('.hero__start,.brand,.foot a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    const target=$(a.hash);
+    if(!target)return;
+    e.preventDefault();
+    TS.goChapter(target);
+  }));
   links.forEach((a,i)=>{
     a.addEventListener('pointerenter',()=>select(i));
     a.addEventListener('focus',()=>select(i));
@@ -81,13 +109,7 @@
       e.preventDefault();
       set(false);
       // Turn directly to the chosen folio behind the closed sheet.
-      requestAnimationFrame(()=>{
-        const row=(target.closest('.pin-spacer')||target).previousElementSibling;
-        if(TS.lenis)TS.lenis.scrollTo(row,{immediate:true,force:true});
-        else row.scrollIntoView();
-        target.tabIndex=-1;
-        target.focus({preventScroll:true});
-      });
+      requestAnimationFrame(()=>TS.goChapter(target));
     });
   });
 })();
