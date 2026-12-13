@@ -1,29 +1,39 @@
-<section class="scene lemon" data-section="lemon" id="lemon">
-  <div class="stage">
-    <h2 lang="en">Lemon.</h2>
-    <button class="poster-thumb lemon__ad" data-title="Lemon." data-year="Doyle Dane Bernbach, 1960" data-full="img/08-lemon-scan.webp" data-copy="#copy-lemon">
-      <span class="poster-thumb__img"><img src="img/08-poster-lemon.png" alt="Журнальное объявление Lemon."></span>
-      <span class="poster-thumb__cap">Читать постер</span>
-    </button>
-    <div class="lemon__inspection">
-      <div class="print-car"><img src="img/hero-car.png" alt=""></div>
-      <svg class="lemon__dash" viewBox="0 0 900 410" role="img" aria-label="Лобовое стекло и салон на фотографии из объявления Lemon.">
+<section class="inspection" data-section="lemon" id="lemon" aria-labelledby="lemon-title">
+  <div class="imprint"><span>Вольфсбург</span><span>Отдел технического контроля</span><span>1960</span></div>
+  <div class="inspection__spread">
+    <div class="inspection__proof">
+      <svg class="lemon__dash" viewBox="0 0 900 594" role="img" aria-label="Фотография автомобиля из объявления Lemon. Лупу можно передвинуть пальцем или клавишами со стрелками." tabindex="0">
         <defs>
-          <clipPath id="loupe"><circle r="91"/></clipPath>
-          <image id="ad-copy" href="img/08-lemon-scan.webp" x="-219" y="-480" width="1350" height="1774"/>
+          <clipPath id="loupe"><circle r="126"/></clipPath>
+          <image id="ad-copy" href="img/08-lemon-scan.webp" x="0" y="-317" width="900" height="1182.67"/>
         </defs>
         <use href="#ad-copy"/>
         <g class="lemon__sample" pointer-events="none">
           <g clip-path="url(#loupe)"><use href="#ad-copy"/></g>
-          </g>
-        <circle class="lemon__lens" r="91" stroke="currentColor" stroke-width="2" fill="transparent"/>
+        </g>
+        <circle class="lemon__lens" r="126" stroke="currentColor" stroke-width="2.5" fill="transparent"/>
       </svg>
+      <h2 id="lemon-title" lang="en">Lemon.</h2>
     </div>
-    <div class="lemon__notes">
-      <p class="lemon__question">Видите <em>брак?</em></p>
-      <p class="t20">В Америке <em>lemon</em> называют машину, с которой одни неприятности. В 1960 году Volkswagen напечатал это слово под фотографией новенького «жука».</p>
-      <button class="lemon__toggle" aria-controls="verdict" aria-expanded="false">Рассмотреть снимок</button>
-      <p id="verdict" class="t20" hidden>Снаружи ничего и не видно. Контролёр Курт Кронер нашёл изъян на хромированной планке бардачка. Пока планку меняли, корабль в Америку ушёл без этого «жука».</p>
+    <div class="inspection__notes">
+      <p class="inspection__intro">У первого «жука» спустило колесо. А у этого?</p>
+      <h3>Видите <em>брак?</em></h3>
+      <button class="lemon__toggle" aria-controls="verdict" aria-expanded="false">Что нашёл контролёр?</button>
+      <div id="verdict" hidden>
+        <div class="inspection__lines" aria-hidden="true"><img src="img/08-lemon-scan.webp" alt=""></div>
+        <p>Снаружи не видно. Контролёр Курт Кронер заметил изъян на хромированной планке бардачка.</p>
+      </div>
+      <button class="poster-thumb lemon__ad" data-title="Lemon." data-year="Doyle Dane Bernbach, 1960" data-full="img/08-lemon-scan.webp" data-copy="#copy-lemon">
+        <span class="poster-thumb__img"><img decoding="async" loading="lazy" src="img/08-poster-lemon.png" alt="Журнальное объявление Lemon."></span>
+        <span>Volkswagen, 1960<br><u>Читать объявление</u></span>
+      </button>
+    </div>
+  </div>
+  <div class="inspection__story">
+    <p class="inspection__quote">«Этот Volkswagen<br>опоздал на <span class="in-print ship"><img src="img/03-quay.png" alt=""></span> корабль».</p>
+    <div class="inspection__copy">
+      <p>Так начиналось объявление. Пока в Вольфсбурге меняли планку на бардачке, судно ушло в Америку без этого «жука».</p>
+      <p>В Америке <em>lemon</em> называют машину, с которой одни неприятности. Volkswagen напечатал это слово под фотографией новенького «жука».</p>
     </div>
   </div>
 </section>

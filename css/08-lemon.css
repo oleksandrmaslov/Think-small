@@ -1,29 +1,54 @@
-.lemon{--blue:var(--paper);background:var(--paper)}
-.lemon h2{position:absolute;left:calc(350*var(--u));top:4%;font-size:calc(302*var(--u));font-weight:400;line-height:1;letter-spacing:-.065em}
-.lemon__ad{position:absolute;left:calc(20*var(--u));top:7%;width:calc(175*var(--u))}
-.lemon__inspection{position:absolute;left:calc(-92*var(--u));width:calc(893*var(--u));top:41%;height:53%;perspective:calc(1050*var(--u))}
-.lemon__inspection .print-car,.lemon__dash{position:absolute;inset:0;width:100%;height:100%;transition:transform .85s cubic-bezier(.7,0,.2,1),clip-path .85s cubic-bezier(.7,0,.2,1)}
-.has-3d .lemon__inspection .print-car{display:none}
-.lemon__dash{clip-path:inset(100% 0 0);transform:rotateX(-65deg);transform-origin:50% 100%}
-.inside .lemon__dash{clip-path:inset(0);transform:none}
-.inside .lemon__inspection .print-car{transform:translateZ(calc(480*var(--u)));clip-path:inset(0 0 100%)}
-.lemon__mark circle{stroke-dasharray:320;stroke-dashoffset:320;transition:stroke-dashoffset .48s}
-.inside .lemon__mark circle{stroke-dashoffset:0;transition-delay:.5s}
-.lemon__notes{position:absolute;top:42%;left:calc(895*var(--u));width:calc(488*var(--u))}
-.lemon__question{font-size:calc(59*var(--u));letter-spacing:-.04em;line-height:1.1;margin:calc(18*var(--u)) 0}
-.lemon__toggle{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:46px;font-size:max(16px,calc(20*var(--u)));border-bottom:1px solid;margin:calc(19*var(--u)) 0}
-.lemon__toggle:after{content:"+";font-size:1.6em}
-.inside .lemon__toggle:after{content:"−"}
-.lemon__toggle:hover{text-decoration:underline;text-underline-offset:4px}
-.lemon::before{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:16%;background:var(--ink);clip-path:polygon(0 0,38% 0,82% 100%,0 100%);transform:translateY(24%)}
-.lemon.inside::before{transform:translateY(60%)}
-.lemon::before{transition:transform .8s cubic-bezier(.7,0,.2,1)}
-.lemon__mark path{stroke-dasharray:550;stroke-dashoffset:550;transition:stroke-dashoffset .4s}
-.inside .lemon__mark path{stroke-dashoffset:0;transition-delay:.76s}
-.lemon__dash{translate:8% 0}
-.lemon__dash g{stroke-width:3}
+/* One plate at two optical scales. The answer is in the typesetting below it. */
+section.inspection{position:relative;background:var(--leaf);padding:1.4vw 1.4vw 0}
+.inspection__spread{display:grid;grid-template-columns:55.5% 36.5%;justify-content:space-between;margin:1.8vw 0 5vw}
+.inspection__proof{align-self:start;min-width:0}
+.inspection .lemon__dash{width:100%;height:auto;display:block;position:relative;cursor:crosshair;overflow:hidden;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.13)}
+.inspection .lemon__lens{pointer-events:all;touch-action:none;cursor:grab}
+.inspection .lemon__lens:active{cursor:grabbing}
+.inspection__proof h2{font-size:16vw;letter-spacing:-.064em;font-weight:700;line-height:.89;margin:.02em 0 0 -.046em}
+.inspection__notes{display:flex;flex-direction:column;align-items:flex-start;font-size:clamp(17px,1.68vw,36px);line-height:1.13;letter-spacing:-.026em}
+.inspection__intro{max-width:16em}
+.inspection__notes h3{margin:2.35vw 0 1.9vw;font-weight:400;font-size:7.7vw;line-height:.89;letter-spacing:-.062em}
+.inspection__notes h3 em{display:block;margin-left:.72em}
+.inspection .lemon__toggle{display:flex;align-items:center;justify-content:space-between;width:100%;border-block:var(--rule);padding:.43em 0;min-height:48px}
+.inspection .lemon__toggle:after{content:'+';font-size:1.47em;line-height:1;transition:rotate .35s}
+.inspection .lemon__toggle[aria-expanded=true]:after{rotate:45deg}
+.inspection .lemon__toggle:hover{text-decoration:underline;text-underline-offset:.2em}
+.inspection #verdict{margin:1.35vw 0 0}
+/* First paragraph of the 1350 × 1774 scan, (57,1521) to (472,1656). */
+.inspection__lines{position:relative;width:80%;aspect-ratio:415/135;overflow:hidden;mix-blend-mode:multiply;margin-bottom:.46em}
+.inspection__lines img{position:absolute;width:325.301%;left:-13.735%;top:-1126.667%;filter:grayscale(1) contrast(1.42)}
+.inspection .lemon__ad{margin-top:auto;display:flex;gap:1em;align-items:flex-end;font-size:clamp(16px,1.42vw,31px);padding-top:1.15vw}
+.inspection .poster-thumb__img{width:clamp(52px,5.5vw,112px)}
+.inspection .lemon__ad u{text-underline-offset:.2em;text-decoration-thickness:1px}
+.inspection .lemon__ad:hover u{text-decoration:none}
+.inspection__story{border-top:var(--rule);padding:2.7vw 0 7.5vw}
+.inspection__quote{font-size:8.6vw;line-height:.99;letter-spacing:-.058em;text-indent:12.5%}
+.inspection__quote .ship{width:1.9em;height:.85em;vertical-align:-.08em;clip-path:none}
+.ship img{width:105%;left:0;top:-2%;filter:grayscale(1) contrast(1.08) brightness(1.2)}
+.inspection__copy{display:grid;margin:3vw 0 0 37.5%;grid-template-columns:44% 46%;gap:8%;font-size:clamp(17px,1.67vw,36px);line-height:1.14;letter-spacing:-.02em}
 @media(max-width:1000px){
- .lemon .lemon__ad{left:auto}
- .lemon__dash{translate:none}
- .lemon::before{height:5%;transform:translateY(35%)}
+ section.inspection{padding:5vw 4vw 0}
+ .inspection__spread{grid-template-columns:54% 42%}
+ .inspection__proof h2{font-size:14.5vw}
+ .inspection__copy{margin-left:17%}
+ .inspection__quote{font-size:8vw}
 }
+@media(max-width:720px),(max-aspect-ratio:4/5){
+ .inspection__spread{display:block;margin:7vw 0}
+ .inspection__proof h2{font-size:26vw}
+ .inspection__notes{position:relative;margin:8vw 0 0;font-size:clamp(17px,4.7vw,29px)}
+ .inspection__intro{max-width:58%}
+ .inspection__notes h3{font-size:13vw;margin:6vw 0;line-height:1}
+ .inspection__notes h3 em{display:inline;margin:0}
+ .inspection .lemon__ad{position:absolute;top:-2vw;right:0;align-items:center;flex-direction:column;gap:.45em;font-size:clamp(13px,3.35vw,22px)}
+ .inspection .lemon__ad>span:last-child{font-size:0}
+ .inspection .lemon__ad u{font-size:clamp(13px,3.35vw,22px)}
+ .inspection .poster-thumb__img{width:12vw}
+ .inspection #verdict{margin-top:5vw}
+ .inspection__story{padding:7vw 0 12vw}
+ .inspection__quote{font-size:8.6vw;text-indent:0}
+ .inspection__quote .ship{width:1.56em}
+ .inspection__copy{margin:7vw 0 0 12%;grid-template-columns:auto;gap:1em;font-size:clamp(17px,4.7vw,29px)}
+}
+@media(prefers-reduced-motion:reduce){.inspection .lemon__toggle:after{transition:none}}

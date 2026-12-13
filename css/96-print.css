@@ -59,7 +59,7 @@ body.reduced .small__word{transform:scale(.3)}
 body.reduced .runner{display:none}
 body.reduced *{transition:none!important;animation:none!important}
 @media(min-width:1001px) and (min-aspect-ratio: 19/10){
- .lemon .stage,.bold .stage,.rumors .stage,.shapes .stage,.small .stage,.success .stage,.war-next .stage{scale:var(--fit,1)}
+ .bold .stage,.rumors .stage,.shapes .stage,.small .stage,.success .stage,.war-next .stage{scale:var(--fit,1)}
 }
 body:not(.has-3d) .horizon__blueprint::before{content:'Typ 1 · 1938'}
 .horizon__role{font-size:max(16px,calc(19*var(--u)))}

@@ -198,11 +198,4 @@ main section[tabindex="-1"]:focus{outline:none}
 @media(min-width:1001px){
  body:not(.has-3d) .gen i[data-car]{width:calc(290*var(--u));height:calc(183*var(--u));translate:-50% -50%;background:url(../img/beetle-34.png) no-repeat center/contain}
 }
-.lemon__lens{pointer-events:none;touch-action:none}
-.inside .lemon__lens{pointer-events:all;cursor:grab}
-.lemon__lens:active{cursor:grabbing}
-.lemon__glass{scale:0;transform-origin:0 0;transition:scale .38s}
-.inside .lemon__glass{scale:1;transition:scale .63s .46s cubic-bezier(.16,.88,.25,1.22)}
-.lemon__inspection:has(.lemon__lens:active) .lemon__mark{opacity:0}
 /* Restrict the original copy to the foot of each leaf. The car spans the gutter. */
-@media(prefers-reduced-motion:reduce){.lemon *{transition:none!important}}

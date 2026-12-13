@@ -17,7 +17,7 @@
       card.className='menu__proof';
       const [,title,date]=TS.chapters[i];
       card.innerHTML='<header><span>Volkswagen</span><span>'+date+'</span></header>'+
-        '<img src="img/'+pictures[i]+'" alt=""><div><strong>0'+(i+1)+'</strong><span>'+title+'</span></div>';
+        '<img decoding="async" loading="lazy" src="img/'+pictures[i]+'" alt=""><div><strong>0'+(i+1)+'</strong><span>'+title+'</span></div>';
       return card;
   };
   function makeProofs(){

@@ -20,18 +20,7 @@
     $('.edition h2').setAttribute('aria-label','Мы потратили на эту историю '+digits+' '+ending+'.');
     TS.fitType(count);
   }
-  if(reduce){
-    const layout=()=>number((scene.getBoundingClientRect().top+scrollY)/innerHeight);
-    window.addEventListener('load',()=>{
-      layout();
-      const f=$('.gather');
-      f.append(...TS.chapters.map((_,i)=>TS.proof(i)));
-      $('.edition').append(f);
-    });
-    window.addEventListener('resize',layout);
-    return;
-  }
-  TS.section('finale',el=>{
+  function printProofs(){
     const proofs=TS.chapters.map((_,i)=>TS.proof(i));
     const top=proofs.at(-1), plate=document.createElement('span');
     plate.className='reader-proof';
@@ -45,6 +34,21 @@
     preview();
     scale.addEventListener('input',preview);
     $('.epi__reset').addEventListener('click',preview);
+    return proofs;
+  }
+  if(reduce){
+    const layout=()=>number((scene.getBoundingClientRect().top+scrollY)/innerHeight);
+    window.addEventListener('load',()=>{
+      layout();
+      const f=$('.gather');
+      f.append(...printProofs());
+      $('.edition').append(f);
+    });
+    window.addEventListener('resize',layout);
+    return;
+  }
+  TS.section('finale',el=>{
+    const proofs=printProofs();
     $('.gather').append(...proofs);
     const footer=$('.colophon'), anchor=$('.last-line i'), stack=$('.archive-stack');
     const page=$('.last-page'), target={drive:0,park:0,center:0};
@@ -75,7 +79,7 @@
     }});
     // A fan of the same seven proofs as the index. The first leaf contains the original ad.
     tl.fromTo(proofs,{rotation:0,xPercent:0,yPercent:0},
-        {rotation:i=>(i-3)*5,xPercent:i=>(i-3)*6.5,yPercent:i=>-i*1.25,stagger:.054,duration:.72,ease:'power3.out'},0)
+        {rotation:i=>(i-3)*5,xPercent:i=>(i-3)*5.35,yPercent:i=>-i*1.25,stagger:.054,duration:.72,ease:'power3.out'},0)
       .fromTo($('.edition__count .sort'),{yPercent:103},{yPercent:0,duration:.61,stagger:.095,ease:'power3.out'},0)
       .fromTo('.edition__unit',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.64},.26)
       .to(proofs,{rotation:0,xPercent:0,yPercent:0,duration:.75,stagger:.042},1.23)

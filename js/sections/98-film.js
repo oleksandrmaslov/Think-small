@@ -44,7 +44,7 @@
       ['hero','.stage',.27], ['horizon-line','.horizon-line__img',.22],
       ['war-next','.arrival-page',.25], ['parking','.parking__page',.22],
       ['bold','.composition',.22], ['success','.scale-ad',.25],
-      ['small','.paradox',.24], ['lemon','.stage',.14], ['rumors','.tall',.3],
+      ['rumors','.tall',.3],
       ['shapes','.shapes-print',.23]
     ];
     for(const [name,target,drift] of cuts){
@@ -60,7 +60,7 @@
       // Resolve shared links after the pins add their full scroll distances.
       const jumpToHash=()=>{
         const target=document.getElementById(location.hash.slice(1));
-        if(target?.matches('main > .flow,.scene'))requestAnimationFrame(()=>{
+        if(target?.matches('main > [data-section],.scene'))requestAnimationFrame(()=>{
           TS.lenis.resize();
           TS.goChapter(target);
         });

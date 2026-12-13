@@ -67,6 +67,7 @@
  .last-page .beetle-mark,.replay{display:none}
  .edition .gather{inset:50% auto auto 73%;translate:-50% -50%;width:min(29vw,43svh);aspect-ratio:.76;rotate:4deg}
  .edition .menu__proof{visibility:visible;color:var(--ink)}
+ .edition .reader-proof{position:relative;display:grid;place-items:center;background:var(--blue)}
  .colophon{grid-template-columns:1fr 1fr}
  .last-stop{left:50%;top:50%;translate:-50% -50%}
  .last-line{top:25%;font-size:min(13vw,18svh)}

@@ -10,10 +10,3 @@
 .success__title{white-space:nowrap}
 .success__title .line{padding-bottom:.14em;margin-bottom:-.14em}
 .success__card{letter-spacing:0}
-.small{background:var(--pale)}
-.giant--ddb{color:#dde3e8}
-.small p{white-space:nowrap}
-.small .line{padding-bottom:.16em;margin-bottom:-.16em}
-.small__word{display:inline-block;transform-origin:0 78%;will-change:transform}
-.small__no{display:inline-block;margin-left:.22em}
-.small__no{position:absolute;left:calc(675*var(--u));top:0;font-size:calc(125*var(--u))}

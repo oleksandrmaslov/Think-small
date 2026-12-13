@@ -37,10 +37,19 @@
     else if(browsing) $('.menu__list a[aria-current],.menu__list a.selected').focus({preventScroll:true});
     else if(trigger) trigger.focus({preventScroll:true});
   }
+  // Keep the keyboard in the open proof, even when the last control is a link off site.
+  document.addEventListener('keydown',e=>{
+    if(viewer.hidden||e.key!=='Tab')return;
+    const first=$('.viewer__close'),last=$('.viewer__sheet');
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  });
   const watch=new MutationObserver(sync);
   watch.observe(viewer,{attributes:true,attributeFilter:['hidden']});
   watch.observe(menu,{attributes:true,attributeFilter:['aria-hidden']});
-  $$('.burger,button.poster-thumb').forEach(b=>b.addEventListener('click',()=>trigger=b));
+  // Capture before the viewer opens. Its mutation observer can run between
+  // click listeners, which would otherwise reuse the previous ad's link.
+  $$('.burger,button.poster-thumb').forEach(b=>b.addEventListener('click',()=>trigger=b,true));
   sync();
 })();
 function fitWideStages(){
