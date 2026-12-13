@@ -60,7 +60,11 @@
     stop.classList.toggle('showing',visible);
     gsap.to(state,{progress:+visible,duration:reduce?0:visible?.86:.5,ease:'power2.inOut',overwrite:true,onUpdate:draw});
   }
-  stop.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!stop.disabled)reveal(true)});
+  // The travelling full stop can pass under a stationary cursor. Only reveal
+  // on a deliberate mouse movement or an explicit tap / keyboard action.
+  stop.addEventListener('pointermove',e=>{
+    if(e.pointerType==='mouse'&&!stop.disabled&&!stop.classList.contains('showing'))reveal(true);
+  });
   stop.addEventListener('pointerleave',()=>{if(stop.getAttribute('aria-pressed')!=='true')reveal(false)});
   function press(show){
     stop.setAttribute('aria-pressed',String(show));
@@ -72,7 +76,15 @@
   $('.last-page').addEventListener('click',e=>{
     if(stop.getAttribute('aria-pressed')==='true'&&!e.target.closest('button,a'))press(false);
   });
-  addEventListener('resize',()=>{if(state.progress)draw()});
+  // The pinned sheet resizes after the window. Return to the dot on an
+  // orientation change rather than stretching an old print over a new sheet.
+  const refit=()=>{
+    if(!ctx||(w===canvas.clientWidth&&h===canvas.clientHeight))return;
+    if(stop.classList.contains('showing'))press(false);
+    if(state.progress)draw();
+  };
+  if('ResizeObserver' in window)new ResizeObserver(refit).observe(canvas);
+  else addEventListener('resize',refit);
   if(reduce)return;
 
   const lens=document.createElement('canvas');
