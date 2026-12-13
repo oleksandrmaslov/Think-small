@@ -41,7 +41,7 @@
     const turn=c.smooth(.08,.84,t), settle=c.smooth(.68,1,t);
     // The front turns away as the driver backs in and corrects once.
     return {x:r.x+r.width*(.72-.26*turn+.04*settle),y:r.y+r.height*(.44+.10*t),
-      w:r.width*.83,yaw:c.lerp(c.FRONT,.13,turn)-.16*settle,
-      pitch:.22-.16*t,reveal:c.smooth(.015,.18,t),weight:1};
+      w:r.width*.75,yaw:c.lerp(c.FRONT,.13,turn)-.16*settle,
+      pitch:.22-.16*t,reveal:c.smooth(.015,.18,t)*(1.13-.13*c.smooth(480,920,c.vw)),weight:1};
   });
 })();

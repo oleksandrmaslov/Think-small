@@ -13,7 +13,7 @@ section.inspection{position:relative;background:var(--leaf);padding:1.4vw 1.4vw 
 .inspection .lemon__toggle{display:flex;align-items:center;justify-content:space-between;width:100%;border-block:var(--rule);padding:.43em 0;min-height:48px}
 .inspection .lemon__toggle:after{content:'+';font-size:1.47em;line-height:1;transition:rotate .35s}
 .inspection .lemon__toggle[aria-expanded=true]:after{rotate:45deg}
-.inspection .lemon__toggle:hover{text-decoration:underline;text-underline-offset:.2em}
+.inspection .lemon__toggle:hover span{text-decoration:underline;text-underline-offset:.2em}
 .inspection #verdict{margin:1.35vw 0 0}
 /* First paragraph of the 1350 × 1774 scan, (57,1521) to (472,1656). */
 .inspection__lines{position:relative;width:80%;aspect-ratio:415/135;overflow:hidden;mix-blend-mode:multiply;margin-bottom:.46em}

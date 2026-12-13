@@ -21,10 +21,11 @@ body .words .on:is(.in-print,.ico){clip-path:inset(0)}
 }
 .parking .street{font-size:min(4.05vw,7.05svh);line-height:1.067;letter-spacing:-.043em}
 .street img.round{width:1.48em}
-.street .curb{height:1.23em;width:10.3em;vertical-align:-.26em;line-height:0;display:inline-grid;grid-template-columns:repeat(2,2.25em) 3.22em 2.25em;justify-content:space-between;align-items:center}
+.street .curb{height:1.23em;width:10.3em;vertical-align:-.26em;line-height:0;display:inline-grid;grid-template-columns:repeat(2,2.25em) 3.22em 2.25em;justify-content:space-between;align-items:center;overflow:visible}
 .street .curb img.ico{width:100%;height:auto;margin:0;mix-blend-mode:multiply}
-.street .curb img.ico:nth-child(-n+2){transform:translateX(calc((var(--park) - 1)*.52em))}
-.street .curb img.ico:last-child{transform:translateX(calc((1 - var(--park))*.42em))}
+.street .curb img.ico:first-child{transform:translateX(calc((var(--park) - 1)*.14em))}
+.street .curb img.ico:nth-child(2){transform:translateX(calc((var(--park) - 1)*.31em))}
+.street .curb img.ico:last-child{transform:translateX(calc((1 - var(--park))*.18em))}
 .parking-bay{display:block;width:100%;height:100%;position:relative;mix-blend-mode:multiply}
 .parking-bay img{position:absolute;width:82%;left:9%;top:50%;transform:translate(calc((1 - var(--park))*27%),-49%) rotate(-9deg) scaleX(calc(.54 + .46*var(--park)));opacity:min(1,calc(4 * var(--park)))}
 .has-3d .parking-bay img{display:none}
@@ -52,7 +53,10 @@ body .words .on:is(.in-print,.ico){clip-path:inset(0)}
 /* These letters are the original photograph. Never put a second car on the image. */
 section.nobody{position:relative;background:var(--carbon);color:var(--leaf);padding:1.55vw 1.4vw 1.7vw;overflow:hidden}
 .flat-title{font-weight:400;line-height:.91}
-.flat-photo{display:block;height:clamp(42vw,70svh,50.9vw);overflow:hidden}
+.flat-photo{display:block;height:clamp(40vw,min(70svh,100svh - 16.1vw),50.9vw);overflow:hidden}
+@media(min-width:1001px) and (min-aspect-ratio:3/2){
+ section.nobody{min-height:100svh}
+}
 .flat-photo img{width:100%;height:100%;object-fit:fill;filter:grayscale(1) contrast(1.13) brightness(.93)}
 .flat-caption{font-size:12vw;letter-spacing:-.068em;display:block;text-align:right;padding:.16em .03em 0 0}
 .nobody .flat-source{position:absolute;bottom:2.4vw;left:1.4vw;display:flex;align-items:end;gap:1.3vw;width:auto!important;font-size:clamp(15px,1.52vw,36px);line-height:1.25;letter-spacing:-.027em}

@@ -44,7 +44,7 @@
     const open=answer.hidden;
     answer.hidden=!open;
     button.setAttribute('aria-expanded',String(open));
-    button.textContent=open?'Скрыть ответ':'Что нашёл контролёр?';
+    $('span',button).textContent=open?'Скрыть ответ':'Что нашёл контролёр?';
     if(open&&!reduce)gsap.fromTo($('.inspection__lines'),{clipPath:'inset(0 100% 0 0)'},
       {clipPath:'inset(0 0% 0 0)',duration:.55,ease:'power2.out',overwrite:true});
     // This sheet reads at normal scroll speed. Changing its depth moves later pins.
