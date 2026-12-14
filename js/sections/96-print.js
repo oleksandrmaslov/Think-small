@@ -30,8 +30,8 @@
     if(viewing) {
       const sheet=$('.viewer__sheet'), archive=trigger?.dataset.archive;
       sheet.href=archive||$('.viewer__poster').src;
-      sheet.querySelector('span').textContent=archive?'Архив Volkswagen ↗':'В полном размере ↗';
-      sheet.setAttribute('aria-label',archive?'Открыть архив Volkswagen в новой вкладке':'Открыть изображение в полном размере в новой вкладке');
+      sheet.querySelector('span').textContent=TS.t(archive?'Архив Volkswagen ↗':'В полном размере ↗');
+      sheet.setAttribute('aria-label',TS.t(archive?'Открыть архив Volkswagen в новой вкладке':'Открыть изображение в полном размере в новой вкладке'));
       $('.viewer__close').focus({preventScroll:true});
     }
     else if(browsing) $('.menu__list a[aria-current],.menu__list a.selected').focus({preventScroll:true});

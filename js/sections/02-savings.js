@@ -15,7 +15,7 @@
     slider.value=n;
     $('#stampCount').value=n+' / '+slider.max;
     $('#saved').value=n*5;
-    slider.setAttribute('aria-valuetext',n+' из 198, сумма '+n*5+' RM');
+    slider.setAttribute('aria-valuetext',n+TS.t(' из 198, сумма ')+n*5+' RM');
   }
   slider.addEventListener('input',()=>{manual=true;set(+slider.value)});
   set(+slider.value);

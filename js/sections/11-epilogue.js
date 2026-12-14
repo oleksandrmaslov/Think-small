@@ -5,7 +5,7 @@
     sample.style.left=(8+(96-scale.value)*.09)+'%';
     scale.setAttribute('aria-valuetext',scale.value+'%');
     $('.epi__edit output').value=scale.value+'%';
-    $('.epi__reset').textContent=scale.value==='22'?'Увеличить снова':'Размер, как в объявлении';
+    $('.epi__reset').textContent=TS.t(scale.value==='22'?'Увеличить снова':'Размер, как в объявлении');
   };
   scale.addEventListener('input',update);
   $('.epi__reset').addEventListener('click',()=>{scale.value=scale.value==='22'?82:22;update()});

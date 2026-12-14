@@ -11,6 +11,7 @@
     ['ch-generation', 'Символ поколения', '1960—2003'],
     ['ch-epilogue', 'Эпилог', '1959'],
   ];
+  CH.forEach((c) => { c[1] = TS.t(c[1]); });
   TS.chapters = CH;
   const pad = (n) => String(n).padStart(2, '0');
   const live = [];
@@ -38,7 +39,7 @@
     cap.className = 'cap abs fade';
     cap.style.setProperty('--x', v('--x'));
     cap.style.setProperty('--y', v('--y') + v('--h') + 12);
-    cap.innerHTML = `<b>Рис. ${pad(++fig)}</b>${img.alt}`;
+    cap.innerHTML = `<b>${TS.t('Рис.')} ${pad(++fig)}</b>${img.alt}`;
     f.parentNode.insertBefore(cap, f.nextSibling);
   });
   const old = $('.horizon__cap'); if (old) old.remove();

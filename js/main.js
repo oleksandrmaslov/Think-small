@@ -53,6 +53,8 @@
     $, $$, u, reduce, chars, splitWords, car, carZones, lenis: null,
     section: (name, init) => { sections[name] = init; },
     /* register a pose for the 3D Beetle; see CONVENTIONS.md */
+    lang: window.TS_LANG || 'ru',
+    t: (s) => (window.TS_DICT && window.TS_DICT[s]) || s,
     carZone: (order, fn) => { carZones.push({ order, fn }); carZones.sort((a, b) => a.order - b.order); },
   };
 

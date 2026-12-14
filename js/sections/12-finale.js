@@ -6,10 +6,10 @@
   const model=TS.markCar('finale',1200,-.08);
   model.visibility=0;
 
-  const plural=new Intl.PluralRules('ru');
+  const plural={select:n=>TS.lang==='ru'?new Intl.PluralRules('ru').select(n):n===1?'one':'many'};
   function number(screens){
     const digits=String(Math.max(1,Math.round(screens)));
-    const ending={one:'экран',few:'экрана',many:'экранов'}[plural.select(+digits)];
+    const ending=TS.t({one:'экран',few:'экрана',many:'экранов'}[plural.select(+digits)]);
     if(unit.dataset.count===digits)return;
     const run=count.firstElementChild;
     while(run.childElementCount>digits.length+1)run.firstChild.remove();
@@ -17,7 +17,7 @@
     [...digits].forEach((d,i)=>run.children[i].textContent=d);
     unit.dataset.count=digits;
     unit.textContent=ending+'.';
-    $('.edition h2').setAttribute('aria-label','Мы потратили на эту историю '+digits+' '+ending+'.');
+    $('.edition h2').setAttribute('aria-label',TS.t('Мы потратили на эту историю')+' '+digits+' '+ending+'.');
     TS.fitType(count);
   }
   function printProofs(){

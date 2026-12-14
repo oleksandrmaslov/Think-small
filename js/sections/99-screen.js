@@ -68,7 +68,7 @@
   stop.addEventListener('pointerleave',()=>{if(stop.getAttribute('aria-pressed')!=='true')reveal(false)});
   function press(show){
     stop.setAttribute('aria-pressed',String(show));
-    stop.setAttribute('aria-label',show?'Свернуть фотографию «жука»':'Рассмотреть точку');
+    stop.setAttribute('aria-label',TS.t(show?'Свернуть фотографию «жука»':'Рассмотреть точку'));
     reveal(show);
   }
   stop.addEventListener('click',()=>press(stop.getAttribute('aria-pressed')!=='true'));

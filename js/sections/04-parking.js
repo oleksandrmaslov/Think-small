@@ -9,9 +9,9 @@
   function position(t){
     drive.t=t;
     slider.value=Math.round(t*100);
-    const caption=t>=.95?'Сначала ↺':'Встать на место →';
+    const caption=TS.t(t>=.95?'Сначала ↺':'Встать на место →');
     if(restart.textContent!==caption)restart.textContent=caption;
-    slider.setAttribute('aria-valuetext',t>=.95?'На месте':t<=.01?'Свободное место':slider.value+'% манёвра');
+    slider.setAttribute('aria-valuetext',t>=.95?TS.t('На месте'):t<=.01?TS.t('Свободное место'):slider.value+TS.t('% манёвра'));
     curb.style.setProperty('--park',t);
   }
   position(1);

@@ -46,7 +46,7 @@
     if(!proofs)makeProofs();
     timeline?.kill();
     burger.setAttribute('aria-expanded',v);
-    burger.setAttribute('aria-label',v?'Закрыть меню':'Меню');
+    burger.setAttribute('aria-label',TS.t(v?'Закрыть меню':'Меню'));
     menu.setAttribute('aria-hidden',!v);
     if(v){
       let current=0;

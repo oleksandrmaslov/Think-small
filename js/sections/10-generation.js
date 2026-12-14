@@ -7,7 +7,7 @@
   spread.addEventListener('click',()=>{
     const covered=spread.getAttribute('aria-pressed')!=='true';
     spread.setAttribute('aria-pressed',String(covered));
-    spread.setAttribute('aria-label',covered?'Открыть правую страницу с автомобилем':'Прикрыть правую страницу с автомобилем');
+    spread.setAttribute('aria-label',TS.t(covered?'Открыть правую страницу с автомобилем':'Прикрыть правую страницу с автомобилем'));
   });
   TS.section('shapes',el=>{
     gsap.timeline({scrollTrigger:{trigger:el,start:'top top',end:'+=125%',pin:true,scrub:.45}})
