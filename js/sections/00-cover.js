@@ -48,8 +48,10 @@
   });
   TS.carZone(90,c=>{
     const r=photo.getBoundingClientRect();
-    if(r.bottom<0)return null;
+    // Stay in charge (printed at zero) until the page has gone, so the car never
+    // falls back to the hero pose off to the right and sweeps across the screen.
+    if(r.bottom<-c.vh)return null;
     return {x:r.left+r.width/2,y:r.top+r.height/2,w:r.width*.95,
-      yaw:-.035-c.smooth(0,.8,car.heroP)*.93,pitch:.055,reveal:car.intro,weight:1};
+      yaw:-.035-c.smooth(0,.8,car.heroP)*.93,pitch:.055,reveal:car.intro*c.smooth(0,r.height*.35,r.bottom),weight:1};
   });
 })();

@@ -109,12 +109,18 @@ try {
      Zones are registered with TS.carZone(order, fn) here and in js/sections/*.js (see CONVENTIONS.md). */
   const through = (r) => clamp01((vh - r.top) / (vh + r.height)); // 0 when an element enters at the bottom, 1 when it has left at the top
   const DEF = { pitch: 0, roll: 0, reveal: 1, ink: 0 };
+  const turn = (a, b) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
   const mix = (a, b, t) => {
     if (t <= 0) return a;
+    // Geometry is weighted by how much of each car is printed. A zone that only
+    // hides the car fades it where it stands, and a zone that prints over an
+    // invisible pose (the hero far above the page) never drags the car across
+    // the screen from there.
+    const ra = a.reveal, rb = b.reveal === undefined ? DEF.reveal : b.reveal;
+    const sum = t * rb + (1 - t) * ra, g = sum > 1e-4 ? (t * rb) / sum : t;
     const o = {};
-    for (const k in a) o[k] = lerp(a[k], b[k] === undefined ? DEF[k] : b[k], t);
-    let dy = (b.yaw - a.yaw) % (Math.PI * 2); if (dy > Math.PI) dy -= Math.PI * 2; if (dy < -Math.PI) dy += Math.PI * 2;
-    o.yaw = a.yaw + dy * t; // turn the short way round
+    for (const k in a) o[k] = lerp(a[k], b[k] === undefined ? DEF[k] : b[k], k === 'reveal' ? t : g);
+    o.yaw = a.yaw + turn(a.yaw, b.yaw) * g; // turn the short way round
     return o;
   };
   const ctx = { st, lerp, smooth, clamp01, through, FRONT, vw: 1, vh: 1, u: 1 };
@@ -177,11 +183,44 @@ try {
     return p;
   };
 
+  /* Continuity. The zones are pure functions of the layout, so a handover
+     between two of them, a pin refresh or a resize can still move the target
+     further in one frame than any car should. Such a step is absorbed into an
+     offset that decays in about a tenth of a second: the car glides instead of
+     teleporting, while ordinary scroll-locked motion stays exact (no lag). */
+  const KEYS = ['x', 'y', 'w', 'yaw', 'pitch', 'roll', 'reveal'];
+  const off = { x: 0, y: 0, w: 0, yaw: 0, pitch: 0, roll: 0, reveal: 0 };
+  let prev = null, prevScroll = 0, prevTime = 0, shown = { reveal: 0 };
+  const steady = (p) => {
+    const now = performance.now(), sy = window.scrollY;
+    const dt = prev ? Math.min(0.25, Math.max(0.001, (now - prevTime) / 1000)) : 0;
+    const f = Math.max(1, dt * 60); // allow larger steps on slow frames
+    const lim = { x: 0.09 * vw * f, y: 0.11 * vh * f, w: 0.1 * vw * f, yaw: 0.45 * f, pitch: 0.2 * f, roll: 0.2 * f, reveal: 0.3 * f };
+    // Glide only a car the reader can actually see; one that was hidden or off
+    // screen enters fresh where its zone puts it.
+    const seen = (q) => q.reveal > 0.01 && q.x + q.w * 0.5 > 0 && q.x - q.w * 0.5 < vw && q.y + q.w * 0.3 > 0 && q.y - q.w * 0.3 < vh;
+    if (prev && seen(shown)) {
+      for (const k of KEYS) {
+        let d = k === 'yaw' ? turn(prev.yaw, p.yaw) : p[k] - prev[k];
+        if (k === 'y') { const doc = d + (sy - prevScroll); if (Math.abs(doc) < Math.abs(d)) d = doc; } // pinned vs scrolling anchors
+        if (Math.abs(d) > lim[k]) off[k] -= k === 'y' ? (p.y - prev.y) : k === 'yaw' ? turn(prev.yaw, p.yaw) : p[k] - prev[k];
+      }
+    } else for (const k of KEYS) off[k] = 0; // the car enters fresh where its zone puts it
+    const keep = Math.exp(-dt / 0.11);
+    for (const k of KEYS) { off[k] *= keep; if (!(Math.abs(off[k]) >= 1e-3)) off[k] = 0; } // also clears NaN
+    prev = p; prevScroll = sy; prevTime = now;
+    const o = {};
+    for (const k of KEYS) o[k] = p[k] + off[k];
+    o.ink = p.ink; o.reveal = clamp01(o.reveal); o.w = Math.max(1, o.w);
+    return (shown = o);
+  };
+
   let yaw = 0, pitch = 0, spin = 0, lastX = null, lightInk = false;
   const tick = () => {
     requestAnimationFrame(tick);
     if (!ready) return;
-    const p = pose();
+    const aim = pose(); st.target = aim;
+    const p = steady(aim); st.pose = p;
     if (p.reveal < 0.004) { if (U.reveal.value !== 0) { U.reveal.value = 0; renderer.setRenderTarget(null); renderer.clear(); } lastX = p.x; return; }
     const k = WORLD_H / vh; // world units per CSS pixel on the car's plane
     yaw += (ptr.x * 0.22 - yaw) * 0.06; pitch += (ptr.y * 0.07 - pitch) * 0.06;

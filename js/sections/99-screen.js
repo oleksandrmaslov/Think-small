@@ -107,11 +107,12 @@
     Object.assign(lens.style,{width:size+'px',height:size+'px',transform:'translate('+x+'px,'+y+'px)'});
     lens.classList.add('open');
   }
-  for(const area of $$('.hero__car,.preface figure,.details figure div,.gen--people figure,.herbie__wide .negative')){
+  // Only where a closer look pays off: the Cadillac fins the copy asks you to
+  // inspect and the hand-painted Beetle. The Lemon plate has its own loupe.
+  for(const area of $$('.preface figure:first-of-type,.gen--people figure')){
     function move(e){
       if(e.pointerType==='touch'&&!e.buttons)return;
       source=$('img',area);
-      if(source===car && (scrollY>3||TS.car.intro<.98))return hide();
       x=e.clientX;y=e.clientY;
       if(!frame)frame=requestAnimationFrame(inspect);
     }

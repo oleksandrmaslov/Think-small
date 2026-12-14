@@ -48,7 +48,8 @@
         reveal:c.smooth(.95,.75,y/c.vh)*c.smooth(.04,.18,y/c.vh),weight:1};
     }
     if(top>c.vh*1.35 && a.top>=c.vh)return null;
-    return {x:c.vw*.5,y:top,w:240*c.u,yaw:0,reveal:0,weight:1};
+    // Fade out whatever car is still on screen instead of cutting it mid-drive.
+    return {x:c.vw*.5,y:top,w:240*c.u,yaw:0,reveal:0,weight:c.smooth(c.vh*1.35,c.vh*.9,top)};
   });
   TS.markCar=(name,order,yaw,ink=0)=>{
     const anchor=$('.'+name+' .beetle-mark');

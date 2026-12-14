@@ -83,10 +83,9 @@ body.no-gl .alien .line[data-car=alien]:after{content:'';position:absolute;left:
 /* Keep the proof on the same origin when turning a phone. */
 .archive-stack .menu__proof{top:0;left:0}
 /* A loupe only appears on a photograph, never over the copy. */
-.hero .hero__car{pointer-events:auto}
 .press-lens{position:fixed;left:0;top:0;z-index:63;pointer-events:none;border-radius:50%;background:var(--leaf);translate:-50% -50%;box-shadow:0 0 0 1px var(--ink);scale:0;transition:scale .28s cubic-bezier(.15,.83,.33,1.08)}
 .press-lens.open{scale:1}
-@media(pointer:fine){.hero .hero__car,.preface figure,.details figure div,.herbie__wide .negative,.gen--people figure{cursor:crosshair}}
+@media(pointer:fine){.preface figure:first-of-type,.gen--people figure{cursor:crosshair}}
 @media(prefers-reduced-motion:reduce){.press-lens{display:none}.last-stop:before{transition:none}}
 :is(.edition,.archive-stack) .reader-proof img{width:148%;height:auto;filter:url(#print);mix-blend-mode:normal}
 .hero__impression .epi__columns{pointer-events:none}
