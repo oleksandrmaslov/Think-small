@@ -27,7 +27,7 @@ jobs:
       - name: Collect the site
         run: |
           mkdir _site
-          cp -r index.html css js img fonts model vendor _site/
+          cp -r index.html en.html de.html css js img fonts model vendor _site/
           rm -f _site/model/beetle.glb
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
