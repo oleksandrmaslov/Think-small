@@ -207,16 +207,44 @@
     gsap.ticker.add((t) => TS.lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
 
-    /* cursor */
+    /* cursor: a "Смотреть" bubble over anything that opens the viewer.
+       Hit-test on every pointer move and every scroll frame, so the bubble
+       appears and disappears when the page moves under a still mouse, snaps to
+       the pointer instead of flying in from where it was last shown, and turns
+       light over dark sections. */
     const cur = $('.cursor');
     const cx = gsap.quickTo(cur, 'x', { duration: .35, ease: 'power3' });
     const cy = gsap.quickTo(cur, 'y', { duration: .35, ease: 'power3' });
-    window.addEventListener('pointermove', (e) => { cx(e.clientX); cy(e.clientY); });
-    $$('button.poster-thumb').forEach((b) => {
-      b.addEventListener('pointerenter', () => gsap.to(cur, { scale: 1, duration: .5, ease: 'back.out(1.6)' }));
-      b.addEventListener('pointerleave', () => gsap.to(cur, { scale: 0, duration: .3 }));
-      b.addEventListener('click', () => gsap.to(cur, { scale: 0, duration: .3 }));
-    });
+    let px = -1, py = -1, over = null, queued = false;
+    const ground = (el) => {
+      for (let e = el; e && e !== document.documentElement; e = e.parentElement) {
+        const m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g);
+        if (m && (m[3] === undefined || +m[3] > .5)) return (.3 * m[0] + .59 * m[1] + .11 * m[2]) / 255;
+      }
+      return 1;
+    };
+    const test = () => {
+      queued = false;
+      if (px < 0) return;
+      const hit = document.elementFromPoint(px, py);
+      const thumb = hit && hit.closest('button.poster-thumb');
+      if (thumb === over) return;
+      over = thumb;
+      if (thumb) {
+        cur.classList.toggle('cursor--light', ground(thumb.parentElement) < .35);
+        if (gsap.getProperty(cur, 'scale') < .05) { gsap.set(cur, { x: px, y: py }); cx(px); cy(py); }
+        gsap.to(cur, { scale: 1, duration: .5, ease: 'back.out(1.6)', overwrite: 'auto' });
+      } else gsap.to(cur, { scale: 0, duration: .3, overwrite: 'auto' });
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(test); } };
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      px = e.clientX; py = e.clientY; cx(px); cy(py); queue();
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => { px = -1; over = null; gsap.to(cur, { scale: 0, duration: .3, overwrite: 'auto' }); });
+    TS.lenis.on('scroll', queue);
+    window.addEventListener('blur', () => { over = null; });
+    document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('button.poster-thumb')) { over = null; gsap.to(cur, { scale: 0, duration: .3, overwrite: 'auto' }); } });
 
     /* giant words breathe with scroll speed */
     const stretch = $$('.giant').map((g) => gsap.quickTo(g, 'scaleY', { duration: .5, ease: 'power3' }));
