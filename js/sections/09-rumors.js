@@ -7,7 +7,7 @@
     const letters=TS.$$('.sort',word);
     const tl=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{
       trigger:el,start:'top top',end:'+=188%',pin:true,scrub:.32,invalidateOnRefresh:true}});
-    gsap.from(word,{clipPath:'inset(0 100% 0 0)',ease:'power2.out',scrollTrigger:{
+    gsap.from(letters,{y:TS.typeOut(1),stagger:.06,ease:'power3.out',scrollTrigger:{
       trigger:el.parentElement,start:'top 78%',end:'top top',scrub:.2}});
     tl.fromTo(word,{scaleX:1.53},{scaleX:1.4,duration:.58},.2)
       .fromTo(car,{xPercent:80},{xPercent:49,duration:.56,ease:'power2.in'},.22)

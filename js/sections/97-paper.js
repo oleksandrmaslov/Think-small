@@ -33,7 +33,7 @@
       .to({},{duration:.08});
   });
   section('boom-after',el=>{
-    gsap.from('.boom--after .sort',{yPercent:102,stagger:.13,ease:'power2.out',
+    gsap.from('.boom--after .sort',{y:TS.typeOut(1),stagger:.13,ease:'power2.out',
       scrollTrigger:{trigger:'.boom--after .small',start:'top 94%',end:'center 78%',scrub:.2}});
     // Price first. The small change clicks into the raised column a beat later.
     gsap.timeline({defaults:{ease:'power3.out'},scrollTrigger:{

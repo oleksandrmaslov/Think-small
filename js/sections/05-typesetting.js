@@ -14,9 +14,16 @@
     const height=ink.actualBoundingBoxAscent+ink.actualBoundingBoxDescent;
     const baseline=run.lastElementChild.offsetTop;
     if(height&&baseline)run.style.setProperty('--raise',ink.actualBoundingBoxAscent-baseline+'px');
+    run._ink=height||run.offsetHeight; // local px of printed ink: the distance that hides a letter completely
     run.style.transform='scale('+el.clientWidth/run.offsetWidth+','+el.clientHeight/(height||run.offsetHeight)+')';
   };
   TS.fitType=fit;
+  /* Offset that puts a letter fully outside its block, so a reveal starts from nothing, not from a cropped
+     sliver. yPercent measures the line box (0.7em), and the DAMN capitals print taller than that. */
+  TS.typeOut=(dir=1)=>(i,t)=>{
+    const d=typeof dir==='function'?dir(i):dir, run=t.parentElement;
+    return d*((run&&run._ink)||t.offsetHeight*1.2)*1.06;
+  };
   const measure=new ResizeObserver(entries=>entries.forEach(entry=>fit(entry.target)));
   blocks.forEach(el=>{
     const run=document.createElement('span');
@@ -67,7 +74,7 @@
   section('bold',el=>{
     const pin=gsap.timeline({defaults:{ease:'power3.inOut'},scrollTrigger:{
       trigger:el,start:'top top',end:'+=138%',pin:true,scrub:.38,invalidateOnRefresh:true}});
-    gsap.from('.composition .sort',{yPercent:i=>i%2?95:-95,duration:.55,stagger:.045,ease:'power3.out',
+    gsap.from('.composition .sort',{y:TS.typeOut(i=>i%2?1:-1),duration:.55,stagger:.045,ease:'power3.out',
       scrollTrigger:{trigger:el.parentElement,start:'top 83%',end:'top top',scrub:.2}});
     pin.from('.composition .block-type',{scaleX:()=>matchMedia("(orientation: portrait)").matches?1:2.08,duration:.75},.08)
       .from('.composition .beetle-mark',{xPercent:215,duration:.74},.07)
