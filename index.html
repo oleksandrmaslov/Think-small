@@ -22,15 +22,15 @@
 <link rel="stylesheet" href="css/08-lemon.css?v=f8d13233c1">
 <link rel="stylesheet" href="css/09-rumors.css?v=975f9d4f92">
 <link rel="stylesheet" href="css/10-generation.css?v=031584248a">
-<link rel="stylesheet" href="css/11-epilogue.css?v=7f7e439cd5">
+<link rel="stylesheet" href="css/11-epilogue.css?v=f370ef18d8">
 <link rel="stylesheet" href="css/12-finale.css?v=e4d1a703de">
 <link rel="stylesheet" href="css/13-footer.css?v=8271423a96">
 <link rel="stylesheet" href="css/90-menu.css?v=f590c66134">
 <link rel="stylesheet" href="css/92-lang.css?v=72a8335f53">
 <link rel="stylesheet" href="css/95-system.css?v=610d0b8339">
 <link rel="stylesheet" href="css/96-print.css?v=1517c6b8de">
-<link rel="stylesheet" href="css/98-mobile.css?v=d87eef1c64">
-<link rel="stylesheet" href="css/99-edition.css?v=b4b692271c">
+<link rel="stylesheet" href="css/98-mobile.css?v=c546167b5c">
+<link rel="stylesheet" href="css/99-edition.css?v=fcbff4f825">
 <link rel="stylesheet" href="css/99-film.css?v=ba7a740be6">
 <link rel="stylesheet" href="css/99-posters.css?v=09211e6665">
 <link rel="stylesheet" href="css/99-story.css?v=a82019ff97">
@@ -134,12 +134,12 @@
     <div class="savings__book">
       <div class="savings__head"><strong>Sparkarte</strong><span>Volkswagen</span></div>
       <div class="savings__stamps" aria-hidden="true"></div>
-      <label for="weeks"><span>Марок в книжке</span><output for="weeks" id="stampCount">99 / 198</output></label>
-      <input type="range" min="0" max="198" value="99" id="weeks" aria-label="Количество сберегательных марок">
+      <p class="savings__count"><span>Марок в книжке</span><output id="stampCount">0 / 198</output></p>
+      <i class="savings__track" aria-hidden="true"></i>
     </div>
   </div>
   <div class="abs balance" style="--x:20;--y:2432;--w:440">
-    <span>По 5 рейхсмарок в неделю</span><output for="weeks" id="saved">495</output><span>из 990 рейхсмарок</span>
+    <span>По 5 рейхсмарок в неделю</span><output id="saved">0</output><span>из 990 рейхсмарок</span>
   </div>
   <p class="words t32 abs" style="--x:20;--y:2882;--w:1400">К концу войны на машину копили 336 638 человек. Сколько из них получили свой Volkswagen по этой программе?</p>
 
@@ -192,7 +192,7 @@
 <section id="ch-alien" class="scene parking" data-section="parking">
   <div class="parking__page">
     <p class="street">Попробуйте припарковаться в Нью-Йорке. <img class="ico round" src="img/ic-liberty.png" width="71" height="47" alt=""> Вдоль тротуара уже стоят <span class="curb"><img class="ico" src="img/ic-side.png" alt="три машины"><img class="ico" src="img/ic-side.png" alt=""><span class="parking-bay" aria-hidden="true"><img src="img/beetle-side.png" alt=""></span><img class="ico" src="img/ic-side.png" alt=""></span> и между ними осталось место, мимо которого вы обычно проезжаете. На этот раз притормозите. <span class="in-print lamp" aria-hidden="true"><img src="img/08-lemon-scan.webp" alt=""></span> «Жук» короче обычной американской машины <span class="in-print fins" aria-hidden="true"><img src="img/cadillac.png" alt=""></span> примерно на метр с четвертью. Такую разницу обещала реклама Volkswagen.</p>
-    <div class="parking__control"><label for="maneuver">Припарковать «жука»</label><input id="maneuver" type="range" min="0" max="100" value="100" aria-label="Припарковать жука"><button type="button">Сначала ↺</button></div>
+    <div class="parking__control" aria-hidden="true"><span>Припарковать «жука»</span><output>Свободное место</output><i class="parking__track"></i></div>
   </div>
 </section>
 <section class="flow alien" data-section="alien" style="--h:2560">
@@ -442,11 +442,11 @@
   <div class="abs epi__edit" style="--x:814;--y:329;--w:550">
     <div class="print-note"><span>Пробный оттиск</span><span>Think small.</span></div>
     <p class="t32">Сколько места вы отдали бы машине на этой странице?</p>
-    <label for="scale">Ширина фотографии <output for="scale">82%</output></label>
+    <p class="epi__width">Ширина фотографии <output>82%</output></p>
     <i class="epi__ruler" aria-hidden="true"></i>
-    <input id="scale" type="range" min="10" max="92" value="82">
-    <p class="t20">Уменьшите «жука». На верхнем оттиске в финале будет ваш вариант.</p>
-    <button class="t20 epi__reset" type="button">Размер, как в объявлении</button>
+    <input id="scale" type="hidden" value="82">
+    <i class="epi__track" aria-hidden="true"></i>
+    <p class="t20 epi__note">Листайте дальше: «жук» сожмётся до размера, который ему оставили в объявлении.</p>
   </div>
   <p class="abs epi__close fade" style="--x:814;--y:985;--w:540">В 1999 году Advertising Age поставил кампанию Volkswagen на первое место в своём списке лучших рекламных кампаний XX века.</p>
   <p class="abs epi__last words" style="--x:20;--y:1280;--w:1400">А мы бы уместились?</p>
@@ -552,18 +552,18 @@
 <script src="js/main.js?v=2b0703e777"></script>
 <script src="js/sections/00-cover.js?v=0d4de7cca3"></script>
 <script src="js/sections/01-preface.js?v=0edb029006"></script>
-<script src="js/sections/02-horizon.js?v=fe3ad70ee1"></script>
-<script src="js/sections/02-savings.js?v=352c92274d"></script>
+<script src="js/sections/02-horizon.js?v=e5af452c35"></script>
+<script src="js/sections/02-savings.js?v=f417c140dd"></script>
 <script src="js/sections/03-war.js?v=aa35dff126"></script>
-<script src="js/sections/04-parking.js?v=08c5bec9f0"></script>
-<script src="js/sections/05-typesetting.js?v=13b135c336"></script>
-<script src="js/sections/06-boom.js?v=de9e044b35"></script>
+<script src="js/sections/04-parking.js?v=863aaab437"></script>
+<script src="js/sections/05-typesetting.js?v=41ebda6e61"></script>
+<script src="js/sections/06-boom.js?v=fe178d9876"></script>
 <script src="js/sections/07-nobody.js?v=16545b20ec"></script>
 <script src="js/sections/08-lemon.js?v=73a89ecc54"></script>
-<script src="js/sections/09-rumors.js?v=4de40b422c"></script>
-<script src="js/sections/10-generation.js?v=3e649c5c09"></script>
-<script src="js/sections/11-epilogue.js?v=8de325fa58"></script>
-<script src="js/sections/12-finale.js?v=494c4f2fce"></script>
+<script src="js/sections/09-rumors.js?v=2f676cae53"></script>
+<script src="js/sections/10-generation.js?v=1e456abaff"></script>
+<script src="js/sections/11-epilogue.js?v=25519e35f6"></script>
+<script src="js/sections/12-finale.js?v=627335e706"></script>
 <script src="js/sections/13-footer.js?v=8fc2654656"></script>
 <script src="js/sections/90-menu.js?v=62523fca36"></script>
 <script src="js/sections/91-system.js?v=9f40a3bc1e"></script>

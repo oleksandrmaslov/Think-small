@@ -53,8 +53,7 @@
  .flow .epi__layout{width:100%;height:auto;aspect-ratio:700/935}
  .epi h2,.epi__last{font-size:10.1vw}
  .epi__layout strong{font-size:10vw}
- .epi__edit label{margin-top:1em}
- .epi__reset{margin-top:0}
+ .epi__edit .epi__width{margin-top:1em}
  .flow .herbie__helmets{max-width:100%;height:auto}
  .herbie .herbie__wide{aspect-ratio:2.2}
  .silhouette-car{width:92vw;height:42vw}

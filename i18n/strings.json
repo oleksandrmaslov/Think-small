@@ -180,10 +180,6 @@
    "en": "Stamps in the book",
    "de": "Marken im Heft"
   },
-  "Количество сберегательных марок": {
-   "en": "Number of savings stamps",
-   "de": "Anzahl der Sparmarken"
-  },
   "По 5 рейхсмарок в неделю": {
    "en": "5 Reichsmarks a week",
    "de": "5 Reichsmark pro Woche"
@@ -315,14 +311,6 @@
   "Припарковать «жука»": {
    "en": "Park the Beetle",
    "de": "Den Käfer einparken"
-  },
-  "Припарковать жука": {
-   "en": "Park the Beetle",
-   "de": "Den Käfer einparken"
-  },
-  "Сначала ↺": {
-   "en": "Again ↺",
-   "de": "Noch einmal ↺"
   },
   "По разные стороны океана": {
    "en": "On both sides of the ocean",
@@ -828,14 +816,6 @@
    "en": "Photo width",
    "de": "Bildbreite"
   },
-  "Уменьшите «жука». На верхнем оттиске в финале будет ваш вариант.": {
-   "en": "Make the Beetle smaller. Your version will be the top proof in the finale.",
-   "de": "Machen Sie den Käfer kleiner. Ihre Version liegt im Finale obenauf."
-  },
-  "Размер, как в объявлении": {
-   "en": "Size as in the ad",
-   "de": "Größe wie in der Anzeige"
-  },
   "В 1999 году Advertising Age поставил кампанию Volkswagen на первое место в своём списке лучших рекламных кампаний XX века.": {
    "en": "In 1999 Advertising Age put the Volkswagen campaign at the top of its list of the best advertising campaigns of the 20th century.",
    "de": "1999 setzte Advertising Age die Volkswagen-Kampagne an die Spitze seiner Liste der besten Werbekampagnen des 20. Jahrhunderts."
@@ -955,17 +935,17 @@
   "В полном размере ↗": {
    "en": "Full size ↗",
    "de": "Volle Größe ↗"
+  },
+  "Листайте дальше: «жук» сожмётся до размера, который ему оставили в объявлении.": {
+   "en": "Keep scrolling: the Beetle shrinks to the size the ad gave it.",
+   "de": "Scrollen Sie weiter: Der Käfer schrumpft auf die Größe, die ihm die Anzeige ließ."
+  },
+  "Свободное место": {
+   "en": "Free space",
+   "de": "Freie Lücke"
   }
  },
  "js": {
-  "Сначала ↺": {
-   "en": "Again ↺",
-   "de": "Noch einmal ↺"
-  },
-  "Встать на место →": {
-   "en": "Pull in →",
-   "de": "Einparken →"
-  },
   "На месте": {
    "en": "Parked",
    "de": "Geparkt"
@@ -993,10 +973,6 @@
   "Что нашёл контролёр?": {
    "en": "What did the inspector find?",
    "de": "Was hat der Prüfer gefunden?"
-  },
-  "Увеличить снова": {
-   "en": "Enlarge again",
-   "de": "Wieder vergrößern"
   },
   "Размер, как в объявлении": {
    "en": "Size as in the ad",
@@ -1061,10 +1037,6 @@
   "Открыть изображение в полном размере в новой вкладке": {
    "en": "Open the full-size image in a new tab",
    "de": "Bild in voller Größe in neuem Tab öffnen"
-  },
-  " из 198, сумма ": {
-   "en": " of 198, total ",
-   "de": " von 198, Summe "
   },
   "Свернуть фотографию «жука»": {
    "en": "Close the Beetle photo",

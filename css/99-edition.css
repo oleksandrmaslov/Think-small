@@ -7,7 +7,7 @@
 .chap span:nth-child(2){font-size:clamp(16px,1.65vw,38px);letter-spacing:-.032em}
 .chap:after{content:"";position:absolute;left:62.15%;width:7.3vw;height:.74em;top:calc(29*var(--u));background:linear-gradient(to right,currentColor 0 18%,transparent 18% 20%,color-mix(in srgb,currentColor 78%,transparent) 20% 38%,transparent 38% 40%,color-mix(in srgb,currentColor 55%,transparent) 40% 58%,transparent 58% 60%,color-mix(in srgb,currentColor 35%,transparent) 60% 78%,transparent 78% 80%,color-mix(in srgb,currentColor 18%,transparent) 80% 98%,transparent 98%)}
 .flow .cap{font-size:var(--type-small);opacity:1;letter-spacing:-.012em}
-.imprint,.print-note,.drawing>div,.savings label,.savings__head{display:flex;align-items:baseline;justify-content:space-between;font-size:var(--type-small);font-variant-numeric:tabular-nums;letter-spacing:-.015em}
+.imprint,.print-note,.drawing>div,.savings__count,.savings__head{display:flex;align-items:baseline;justify-content:space-between;font-size:var(--type-small);font-variant-numeric:tabular-nums;letter-spacing:-.015em}
 .imprint{display:grid;grid-template-columns:repeat(8,1fr);padding-top:.6em;border-top:var(--rule)}
 .imprint span:first-child{grid-column:span 3}
 .imprint span:nth-child(2){grid-column:4/7}
@@ -39,9 +39,10 @@ body:not(.has-3d) .horizon .horizon__blueprint:after{content:"";width:69%;height
 .savings__stamps i{display:grid;place-items:center;aspect-ratio:1.13;font-size:calc(24*var(--u));line-height:1;font-style:normal;font-weight:bold;border:1px dashed #1a283b55;color:transparent}
 .savings__stamps .paid{background:repeating-linear-gradient(125deg,#15283b 0 1px,#455262 1px 2px);color:var(--leaf);border:1px dotted;outline:1px solid;outline-offset:calc(-4*var(--u));animation:affix .21s both}
 @keyframes affix{from{transform:translateY(-28%) rotate(-7deg);opacity:.2}}
-.savings input,.epi__edit input{display:block;cursor:ew-resize;appearance:none;width:100%;height:38px;background:linear-gradient(transparent 48%,var(--ink) 48% 52%,transparent 52%)}
-.savings input::-moz-range-thumb{border:0;width:19px;height:19px;border-radius:50%;background:var(--ink)}
-.savings input::-webkit-slider-thumb{appearance:none;width:19px;height:19px;border-radius:50%;background:var(--ink)}
+/* progress rules that replaced the sliders: a hairline, inked by scroll */
+.savings__track,.parking__track,.epi__track{display:block;position:relative;height:calc(14*var(--u));min-height:9px;background:linear-gradient(transparent 46%,currentColor 46% 54%,transparent 54%);opacity:.9}
+.savings__track:after,.parking__track:after,.epi__track:after{content:'';position:absolute;left:0;top:calc(50% - 2px);height:4px;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--fill,0))}
+.savings__track{margin-top:.6em}
 .balance{font-size:clamp(16px,1.6vw,32px)}
 .balance output{display:block;font-size:calc(214*var(--u));letter-spacing:-.075em;line-height:.98;font-variant-numeric:tabular-nums}
 .passage{display:grid;grid-template-columns:76% 24%;transform:rotate(-4deg);container-type:inline-size}
@@ -82,10 +83,8 @@ body:not(.has-3d) .horizon .horizon__blueprint:after{content:"";width:69%;height
 .curb__measure{opacity:var(--measured,1)}
 .curb__route{opacity:calc(1 - var(--measured,1))}
 .parking__control{grid-column:1/5;display:grid;grid-template-columns:1fr auto;align-items:start;font-size:clamp(16px,1.8vw,40px);line-height:1}
-.parking__control input{grid-row:2;grid-column:span 2;width:100%;height:44px;cursor:ew-resize;appearance:none;background:linear-gradient(transparent 48%,currentColor 48% 52%,transparent 52%)}
-.parking__control input::-moz-range-thumb{width:24px;height:24px;background:var(--ink);border:0;border-radius:50%}
-.parking__control input::-webkit-slider-thumb{appearance:none;width:24px;height:24px;background:var(--ink);border-radius:50%}
-.parking__control button{font-size:.77em;text-underline-offset:.2em;text-decoration:underline;padding:.3em 0 .6em}
+.parking__track{grid-row:2;grid-column:span 2;margin-top:.35em}
+.parking__control output{font-size:.77em;font-variant-numeric:tabular-nums;padding:.3em 0 .6em}
 .contrast-photo{display:grid;grid-template-columns:1fr 1fr;height:calc(564*var(--u));background:var(--carbon);gap:2px;border-block:calc(14*var(--u)) solid var(--carbon);overflow:hidden}
 .contrast-photo div{min-width:0;min-height:0;overflow:hidden;background:var(--leaf)}
 .contrast-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25);mix-blend-mode:multiply}
@@ -105,7 +104,7 @@ body:not(.has-3d) .horizon .horizon__blueprint:after{content:"";width:69%;height
  .parking__page p{font-size:clamp(16px,4.6vw,25px);padding:0;max-width:38ch}
  .curb{margin-inline:-5%}
  .curb svg{width:131%;margin-left:-15.5%;height:auto;transform:translateX(var(--pan,0%))}
- .parking__control button{font-size:14px}
+ .parking__control output{font-size:14px}
  .parking__control{font-size:17px}
 }
 @media(max-width:1000px){
@@ -166,11 +165,10 @@ main section[tabindex="-1"]:focus{outline:none}
 .epi__layout strong{bottom:16%;height:10%;padding:0;display:grid;place-items:center;font-size:calc(39*var(--u));background:var(--leaf)}
 .epi__columns{position:absolute;inset:83% 0 0;background:var(--leaf) url(../img/poster-think-small.png) center bottom/100% 588.235% no-repeat;background-blend-mode:multiply}
 .epi__edit .print-note{padding-block:.65em;border-block:var(--rule);margin-bottom:1.75em}
-.epi__edit label{align-items:baseline;line-height:1;letter-spacing:-.025em}
+.epi__edit .epi__width{display:flex;justify-content:space-between;align-items:baseline;line-height:1;letter-spacing:-.025em}
 .epi__edit output{font-size:calc(136*var(--u));letter-spacing:-.065em}
 .epi__ruler{display:block;margin:2% 0 -8px}
-.epi__reset{margin-top:.55em}
-.epi__reset:hover{background:var(--ink);color:var(--leaf)}
+.epi__track{margin:.4em 0 1em}
 @media(max-width:1000px){
  .price{margin:4% 7%;padding:7%}
  .flow .boom__sheet{margin:5% 6% 2% 0}
@@ -181,7 +179,7 @@ main section[tabindex="-1"]:focus{outline:none}
  .flow.epi .epi__layout{width:76%;align-self:center;aspect-ratio:575/820;margin:3vw auto}
  .epi__layout strong{font-size:5.2vw}
  .epi__edit output{font-size:17vw}
- .epi__edit label{margin-top:12px}
+ .epi__edit .epi__width{margin-top:12px}
  .epi__edit .print-note{margin-bottom:1em}
  .epi__ruler{height:8px;margin-bottom:-6px}
  .herbie__wide{border-width:3.8vw}
