@@ -141,13 +141,13 @@ try {
   const elAlien = $('[data-car="alien"]');
   TS.carZone(420, (c) => {
     const a = elAlien.getBoundingClientRect(); const t = through(a);
-    return { x: a.right + 255 * c.u, y: a.top + a.height * 0.5 - 30 * c.u, w: 450 * c.u, yaw: lerp(-0.45, FRONT + 0.12, smooth(0.2, 0.7, t)), pitch: 0.05, weight: smooth(0.12, 0.32, t) * (1 - smooth(0.72, 0.9, t)) };
+    return { x: a.right + 255 * c.u, y: a.top + a.height * 0.5 - 30 * c.u, w: 450 * c.u, yaw: lerp(0, FRONT + 0.12, smooth(0.2, 0.7, t)), pitch: 0.04, weight: smooth(0.12, 0.32, t) * (1 - smooth(0.72, 0.9, t)) };
   });
   // "— и тут он.": very small, right after the word
   const elHe = $('[data-car="he"]');
   TS.carZone(430, (c) => {
     const h = elHe.getBoundingClientRect(); const t = through(h);
-    return { x: h.right + 80 * c.u, y: h.top + h.height * 0.52, w: 118 * c.u, yaw: -0.75, pitch: 0.12, weight: smooth(0.16, 0.36, t) * (1 - smooth(0.74, 0.92, t)) };
+    return { x: h.right + 80 * c.u, y: h.top + h.height * 0.52, w: 118 * c.u, yaw: -0.06, pitch: 0.04, weight: smooth(0.16, 0.36, t) * (1 - smooth(0.74, 0.92, t)) };
   });
   // "Маленький, круглый. Почти карикатурный.": a slow turntable
   const elSpin = $('[data-car="spin"]');

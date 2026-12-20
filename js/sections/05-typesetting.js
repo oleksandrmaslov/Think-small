@@ -53,7 +53,7 @@
   });
   TS.markCar=(name,order,yaw,ink=0)=>{
     const anchor=$('.'+name+' .beetle-mark');
-    const pose={yaw,pitch:.055,roll:0,ink,visibility:1};
+    const pose={yaw,pitch:.035,roll:0,ink,visibility:1};
     TS.carZone(order,c=>{
       const r=anchor.getBoundingClientRect();
       if(r.bottom<0 || r.top>c.vh)return null;
@@ -63,7 +63,7 @@
     });
     return pose;
   };
-  const bold=TS.markCar('bold',691,-.25);
+  const bold=TS.markCar('bold',691,-.06);
   section('bold',el=>{
     const pin=gsap.timeline({defaults:{ease:'power3.inOut'},scrollTrigger:{
       trigger:el,start:'top top',end:'+=138%',pin:true,scrub:.38,invalidateOnRefresh:true}});

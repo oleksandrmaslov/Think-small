@@ -11,15 +11,15 @@
       trigger:el.parentElement,start:'top 78%',end:'top top',scrub:.2}});
     tl.fromTo(word,{scaleX:1.53},{scaleX:1.4,duration:.58},.2)
       .fromTo(car,{xPercent:80},{xPercent:49,duration:.56,ease:'power2.in'},.22)
-      .fromTo(model,{yaw:-3.03},{yaw:-2.85,duration:.49},.31);
+      .fromTo(model,{yaw:-3.16},{yaw:-3.1,duration:.49},.31);
     // Each contact sends a short compression wave back through the sorts.
     function shove(at,indent,rest,x,back){
       tl.to(word,{scaleX:indent,duration:.13,ease:'power2.out'},at)
         .to(word,{scaleX:rest,duration:.25,ease:'back.out(1.7)'},at+.13)
         .to(car,{xPercent:x,rotation:3,duration:.13,ease:'power2.out'},at)
         .to(car,{xPercent:back,rotation:0,duration:.26,ease:'power2.out'},at+.13)
-        .to(model,{roll:-.082,pitch:.12,duration:.12},at)
-        .to(model,{roll:0,pitch:.055,duration:.25},at+.12)
+        .to(model,{roll:-.03,pitch:.06,duration:.12},at)
+        .to(model,{roll:0,pitch:.035,duration:.25},at+.12)
         .to(letters,{yPercent:i=>i%2?-6:5,duration:.1,stagger:{each:.022,from:'end'},repeat:1,yoyo:true},at);
     }
     shove(.78,1.30,1.35,34,73);

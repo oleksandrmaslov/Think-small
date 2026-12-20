@@ -36,7 +36,7 @@
     const s = elIntro.getBoundingClientRect();
     if (s.top > c.vh * 1.2 || elPeople.getBoundingClientRect().bottom < 0) return null;
     const a = aIntro.getBoundingClientRect();
-    return { x: a.left, y: a.top, w: 330 * c.u, yaw: -0.5 - c.smooth(c.vh, -c.vh, s.top) * 0.6, pitch: 0.1, ink: 1,
+    return { x: a.left, y: a.top, w: 330 * c.u, yaw: -0.03, pitch: 0.035, ink: 1,
       reveal: c.smooth(c.vh * 0.6, c.vh * 0.3, s.top), weight: c.smooth(c.vh * 0.95, c.vh * 0.6, s.top) };
   });
   TS.carZone(1010,c=>{
