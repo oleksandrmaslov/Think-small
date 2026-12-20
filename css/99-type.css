@@ -29,6 +29,8 @@ body .words .on:is(.in-print,.ico){clip-path:inset(0)}
 .parking-bay{display:block;width:100%;height:100%;position:relative;mix-blend-mode:multiply}
 .parking-bay img{position:absolute;width:82%;left:9%;top:50%;transform:translate(calc((1 - var(--park))*27%),-49%) rotate(-9deg) scaleX(calc(.54 + .46*var(--park)));opacity:min(1,calc(4 * var(--park)))}
 .has-3d .parking-bay img{display:none}
+/* Once parked, the bay holds the same print as its neighbours, so size and baseline match exactly. */
+.parking-bay img.parked,.has-3d .parking-bay img.parked{display:block;left:50%;width:69.876%;transform:translate(-50%,-50%);opacity:clamp(0,calc((var(--park) - .9)*10),1)}
 .parking .parking__control{width:min(42vw,780px)}
 @media(max-aspect-ratio:1/1){
  .parking .street{font-size:min(6.7vw,3.8svh)}

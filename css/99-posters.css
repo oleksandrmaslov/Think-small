@@ -74,3 +74,6 @@
 }
 main[tabindex="-1"]:focus,main [data-section][tabindex="-1"]:focus{outline:none}
 main{overflow-anchor:none}
+
+/* finale count: lifted out of its block by 125% of the 0.7em sort box, which is taller than the printed ink */
+.edition__count .sort{translate:0 calc(var(--lift,0)*125%)}

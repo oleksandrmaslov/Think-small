@@ -29,11 +29,13 @@
   TS.carZone(405,c=>{
     const row=el.getBoundingClientRect();
     if(row.top>=c.vh||row.bottom<=0)return null;
-    const r=bay.getBoundingClientRect(),t=drive.t;
+    // Same car length as the neighbours (ic-side.png is 118 px wide, the car 107 of it).
+    // At the end the 3D print hands over to that same icon, so the parked car matches exactly.
+    const r=bay.getBoundingClientRect(),t=drive.t,ico=curb.querySelector('img.ico').getBoundingClientRect();
     const turn=c.smooth(.08,.84,t), settle=c.smooth(.68,1,t);
     // The front turns away as the driver backs in and corrects once.
-    return {x:r.x+r.width*(.72-.26*turn+.04*settle),y:r.y+r.height*(.44+.10*t),
-      w:r.width*.75,yaw:c.lerp(c.FRONT,.13,turn)-.16*settle,
-      pitch:.22-.16*t,reveal:c.smooth(.015,.18,t)*(1.13-.13*c.smooth(480,920,c.vw)),weight:1};
+    return {x:r.x+r.width*(.72-.26*turn+.04*settle),y:c.lerp(r.y+r.height*.44,ico.y+ico.height*.52,t),
+      w:ico.width*107/118,yaw:c.lerp(c.FRONT,.13,turn)-.16*settle,
+      pitch:.22-.19*t,reveal:c.smooth(.015,.18,t)*(1-c.smooth(.9,1,t))*(1.13-.13*c.smooth(480,920,c.vw)),weight:1};
   });
 })();

@@ -824,13 +824,9 @@
    "en": "Would we fit?",
    "de": "Würden wir hineinpassen?"
   },
-  "Мы потратили": {
-   "en": "This story",
-   "de": "Für diese Geschichte"
-  },
   "на эту историю": {
-   "en": "took us",
-   "de": "brauchten wir"
+   "en": "took me",
+   "de": "brauchte ich"
   },
   "А им": {
    "en": "They",
@@ -943,6 +939,10 @@
   "Свободное место": {
    "en": "Free space",
    "de": "Freie Lücke"
+  },
+  "Я потратил": {
+   "en": "This story",
+   "de": "Für diese Geschichte"
   }
  },
  "js": {
@@ -1010,10 +1010,6 @@
    "en": "Fig.",
    "de": "Abb."
   },
-  "Мы потратили на эту историю": {
-   "en": "This story took us",
-   "de": "Für diese Geschichte brauchten wir"
-  },
   "Закрыть меню": {
    "en": "Close menu",
    "de": "Menü schließen"
@@ -1057,6 +1053,10 @@
   "экранов": {
    "en": "screens",
    "de": "Bildschirme"
+  },
+  "Я потратил на эту историю": {
+   "en": "This story took me",
+   "de": "Für diese Geschichte brauchte ich"
   }
  }
 }
