@@ -19,11 +19,15 @@
     const sec = document.getElementById(id);
     if (!sec) return;
     $$('.label', sec).forEach((l) => { if (l.textContent.trim() === title) l.remove(); });
-    const cs = getComputedStyle(sec);
+    // The row takes the paper the chapter opens on: a full-width plate at the very top of the
+    // section (the factory sheet in 02) wins over the section's own colour, so no band shows.
+    const clear = (c) => c === 'rgba(0, 0, 0, 0)';
+    const plate = [...sec.children].find((c) => c.offsetTop <= 1 && c.offsetWidth >= sec.offsetWidth - 2 && !clear(getComputedStyle(c).backgroundColor));
+    const cs = getComputedStyle(plate || sec);
     const row = document.createElement('div');
     row.className = 'chap';
-    row.style.background = cs.backgroundColor === 'rgba(0, 0, 0, 0)' ? '' : cs.backgroundColor;
-    row.style.color = cs.color;
+    row.style.background = clear(cs.backgroundColor) ? '' : cs.backgroundColor;
+    row.style.color = getComputedStyle(sec).color;
     row.innerHTML = `<span>(${pad(i + 1)})</span><span>${title}</span><span>${years}</span>`;
     sec.parentNode.insertBefore(row, sec);
     live.push({ row, n: i + 1, title });

@@ -17,7 +17,7 @@
     [...digits].forEach((d,i)=>run.children[i].textContent=d);
     unit.dataset.count=digits;
     unit.textContent=ending+'.';
-    $('.edition h2').setAttribute('aria-label',TS.t('Мы потратили на эту историю')+' '+digits+' '+ending+'.');
+    $('.edition h2').setAttribute('aria-label',TS.t('Я потратил на эту историю')+' '+digits+' '+ending+'.');
     TS.fitType(count);
   }
   function printProofs(){
@@ -79,7 +79,9 @@
     // A fan of the same seven proofs as the index. The first leaf contains the original ad.
     tl.fromTo(proofs,{rotation:0,xPercent:0,yPercent:0},
         {rotation:i=>(i-3)*5,xPercent:i=>(i-3)*5.35,yPercent:i=>-i*1.25,stagger:.054,duration:.72,ease:'power3.out'},0)
-      .fromTo(TS.$$('.edition__count .sort'),{y:TS.typeOut(1)},{y:0,duration:.61,stagger:.095,ease:'power3.out'},0)
+      // The digits are rebuilt when the screen count changes, so animate a variable on the block,
+      // not the digit nodes: a rebuilt digit could otherwise stay parked out of sight.
+      .fromTo(count,{'--lift':1},{'--lift':0,duration:.7,ease:'power3.out'},0)
       .fromTo('.edition__unit',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.64},.26)
       .to(proofs,{rotation:0,xPercent:0,yPercent:0,duration:.75,stagger:.042},1.23)
       .fromTo('.original',{clipPath:'inset(0 0 0 100%)'},{visibility:'visible',clipPath:'inset(0 0 0 0%)',duration:1.04},1.52)

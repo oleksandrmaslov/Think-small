@@ -26,7 +26,9 @@
     const trim=$('.hero__impression'), measure=()=>trim.clientWidth;
     const tl=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{
       trigger:el,start:'top top',end:'+=148%',pin:true,scrub:.6,invalidateOnRefresh:true,
-      onUpdate:s=>{ car.heroP=s.progress; if(s.progress && intro.progress()<1)finish(); }
+      // Only a real scroll by the reader skips the year counter: the first refresh reports a
+      // tiny non-zero progress, which used to end the preloader before it was ever seen.
+      onUpdate:s=>{ car.heroP=s.progress; if(scrollY>8 && intro.progress()<1)finish(); }
     }});
     // First clear the type, then let the sheet settle before it leaves the frame.
     tl.to('.hero__meta',{opacity:0,yPercent:35,duration:.16},0)
