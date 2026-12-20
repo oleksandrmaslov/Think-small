@@ -85,13 +85,16 @@ try {
   })));
 
   let dpr = 1, vw = 1, vh = 1;
+  /* The car is always shot square-on, like a photo, and the print is then slid to its place on the page.
+     Moving the car itself across a perspective frame skews it near the edges (it looked tilted). */
+  const baseProj = new THREE.Matrix4(), shift = new THREE.Matrix4();
   const size = () => {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     vw = window.innerWidth; vh = window.innerHeight;
     renderer.setPixelRatio(dpr); renderer.setSize(vw, vh, false);
     target.setSize(Math.round(vw * dpr), Math.round(vh * dpr));
     U.res.value.set(vw * dpr, vh * dpr);
-    camera.aspect = vw / vh; camera.updateProjectionMatrix();
+    camera.aspect = vw / vh; camera.updateProjectionMatrix(); baseProj.copy(camera.projectionMatrix);
   };
   size(); window.addEventListener('resize', size);
 
@@ -225,7 +228,10 @@ try {
     const k = WORLD_H / vh; // world units per CSS pixel on the car's plane
     yaw += (ptr.x * 0.22 - yaw) * 0.06; pitch += (ptr.y * 0.07 - pitch) * 0.06;
     ptr.bleed += (ptr.on - ptr.bleed) * 0.08;
-    car.position.set((p.x - vw / 2) * k, -(p.y - vh / 2) * k, 0);
+    car.position.set(0, 0, 0);
+    shift.makeTranslation((p.x - vw / 2) / (vw / 2), -(p.y - vh / 2) / (vh / 2), 0);
+    camera.projectionMatrix.multiplyMatrices(shift, baseProj);
+    camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
     car.scale.setScalar((p.w * k) / LENGTH);
     car.rotation.set(p.pitch + pitch, p.yaw + yaw, p.roll);
     if (lastX !== null) spin += ((p.x - lastX) / (p.w * 0.075)) * Math.cos(p.yaw);
