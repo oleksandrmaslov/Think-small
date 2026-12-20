@@ -3,6 +3,14 @@
   const { $, u } = TS;
   TS.section('horizon', el => {
     gsap.from('.werk img',{yPercent:10,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'top 8%',scrub:true}});
+    // Savings book: the chapter holds while 198 weekly stamps go in, then lets go at 990 RM.
+    const book=$('.savings',el);
+    if(book && TS.stamps && !TS.reduce){
+      const fill={n:0};
+      gsap.timeline({scrollTrigger:{trigger:book,start:()=>innerHeight<480?'top 60%':'top 20%',end:'+=130%',pin:el,scrub:.3,invalidateOnRefresh:true}})
+        .to(fill,{n:TS.stamps.MAX,duration:1,ease:'none',onUpdate:()=>TS.stamps.set(fill.n)})
+        .to({},{duration:.18});
+    }
   });
   TS.section('horizon-line', el => {
     gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:el,start:'top top',end:'+=114%',pin:true,scrub:.38}})

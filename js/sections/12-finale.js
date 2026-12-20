@@ -33,7 +33,6 @@
     }
     preview();
     scale.addEventListener('input',preview);
-    $('.epi__reset').addEventListener('click',preview);
     return proofs;
   }
   if(reduce){

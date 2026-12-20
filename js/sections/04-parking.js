@@ -2,31 +2,23 @@
 // this exact line, even after rewrapping or reversing the pinned paragraph.
 (() => {
   const { $, section }=TS;
-  const slider=$('#maneuver'), bay=$('.parking-bay'), restart=$('.parking__control button');
+  const bay=$('.parking-bay'), state=$('.parking__control output'), track=$('.parking__track');
   const curb=bay.parentElement, el=$('.parking');
-  const drive={t:1};
-  let manual=false;
+  const drive={t:0};
+  // Scroll is the only control: the paragraph holds while the Beetle backs into the gap.
   function position(t){
     drive.t=t;
-    slider.value=Math.round(t*100);
-    const caption=TS.t(t>=.95?'Сначала ↺':'Встать на место →');
-    if(restart.textContent!==caption)restart.textContent=caption;
-    slider.setAttribute('aria-valuetext',t>=.95?TS.t('На месте'):t<=.01?TS.t('Свободное место'):slider.value+TS.t('% манёвра'));
+    const caption=t>=.95?TS.t('На месте'):t<=.01?TS.t('Свободное место'):Math.round(t*100)+TS.t('% манёвра');
+    if(state.textContent!==caption)state.textContent=caption;
     curb.style.setProperty('--park',t);
+    track.style.setProperty('--fill',t);
   }
-  position(1);
-  slider.addEventListener('input',()=>{
-    manual=true;gsap.killTweensOf(drive);position(slider.value/100);
-  });
-  restart.addEventListener('click',()=>{
-    manual=true;
-    gsap.to(drive,{t:slider.value>=95?0:1,duration:TS.reduce?0:1.55,ease:'power2.inOut',overwrite:true,onUpdate:()=>position(drive.t)});
-  });
+  position(TS.reduce?1:0);
   section('parking',()=>{
     const movement={t:0};
     // Keep the pin in document order on rotation. In a short landscape window
     // the paragraph scrolls through normally, with the car already parked.
-    const sync=()=>{if(!manual)position(innerHeight<480?1:movement.t)};
+    const sync=()=>position(TS.reduce||innerHeight<480?1:movement.t);
     sync();
     gsap.timeline({scrollTrigger:{trigger:el,start:'top top',pin:true,scrub:.39,
       end:()=>innerHeight<480?'+=1':'+=105%',onRefresh:sync}})
