@@ -11,7 +11,7 @@
   });
   TS.section('shapes',el=>{
     gsap.timeline({scrollTrigger:{trigger:el,start:'top top',end:'+=125%',pin:true,scrub:.45}})
-      .from('.two-forms .sort',{yPercent:i=>i<3?102:-102,duration:.48,stagger:.025,ease:'power3.out'},0)
+      .from('.two-forms .sort',{y:TS.typeOut(i=>i<3?1:-1),duration:.48,stagger:.025,ease:'power3.out'},0)
       .from('.shapes-print>span',{clipPath:'inset(0 50% 0 0)',duration:.85,ease:'power3.inOut'},.1)
       .from('.shapes__title .line:last-child i',{yPercent:115,duration:.3,ease:'power2.out'},.56)
       .to({},{duration:.3});
